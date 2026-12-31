@@ -1,0 +1,1259 @@
+{
+ "hinweis": "Neue Fragen einfach unten anfügen. richtig zählt ab 0. schwierigkeit 1-3. Optional: tipp, bild (Name aus art/sprites), ton (Name aus audio/sfx).",
+ "fragen": [
+  {
+   "kategorie": "Mathematik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viel ist 7 + 5?",
+   "antworten": [
+    "12",
+    "11",
+    "13"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sieben Pilze und fünf Pilze sind zwölf Pilze. Und eine sehr volle Suppe!",
+   "tipp": "Rechnet erst bis 10!"
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Äpfel seht ihr?",
+   "antworten": [
+    "4",
+    "5",
+    "6"
+   ],
+   "richtig": 1,
+   "erklaerung": "Fünf Äpfel! Einer für jeden Finger einer Hand.",
+   "tipp": "Zählt noch mal ganz langsam.",
+   "bild": "frage_aepfel"
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Mika hat 3 Beutel mit je 4 Nüssen. Wie viele Nüsse sind das?",
+   "antworten": [
+    "7",
+    "10",
+    "12"
+   ],
+   "richtig": 2,
+   "erklaerung": "3 mal 4 ist 12. Das Eichhörnchen wird neidisch!",
+   "tipp": "Rechnet 4 + 4 + 4."
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was ist die Hälfte von 10?",
+   "antworten": [
+    "5",
+    "4",
+    "6"
+   ],
+   "richtig": 0,
+   "erklaerung": "Zwei gleiche Hälften: 5 und 5. Gerecht geteilt!"
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wie viel ist 100 minus 35?",
+   "antworten": [
+    "75",
+    "65",
+    "55"
+   ],
+   "richtig": 1,
+   "erklaerung": "100 minus 30 ist 70, und noch 5 weg macht 65.",
+   "tipp": "Zieht zuerst 30 ab."
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Wie viel ist 8 mal 7?",
+   "antworten": [
+    "54",
+    "63",
+    "56"
+   ],
+   "richtig": 2,
+   "erklaerung": "5, 6, 7, 8: 56 ist gleich 7 mal 8. Den Trick kann man sich merken!",
+   "tipp": "5, 6, 7, 8 …"
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Minuten hat eine Stunde?",
+   "antworten": [
+    "60",
+    "100",
+    "30"
+   ],
+   "richtig": 0,
+   "erklaerung": "60 Minuten. Beim Zähneputzen fühlt es sich länger an."
+  },
+  {
+   "kategorie": "Mathematik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie spät ist es auf dieser Uhr?",
+   "antworten": [
+    "9 Uhr",
+    "3 Uhr",
+    "12 Uhr"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der kleine Zeiger zeigt auf die 3, der große auf die 12: genau 3 Uhr!",
+   "tipp": "Schaut auf den kurzen Zeiger.",
+   "bild": "frage_uhr"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Beine hat eine Spinne?",
+   "antworten": [
+    "6",
+    "10",
+    "8"
+   ],
+   "richtig": 2,
+   "erklaerung": "Acht Beine! Stellt euch vor, sie müsste Schuhe binden.",
+   "tipp": "Es sind mehr als bei einem Käfer."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Tier macht dieses Geräusch?",
+   "antworten": [
+    "Frosch",
+    "Kuh",
+    "Katze"
+   ],
+   "richtig": 0,
+   "erklaerung": "Quak! Damit ruft der Frosch am Teich nach seinen Freunden.",
+   "tipp": "Es lebt gern am Wasser.",
+   "ton": "tier_frosch"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie nennt man das Kind vom Schwein?",
+   "antworten": [
+    "Fohlen",
+    "Ferkel",
+    "Kalb"
+   ],
+   "richtig": 1,
+   "erklaerung": "Ferkel! Ein Fohlen gehört zum Pferd und ein Kalb zur Kuh."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Tier kann fliegen?",
+   "antworten": [
+    "Pinguin",
+    "Strauß",
+    "Fledermaus"
+   ],
+   "richtig": 2,
+   "erklaerung": "Die Fledermaus ist ein Säugetier, das fliegen kann. Der Pinguin fliegt nur auf den Bauch."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches ist das größte Tier der Welt?",
+   "antworten": [
+    "Blauwal",
+    "Elefant",
+    "Giraffe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Blauwal! Sein Herz ist ungefähr so groß wie ein kleines Auto.",
+   "tipp": "Es lebt im Meer."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was macht ein Igel im Winter?",
+   "antworten": [
+    "Er fliegt in den Süden",
+    "Winterschlaf",
+    "Er baut ein Iglu"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Igel schläft den ganzen Winter. Ohne Wecker!"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Wie viele Herzen hat ein Krake?",
+   "antworten": [
+    "1",
+    "8",
+    "3"
+   ],
+   "richtig": 2,
+   "erklaerung": "Drei Herzen! Kraken können also dreifach verliebt sein.",
+   "tipp": "Es ist weniger als seine Zahl an Armen."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie schlafen Fledermäuse?",
+   "antworten": [
+    "Kopfüber",
+    "Auf einem Bein",
+    "Im Wasser"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sie hängen kopfüber. Kissen fallen da leider immer runter."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was stellen Bienen her?",
+   "antworten": [
+    "Milch",
+    "Honig",
+    "Marmelade"
+   ],
+   "richtig": 1,
+   "erklaerung": "Honig! Dafür besuchen sie sehr, sehr viele Blüten."
+  },
+  {
+   "kategorie": "Natur",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "In welcher Jahreszeit fallen die bunten Blätter von den Bäumen?",
+   "antworten": [
+    "Frühling",
+    "Sommer",
+    "Herbst"
+   ],
+   "richtig": 2,
+   "erklaerung": "Im Herbst werfen viele Bäume ihre Blätter ab. Und wir springen in die Haufen!"
+  },
+  {
+   "kategorie": "Natur",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Woraus besteht Schnee?",
+   "antworten": [
+    "Aus gefrorenem Wasser",
+    "Aus Zucker",
+    "Aus Watte"
+   ],
+   "richtig": 0,
+   "erklaerung": "Schnee ist gefrorenes Wasser in winzigen Kristallen.",
+   "tipp": "Denkt daran, was passiert, wenn er schmilzt."
+  },
+  {
+   "kategorie": "Natur",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was braucht man für einen Regenbogen?",
+   "antworten": [
+    "Mond und Schnee",
+    "Sonne und Regen",
+    "Wind und Blitz"
+   ],
+   "richtig": 1,
+   "erklaerung": "Sonnenlicht trifft auf Regentropfen und wird in Farben zerlegt.",
+   "bild": "frage_regenbogen"
+  },
+  {
+   "kategorie": "Natur",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Woran erkennt man das Alter eines gefällten Baumes?",
+   "antworten": [
+    "An den Vögeln",
+    "An der Blattfarbe",
+    "An den Jahresringen"
+   ],
+   "richtig": 2,
+   "erklaerung": "Jedes Jahr wächst ein neuer Ring. Kuchenkerzen braucht er also nicht."
+  },
+  {
+   "kategorie": "Natur",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was kommt nach einem Blitz?",
+   "antworten": [
+    "Donner",
+    "Regenbogen",
+    "Schnee"
+   ],
+   "richtig": 0,
+   "erklaerung": "Donner! Je länger er braucht, desto weiter weg ist das Gewitter.",
+   "tipp": "Rumms!"
+  },
+  {
+   "kategorie": "Pflanzen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was brauchen Pflanzen zum Wachsen?",
+   "antworten": [
+    "Kakao und Kekse",
+    "Wasser und Licht",
+    "Dunkelheit und Eis"
+   ],
+   "richtig": 1,
+   "erklaerung": "Wasser, Licht und Luft. Die Kekse könnt ihr behalten."
+  },
+  {
+   "kategorie": "Pflanzen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was wächst aus einer Eichel?",
+   "antworten": [
+    "Ein Apfelbaum",
+    "Eine Tomate",
+    "Eine Eiche"
+   ],
+   "richtig": 2,
+   "erklaerung": "Aus der kleinen Eichel wird eine riesige Eiche. Geduld, Geduld!",
+   "tipp": "Hört genau auf den Namen!"
+  },
+  {
+   "kategorie": "Pflanzen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welcher Teil der Pflanze saugt Wasser aus der Erde?",
+   "antworten": [
+    "Die Wurzel",
+    "Die Blüte",
+    "Die Frucht"
+   ],
+   "richtig": 0,
+   "erklaerung": "Wurzeln trinken wie durch viele kleine Strohhalme.",
+   "tipp": "Er steckt unter der Erde."
+  },
+  {
+   "kategorie": "Pflanzen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welche Pflanze kann man in der Wüste oft finden?",
+   "antworten": [
+    "Seerose",
+    "Kaktus",
+    "Moos"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Kaktus speichert Wasser in seinem dicken Stamm. Bitte nicht umarmen!"
+  },
+  {
+   "kategorie": "Pflanzen",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Wie heißt der grüne Farbstoff in den Blättern?",
+   "antworten": [
+    "Karamell",
+    "Aquarell",
+    "Chlorophyll"
+   ],
+   "richtig": 2,
+   "erklaerung": "Chlorophyll! Damit fangen Blätter das Sonnenlicht ein."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Himmelskörper wärmt die Erde?",
+   "antworten": [
+    "Die Sonne",
+    "Der Mond",
+    "Der Polarstern"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Sonne! Sie ist ein Stern, nur viel näher als die anderen."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was kreist um die Erde?",
+   "antworten": [
+    "Die Sonne",
+    "Der Mond",
+    "Der Mars"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Mond kreist um uns herum. Schwindelig wird ihm nie."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Womit fliegen Menschen ins Weltall?",
+   "antworten": [
+    "Mit einem Ballon",
+    "Mit einem Zug",
+    "Mit einer Rakete"
+   ],
+   "richtig": 2,
+   "erklaerung": "Raketen sind stark genug, um die Erde zu verlassen. Anschnallen!"
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Wie lange braucht die Erde für eine Runde um die Sonne?",
+   "antworten": [
+    "Ein Jahr",
+    "Einen Tag",
+    "Einen Monat"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein ganzes Jahr! Jeder Geburtstag ist also eine Weltraumreise."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wer betrat 1969 als erster Mensch den Mond?",
+   "antworten": [
+    "Albert Einstein",
+    "Neil Armstrong",
+    "Christoph Kolumbus"
+   ],
+   "richtig": 1,
+   "erklaerung": "Neil Armstrong. Sein Fußabdruck ist wohl immer noch da oben!"
+  },
+  {
+   "kategorie": "Planeten",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Planet ist das mit den großen Ringen?",
+   "antworten": [
+    "Mars",
+    "Erde",
+    "Saturn"
+   ],
+   "richtig": 2,
+   "erklaerung": "Saturn! Seine Ringe bestehen aus Eis und Gestein.",
+   "bild": "frage_saturn"
+  },
+  {
+   "kategorie": "Planeten",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welchen Planeten nennt man den Roten Planeten?",
+   "antworten": [
+    "Mars",
+    "Neptun",
+    "Venus"
+   ],
+   "richtig": 0,
+   "erklaerung": "Auf dem Mars gibt es viel rostigen Staub. Der ganze Planet ist also ein bisschen eingerostet."
+  },
+  {
+   "kategorie": "Planeten",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Welcher ist der größte Planet in unserem Sonnensystem?",
+   "antworten": [
+    "Erde",
+    "Jupiter",
+    "Merkur"
+   ],
+   "richtig": 1,
+   "erklaerung": "In den Jupiter würde die Erde über tausend Mal hineinpassen!"
+  },
+  {
+   "kategorie": "Planeten",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Welcher Planet ist der Sonne am nächsten?",
+   "antworten": [
+    "Venus",
+    "Saturn",
+    "Merkur"
+   ],
+   "richtig": 2,
+   "erklaerung": "Merkur! Sonnencreme würde da nicht mehr helfen."
+  },
+  {
+   "kategorie": "Planeten",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Auf welchem Planeten leben wir?",
+   "antworten": [
+    "Erde",
+    "Mars",
+    "Jupiter"
+   ],
+   "richtig": 0,
+   "erklaerung": "Auf der Erde! Dem einzigen Planeten mit Pizza, soweit wir wissen."
+  },
+  {
+   "kategorie": "Geografie",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie heißt die Hauptstadt von Deutschland?",
+   "antworten": [
+    "München",
+    "Berlin",
+    "Hamburg"
+   ],
+   "richtig": 1,
+   "erklaerung": "Berlin! Dort steht das Brandenburger Tor."
+  },
+  {
+   "kategorie": "Geografie",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Auf welchem Kontinent liegt Ägypten mit den Pyramiden von Gizeh?",
+   "antworten": [
+    "Europa",
+    "Australien",
+    "Afrika"
+   ],
+   "richtig": 2,
+   "erklaerung": "Afrika! Dort stehen die Pyramiden seit rund 4500 Jahren."
+  },
+  {
+   "kategorie": "Geografie",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wo leben Eisbären?",
+   "antworten": [
+    "Am Nordpol",
+    "Am Südpol",
+    "Im Dschungel"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eisbären leben rund um den Nordpol, Pinguine im Süden. Sie treffen sich nie!"
+  },
+  {
+   "kategorie": "Geografie",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Welcher ist der höchste Berg der Welt?",
+   "antworten": [
+    "Zugspitze",
+    "Mount Everest",
+    "Matterhorn"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Mount Everest ist fast 9 Kilometer hoch."
+  },
+  {
+   "kategorie": "Geografie",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "In welchem Land steht der Eiffelturm?",
+   "antworten": [
+    "Italien",
+    "Spanien",
+    "Frankreich"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der Eiffelturm steht in Paris, der Hauptstadt von Frankreich."
+  },
+  {
+   "kategorie": "Geschichte",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wo wohnten Ritter früher oft?",
+   "antworten": [
+    "Auf einer Burg",
+    "Im Hochhaus",
+    "Im Wohnwagen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Auf Burgen! Dort war es allerdings oft kalt und zugig."
+  },
+  {
+   "kategorie": "Geschichte",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Tier gibt es heute nicht mehr?",
+   "antworten": [
+    "Krokodil",
+    "Tyrannosaurus Rex",
+    "Schildkröte"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der T-Rex starb vor etwa 66 Millionen Jahren aus. Unser Glück!"
+  },
+  {
+   "kategorie": "Geschichte",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wer wurde im alten Ägypten in Pyramiden begraben?",
+   "antworten": [
+    "Piraten",
+    "Cowboys",
+    "Pharaonen"
+   ],
+   "richtig": 2,
+   "erklaerung": "Pharaonen waren die Könige im alten Ägypten."
+  },
+  {
+   "kategorie": "Geschichte",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Womit schrieben die Menschen im Mittelalter?",
+   "antworten": [
+    "Mit Federkielen",
+    "Mit Kugelschreibern",
+    "Mit Filzstiften"
+   ],
+   "richtig": 0,
+   "erklaerung": "Mit Gänsefedern und Tinte. Die Gans wurde vorher hoffentlich gefragt."
+  },
+  {
+   "kategorie": "Technik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was braucht eine Taschenlampe, damit sie leuchtet?",
+   "antworten": [
+    "Benzin",
+    "Strom aus der Batterie",
+    "Wasser"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Batterie liefert den Strom. Bei Luma geht es auch mit Magie."
+  },
+  {
+   "kategorie": "Technik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Fahrzeug fährt auf Schienen?",
+   "antworten": [
+    "Fahrrad",
+    "Traktor",
+    "Straßenbahn"
+   ],
+   "richtig": 2,
+   "erklaerung": "Straßenbahnen und Züge rollen auf Schienen."
+  },
+  {
+   "kategorie": "Technik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was macht ein Windrad?",
+   "antworten": [
+    "Strom aus Wind",
+    "Wind aus Strom",
+    "Regen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Wind dreht die Flügel, und daraus wird Strom gemacht."
+  },
+  {
+   "kategorie": "Technik",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wozu benutzt man einen Kompass?",
+   "antworten": [
+    "Um die Zeit zu messen",
+    "Um die Richtung zu finden",
+    "Um Fieber zu messen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Nadel zeigt nach Norden. Falls man sich mal verspringt!"
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was gehört nicht in diese Reihe?",
+   "antworten": [
+    "Der erste Kreis",
+    "Der letzte Kreis",
+    "Das blaue Quadrat"
+   ],
+   "richtig": 2,
+   "erklaerung": "Alle anderen sind rote Kreise. Das Quadrat hat sich verlaufen!",
+   "bild": "frage_reihe"
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welche Zahl kommt als Nächstes: 2, 4, 6, 8 …?",
+   "antworten": [
+    "10",
+    "9",
+    "12"
+   ],
+   "richtig": 0,
+   "erklaerung": "Immer zwei dazu: 8 + 2 = 10.",
+   "tipp": "Es geht immer im gleichen Schritt weiter."
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was wird nasser, je mehr es trocknet?",
+   "antworten": [
+    "Ein Stein",
+    "Ein Handtuch",
+    "Eine Kerze"
+   ],
+   "richtig": 1,
+   "erklaerung": "Das Handtuch! Es trocknet euch ab und wird selber nass."
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welche Zahl kommt als Nächstes: 1, 2, 4, 8 …?",
+   "antworten": [
+    "10",
+    "12",
+    "16"
+   ],
+   "richtig": 2,
+   "erklaerung": "Jede Zahl wird verdoppelt: 8 + 8 = 16.",
+   "tipp": "Verdoppelt!"
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Luma ist älter als Mika. Mika ist älter als Tim. Wer ist am jüngsten?",
+   "antworten": [
+    "Tim",
+    "Mika",
+    "Luma"
+   ],
+   "richtig": 0,
+   "erklaerung": "Luma, Mika, Tim. Tim ist der Jüngste!",
+   "tipp": "Stellt euch alle drei in einer Reihe vor."
+  },
+  {
+   "kategorie": "Logik",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Gestern war Montag. Welcher Tag ist morgen?",
+   "antworten": [
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag"
+   ],
+   "richtig": 1,
+   "erklaerung": "Gestern Montag, heute Dienstag, morgen Mittwoch!",
+   "tipp": "Welcher Tag ist heute?"
+  },
+  {
+   "kategorie": "Allgemeinwissen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Tage hat eine Woche?",
+   "antworten": [
+    "5",
+    "10",
+    "7"
+   ],
+   "richtig": 2,
+   "erklaerung": "Sieben! Und das Wochenende ist immer zu kurz."
+  },
+  {
+   "kategorie": "Allgemeinwissen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welche Nummer wählt man, wenn es brennt?",
+   "antworten": [
+    "112",
+    "123",
+    "999"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die 112! Dort meldet sich die Feuerwehr. Merkt sie euch gut!",
+   "tipp": "Sie beginnt mit zwei Einsen."
+  },
+  {
+   "kategorie": "Allgemeinwissen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Woraus wird Brot gebacken?",
+   "antworten": [
+    "Aus Sand",
+    "Aus Mehl",
+    "Aus Käse"
+   ],
+   "richtig": 1,
+   "erklaerung": "Mehl, Wasser und etwas Hefe oder Sauerteig. Mmmh!"
+  },
+  {
+   "kategorie": "Allgemeinwissen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie nennt man dieses Haus aus Schnee?",
+   "antworten": [
+    "Zelt",
+    "Leuchtturm",
+    "Iglu"
+   ],
+   "richtig": 2,
+   "erklaerung": "Ein Iglu! Drinnen ist es viel wärmer als draußen.",
+   "bild": "frage_iglu"
+  },
+  {
+   "kategorie": "Allgemeinwissen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Monat kommt nach dem Dezember?",
+   "antworten": [
+    "Januar",
+    "November",
+    "März"
+   ],
+   "richtig": 0,
+   "erklaerung": "Januar! Ein ganz neues Jahr fängt an."
+  },
+  {
+   "kategorie": "Sport",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?",
+   "antworten": [
+    "9",
+    "11",
+    "15"
+   ],
+   "richtig": 1,
+   "erklaerung": "Elf, mit dem Torwart. Und ein Ball für alle!"
+  },
+  {
+   "kategorie": "Sport",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Bei welchem Sport braucht man ein Pferd?",
+   "antworten": [
+    "Schwimmen",
+    "Tischtennis",
+    "Reiten"
+   ],
+   "richtig": 2,
+   "erklaerung": "Reiten! Tischtennis mit Pferd ist sehr schwierig."
+  },
+  {
+   "kategorie": "Sport",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie oft gibt es Olympische Sommerspiele?",
+   "antworten": [
+    "Alle 4 Jahre",
+    "Jedes Jahr",
+    "Alle 10 Jahre"
+   ],
+   "richtig": 0,
+   "erklaerung": "Alle vier Jahre treffen sich Sportler aus der ganzen Welt."
+  },
+  {
+   "kategorie": "Sport",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Was wirft man beim Basketball in den Korb?",
+   "antworten": [
+    "Einen Speer",
+    "Einen Ball",
+    "Eine Scheibe"
+   ],
+   "richtig": 1,
+   "erklaerung": "Einen Ball! Und bitte keine schmutzigen Socken."
+  },
+  {
+   "kategorie": "Musik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Instrument hat schwarze und weiße Tasten?",
+   "antworten": [
+    "Trommel",
+    "Geige",
+    "Klavier"
+   ],
+   "richtig": 2,
+   "erklaerung": "Das Klavier! Ein großes hat 88 Tasten.",
+   "bild": "frage_klavier"
+  },
+  {
+   "kategorie": "Musik",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Womit spielt man eine Trommel?",
+   "antworten": [
+    "Mit Stöcken oder Händen",
+    "Mit einem Bogen",
+    "Mit der Nase"
+   ],
+   "richtig": 0,
+   "erklaerung": "Mit Stöcken oder Händen. Die Nase geht auch, tut aber weh."
+  },
+  {
+   "kategorie": "Musik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Saiten hat eine normale Gitarre?",
+   "antworten": [
+    "4",
+    "6",
+    "10"
+   ],
+   "richtig": 1,
+   "erklaerung": "Sechs Saiten. Eine Geige hat nur vier."
+  },
+  {
+   "kategorie": "Musik",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches ist ein Blasinstrument?",
+   "antworten": [
+    "Gitarre",
+    "Trommel",
+    "Trompete"
+   ],
+   "richtig": 2,
+   "erklaerung": "Bei der Trompete pustet man kräftig hinein. Töröö!"
+  },
+  {
+   "kategorie": "Farben",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was entsteht, wenn man Blau und Gelb mischt?",
+   "antworten": [
+    "Grün",
+    "Lila",
+    "Orange"
+   ],
+   "richtig": 0,
+   "erklaerung": "Blau und Gelb ergeben Grün. Fast alles hier im Wald!",
+   "tipp": "Schaut euch die Wiese an."
+  },
+  {
+   "kategorie": "Farben",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was entsteht, wenn man Rot und Weiß mischt?",
+   "antworten": [
+    "Braun",
+    "Rosa",
+    "Grün"
+   ],
+   "richtig": 1,
+   "erklaerung": "Rosa! Wie ein sehr glückliches Schwein."
+  },
+  {
+   "kategorie": "Farben",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welche Farben braucht man für Orange?",
+   "antworten": [
+    "Blau und Rot",
+    "Grün und Weiß",
+    "Rot und Gelb"
+   ],
+   "richtig": 2,
+   "erklaerung": "Rot und Gelb. Mikas Jacke hat davon eine Menge!"
+  },
+  {
+   "kategorie": "Farben",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welche Farbe zeigt die Ampel, wenn man gehen darf?",
+   "antworten": [
+    "Grün",
+    "Rot",
+    "Blau"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Grün darf man gehen. Trotzdem immer schauen!"
+  },
+  {
+   "kategorie": "Formen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie heißt diese Form?",
+   "antworten": [
+    "Viereck",
+    "Dreieck",
+    "Kreis"
+   ],
+   "richtig": 1,
+   "erklaerung": "Drei Ecken: ein Dreieck! Die Mathematiker waren da nicht sehr kreativ.",
+   "bild": "frage_dreieck"
+  },
+  {
+   "kategorie": "Formen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Ecken hat diese Form?",
+   "antworten": [
+    "5",
+    "8",
+    "6"
+   ],
+   "richtig": 2,
+   "erklaerung": "Ein Sechseck! Bienen bauen ihre Waben genau so.",
+   "bild": "frage_sechseck"
+  },
+  {
+   "kategorie": "Formen",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Ecken hat ein Kreis?",
+   "antworten": [
+    "Keine",
+    "Eine",
+    "Vier"
+   ],
+   "richtig": 0,
+   "erklaerung": "Keine einzige! Deshalb rollt er so gut.",
+   "bild": "frage_kreis"
+  },
+  {
+   "kategorie": "Formen",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welche Form hat ein normaler Spielwürfel auf jeder Seite?",
+   "antworten": [
+    "Kreis",
+    "Quadrat",
+    "Dreieck"
+   ],
+   "richtig": 1,
+   "erklaerung": "Jede Seite ist ein Quadrat: vier gleich lange Seiten."
+  },
+  {
+   "kategorie": "Umwelt",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wohin gehört leeres Papier?",
+   "antworten": [
+    "In den Wald",
+    "In den Biomüll",
+    "In die Papiertonne"
+   ],
+   "richtig": 2,
+   "erklaerung": "Aus altem Papier wird neues gemacht. Der Wald sagt danke!"
+  },
+  {
+   "kategorie": "Umwelt",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was hilft der Umwelt?",
+   "antworten": [
+    "Licht ausmachen",
+    "Wasser laufen lassen",
+    "Müll liegen lassen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Licht aus im leeren Zimmer: Das spart Strom."
+  },
+  {
+   "kategorie": "Umwelt",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Warum sind Bienen so wichtig?",
+   "antworten": [
+    "Sie fressen Müll",
+    "Sie bestäuben Blüten",
+    "Sie machen Regen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Ohne Bestäubung gäbe es viel weniger Obst."
+  },
+  {
+   "kategorie": "Umwelt",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches Verkehrsmittel macht am wenigsten Dreck?",
+   "antworten": [
+    "Auto",
+    "Flugzeug",
+    "Fahrrad"
+   ],
+   "richtig": 2,
+   "erklaerung": "Das Fahrrad! Es braucht nur Beine und ein Frühstück."
+  },
+  {
+   "kategorie": "Wissenschaft",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was passiert mit Eis in der Sonne?",
+   "antworten": [
+    "Es schmilzt",
+    "Es brennt",
+    "Es wird größer"
+   ],
+   "richtig": 0,
+   "erklaerung": "Es schmilzt zu Wasser. Also Eiswaffel schnell essen!"
+  },
+  {
+   "kategorie": "Wissenschaft",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was zieht ein Magnet an?",
+   "antworten": [
+    "Holz",
+    "Eisen",
+    "Papier"
+   ],
+   "richtig": 1,
+   "erklaerung": "Magnete mögen Eisen. Holz lassen sie links liegen."
+  },
+  {
+   "kategorie": "Wissenschaft",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Bei wie viel Grad Celsius gefriert Wasser?",
+   "antworten": [
+    "10 Grad",
+    "100 Grad",
+    "0 Grad"
+   ],
+   "richtig": 2,
+   "erklaerung": "Bei 0 Grad wird Wasser zu Eis, bei 100 Grad kocht es."
+  },
+  {
+   "kategorie": "Wissenschaft",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Was hält uns auf der Erde fest?",
+   "antworten": [
+    "Die Schwerkraft",
+    "Der Wind",
+    "Klebstoff"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Schwerkraft zieht uns an. Sonst wäre jeder Sprung sehr lang!"
+  },
+  {
+   "kategorie": "Wissenschaft",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Womit kann man winzige Dinge groß sehen?",
+   "antworten": [
+    "Teleskop",
+    "Mikroskop",
+    "Fernseher"
+   ],
+   "richtig": 1,
+   "erklaerung": "Das Mikroskop! Mit dem Teleskop schaut man zu den Sternen."
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Pferd",
+    "Huhn",
+    "Kuckuck"
+   ],
+   "richtig": 2,
+   "erklaerung": "Kuckuck! Er ruft den ganzen Tag seinen eigenen Namen.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_kuckuck"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Specht",
+    "Löwe",
+    "Schwein"
+   ],
+   "richtig": 0,
+   "erklaerung": "Tok-tok-tok! Der Specht klopft mit dem Schnabel an Bäume.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_specht"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Esel",
+    "Kuh",
+    "Elefant"
+   ],
+   "richtig": 1,
+   "erklaerung": "Muuuh! Der Magen der Kuh hat vier Kammern, und sie kaut fast den ganzen Tag.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_kuh"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Huhn",
+    "Wolf",
+    "Katze"
+   ],
+   "richtig": 2,
+   "erklaerung": "Miau! Übersetzt heißt das meistens: Futter, bitte.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_katze"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Hund",
+    "Schwein",
+    "Pferd"
+   ],
+   "richtig": 0,
+   "erklaerung": "Wuff! Hunde können viel besser riechen als wir.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_hund"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Elefant",
+    "Eule",
+    "Löwe"
+   ],
+   "richtig": 1,
+   "erklaerung": "Huhu! Die Eule ist nachts wach und kann den Kopf sehr weit drehen.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_eule"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Löwe",
+    "Schwein",
+    "Biene"
+   ],
+   "richtig": 2,
+   "erklaerung": "Summ! Bienen schlagen über 200-mal pro Sekunde mit den Flügeln.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_biene"
+  }
+ ]
+}

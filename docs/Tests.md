@@ -1,0 +1,16 @@
+# Tests
+
+Alle Befehle im Ordner `game` ausführen. Die Tests benutzen den Spielstand des angemeldeten Nutzers: **eigenen Spielstand vorher sichern** (`%APPDATA%/Weltenspringer`).
+
+| Test | Befehl | prüft |
+|---|---|---|
+| Systemtest (unter 1 Minute) | `godot --headless --fixed-fps 60 res://tests/system.tscn` | Eingaben zweier Gamepads getrennt, Gamepad + Tastatur, geteilte Tastatur, Fragen und Mischung, Laden aller Kapitel, Herzen, Blase, leichter Modus, Speichern/Laden, defekter Spielstand, Vollständigkeit der Sammelobjekte |
+| Spieltest-Bot | `godot --headless --fixed-fps 60 res://tests/bot.tscn -- level=0` (0, 1, 2; `tausch` vertauscht die Rollen, `cp=3` startet am Kontrollpunkt) | spielt ein Kapitel nur über Spieleingaben komplett durch: alle Pflichträtsel, Quiz, Verfolgung, Boss, Portal |
+| Bildschirmfotos | `godot res://tests/shots.tscn -- level=0 xs=8,47` | Ansicht einzelner Stellen, Bilder im Benutzerordner |
+| Posen | `godot res://tests/puppen.tscn` | alle Animationszustände beider Figuren |
+
+## Von Hand zu prüfen
+- zwei echte Controller am Windows-PC (Vibration, An- und Abstecken im Spiel)
+- Bildrate auf der Zielgrafikkarte (Einstellungen > Grafik)
+- Klang und Lautstärke
+- Spielen mit Kindern: Verständlichkeit, Schwierigkeit, Spielzeit

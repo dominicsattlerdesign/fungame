@@ -1,0 +1,64 @@
+@tool
+class_name Backdrop extends Node3D
+## Hintergrundlandschaft: Hügel mit Wald, Bergsilhouetten, Fluss über die ganze Levellänge.
+@export var length := 200.0
+@export var water_y := -5.0
+@export var start_z := -11.0
+@export var seed_ := 3
+@export var density := 1.0
+@export var species: PackedStringArray = ["tree_oak_a", "tree_oak_b", "tree_fir", "tree_blossom"]
+@export var ridge_a := Color(0.42, 0.62, 0.74)
+@export var ridge_b := Color(0.60, 0.76, 0.86)
+@export var ridge_low := Color(0.78, 0.90, 0.92)
+@export var shallow := Color(0.18, 0.78, 0.74)
+@export var deep := Color(0.02, 0.22, 0.42)
+var _n := FastNoiseLite.new()
+
+func bh(x: float, z: float) -> float:
+	var d := -(z - start_z); var bank := smoothstep(0.0, 9.0, d + _n.get_noise_1d(x * 1.2) * 9.0)
+	var hills := (_n.get_noise_2d(x * 0.8, z * 1.3) * 0.5 + 0.5) * 6.0 * smoothstep(4, 45, d) + d * 0.05
+	return lerpf(water_y - 2.5, water_y + 3.0 + hills + _n.get_noise_2d(x * 4, z * 4) * 1.0, bank)
+
+func _ready():
+	_n.seed = seed_; _n.frequency = 0.02
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var x0 := -55.0; var x1 := length + 55.0; var nx := int((x1 - x0) / 2.6); var nz := 30
+	for i in nx + 1:
+		for j in nz + 1: var z := start_z - pow(float(j) / nz, 1.35) * 85.0; var x := lerpf(x0, x1, float(i) / nx); st.set_color(Color(0, 0, 0)); st.add_vertex(Vector3(x, bh(x, z), z))
+	for i in nx:
+		for j in nz: var q := i * (nz + 1) + j; for k in [q, q + 1, q + nz + 2, q, q + nz + 2, q + nz + 1]: st.add_index(k)
+	st.generate_normals(); var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = Ground.terrain_mat(); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
+	var r := RandomNumberGenerator.new(); r.seed = seed_ * 31; var T := {}
+	for i in int((x1 - x0) * 1.5 * density):
+		var z := start_z - 5.0 - pow(r.randf(), 1.3) * 62.0; var x := r.randf_range(x0, x1); var y := bh(x, z)
+		if y < water_y + 1.2 or _n.get_noise_2d(x * 2.5, z * 2.5 + 99) < -0.12: continue
+		var n: String = species[r.randi() % species.size()]
+		if _n.get_noise_2d(x * 1.1, z + 300.0) > 0.18 and species.has("tree_fir"): n = "tree_fir"
+		_put(T, n, Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(0.9, 1.7)), Vector3(x, y - 0.1, z)))
+	for i in int((x1 - x0) * 0.9):
+		var z := start_z - 2.0 - r.randf() * 14.0; var x := r.randf_range(x0, x1); var y := bh(x, z)
+		if y > water_y + 0.5: _put(T, ["bush_a", "bush_b", "fern", "rock_a", "rock_b", "flower_yellow", "flower_pink", "fern", "bush_c"][r.randi() % 9], Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(0.9, 1.9)), Vector3(x, y, z)))
+		elif y > water_y - 1.6: _put(T, "reed" if r.randf() < 0.75 else "rock_c", Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(1.0, 1.6)), Vector3(x, water_y - 0.1, z)))
+	for i in int((x1 - x0) * 0.12): var z := r.randf_range(start_z + 1.0, start_z - 4.0); var x := r.randf_range(x0, x1); if bh(x, z) < water_y - 0.4: _put(T, "lily", Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(1.0, 1.8)), Vector3(x, water_y + 0.05, z)))
+	for k in T: _emit(k, T[k])
+	_ridge(-105, 17, 9, ridge_a, 5.0); _ridge(-150, 30, 17, ridge_b, 8.0)
+	var w := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(x1 - x0, 60); pm.subdivide_width = int((x1 - x0) / 1.6); pm.subdivide_depth = 36; w.mesh = pm; w.position = Vector3((x0 + x1) / 2, water_y, -8); w.name = "Wasser"
+	w.material_override = water_mat(shallow, deep); w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(w)
+	var bed := MeshInstance3D.new(); var bm := PlaneMesh.new(); bm.size = Vector2(x1 - x0, 60); bed.mesh = bm; bed.position = w.position + Vector3(0, -3.4, 0); bed.material_override = Ground.terrain_mat(); add_child(bed)
+	Ground.terrain_mat().set_shader_parameter("water_y", water_y)
+
+static func water_mat(a := Color(0.18, 0.78, 0.74), b := Color(0.02, 0.22, 0.42), flow := 0.05) -> ShaderMaterial:
+	return Mat.make("water", {"n1": Mat.tex("water_n"), "n2": Mat.tex("water_n2"), "caus": Mat.tex("caustics"), "shallow": a, "deep": b, "flow": flow})
+
+func _put(T: Dictionary, n: String, t: Transform3D):
+	var k := n + "|" + str(int(floor(t.origin.x / 40.0))); if not T.has(k): T[k] = []
+	T[k].append(t)
+func _emit(k: String, a: Array):
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Mat.mesh(k.get_slice("|", 0)); mm.instance_count = a.size()
+	for i in a.size(): mm.set_instance_transform(i, a[i])
+	var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
+func _ridge(z: float, top: float, amp: float, c: Color, step_: float):
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); var x := -190.0; var i := 0
+	while x < length + 190.0:
+		var y := top * 0.55 + absf(_n.get_noise_2d(x * 0.9, z)) * amp * 2.6 + _n.get_noise_2d(x * 4.0, z) * amp * 0.35 + (step_ * 0.4 if i % 3 == 0 else 0.0)
+		st.set_uv(Vector2(x / 100.0, 1)); st.add_vertex(Vector3(x, y, z)); st.set_uv(Vector2(x / 100.0, 0)); st.add_vertex(Vector3(x, -12, z)); x += step_; i += 1
+	var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = Mat.make("ridge", {"top": c, "bottom": ridge_low, "noise_t": Mat.tex("noise")}); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)

@@ -1,0 +1,66 @@
+; Die Weltenspringer – Godot 4.5
+config_version=5
+
+[application]
+
+config/name="Die Weltenspringer"
+config/description="Kooperatives 2-Spieler-Abenteuer für Kinder"
+config/version="0.1.0"
+run/main_scene="res://scenes/main_menu.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Weltenspringer"
+config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.07, 0.09, 0.2, 1)
+boot_splash/show_image=false
+config/icon="res://art/icon.png"
+
+[autoload]
+
+Inp="*res://scripts/core/inp.gd"
+Snd="*res://scripts/core/snd.gd"
+Quiz="*res://scripts/core/quiz.gd"
+Game="*res://scripts/core/game.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+
+[layer_names]
+
+3d_physics/layer_1="Welt"
+3d_physics/layer_2="Spieler"
+3d_physics/layer_3="Einweg-Plattformen"
+3d_physics/layer_4="Kreaturen"
+3d_physics/layer_5="Spielerbarriere"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/atlas_size=2048
+environment/ssao/quality=1
+textures/default_filters/anisotropic_filtering_level=3
+textures/canvas_textures/default_texture_filter=3
+
+[shader_globals]
+
+player_a={
+"type": "vec3",
+"value": Vector3(0, -999, 0)
+}
+player_b={
+"type": "vec3",
+"value": Vector3(0, -999, 0)
+}
