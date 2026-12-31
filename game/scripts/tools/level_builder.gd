@@ -4,8 +4,6 @@ extends Node
 var L: Level
 var cnt := {}
 var r := RandomNumberGenerator.new()
-const TREES := ["tree_oak_a", "tree_oak_b", "tree_blossom", "tree_fir", "tree_teal"]
-const SMALL := ["bush_a", "bush_b", "bush_c", "fern", "rock_c", "mush_red", "stump", "mush_glow", "rock_a"]
 
 func _ready():
 	for b in [wald1, wald2, wald3]: b.call()
@@ -17,7 +15,7 @@ func add(n: Node3D, nm: String, p: Vector3, props := {}, grp := "Objekte") -> No
 	for k in props: n.set(k, props[k])
 	par.add_child(n); n.owner = L; return n
 func begin(id: String, title: String, music: String, mood: String, length: float, wy: float, bd := {}, lf := {}):
-	L = Level.new(); L.name = id.capitalize(); L.level_id = id; L.title = title; L.music = music; L.max_x = length; L.water_y = wy; cnt = {}; r.seed = hash(id)
+	L = Level.new(); L.world = Welt.cur; L.name = id.capitalize(); L.level_id = id; L.title = title; L.music = music; L.max_x = length; L.water_y = wy; cnt = {}; r.seed = hash(id)
 	add(Mood.new(), "Stimmung", Vector3.ZERO, {"preset": mood}, "Umgebung"); bd.merge({"length": length, "water_y": wy, "seed_": hash(id) % 50}); add(Backdrop.new(), "Hintergrund", Vector3.ZERO, bd, "Umgebung"); lf.merge({"length": length, "water_y": wy}); add(Life.new(), "Leben", Vector3.ZERO, lf, "Umgebung")
 func finish():
 	var p := PackedScene.new(); var e := p.pack(L); var f := "res://levels/%s.tscn" % L.level_id; var s := ResourceSaver.save(p, f); var n := 0
@@ -31,9 +29,9 @@ func g(a: Array, props := {}, trees := 1.0) -> Ground:
 	if trees > 0:
 		var x: float = a[0] + 1.5; var e: float = a[a.size() - 2] - 1.5
 		while x < e:
-			prop(TREES[r.randi() % 5] if r.randf() < 0.75 else "mush_violet", x, o.h(x - a[0]) + 0.9, r.randf_range(-5.6, -4.4) + o.position.z, r.randf_range(0.7, 1.05)); x += r.randf_range(3.2, 6.5) / trees
+			prop(Welt.v("trees")[r.randi() % 5] if r.randf() < 0.75 else Welt.v("alt"), x, o.h(x - a[0]) + 0.9, r.randf_range(-5.6, -4.4) + o.position.z, r.randf_range(0.7, 1.05)); x += r.randf_range(3.2, 6.5) / trees
 		x = a[0] + 1.0
-		while x < e: prop(SMALL[r.randi() % SMALL.size()], x, o.h(x - a[0]) + 0.05, r.randf_range(-3.3, -2.3) + o.position.z, r.randf_range(0.6, 1.1)); x += r.randf_range(2.0, 4.5) / trees
+		while x < e: prop(Welt.v("small")[r.randi() % Welt.v("small").size()], x, o.h(x - a[0]) + 0.05, r.randf_range(-3.3, -2.3) + o.position.z, r.randf_range(0.6, 1.1)); x += r.randf_range(2.0, 4.5) / trees
 	return o
 func prop(m: String, x: float, y: float, z := -3.0, s := 1.0, p := {}): p.merge({"model": m, "size": s, "turn": r.randf_range(0, 360)}); return add(Prop.new(), "Deko", Vector3(x, y, z), p, "Deko")
 func cliff(a: Array, z: float): g(a, {"solid": false, "path": false, "z": z, "back": 5.0}, 0.8)

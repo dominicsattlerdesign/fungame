@@ -20,14 +20,15 @@ func _ready():
 		if m == "garderobe": var s := Shop.new(); s.free = true; mm._win(s)
 		await idle(60 if m != "credits" else 600); await snap("menu_" + m, 5); get_tree().quit(); return
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED; var li := int(arg("level", "0")); Game.data.level = li; ch.call(Game.LEVELS[li].scene); await idle(4); while Level.me == null or Level.me.players.size() < 2: await get_tree().process_frame
-	var L := Level.me; await idle(20)
+	var L := Level.me; for f in ["intro", "maus", "boss_intro"]: L.set_flag(f, true)
+	await idle(20)
 	for q in arg("xs", "8").split(","):
-		var x := float(q); var y := L.ground_y(x); if y < -900: y = 3.0
+		var x := float(q.get_slice(":", 0)); var y := L.ground_y(x) if not ":" in q else float(q.get_slice(":", 1)); if y < -900: y = 3.0
 		for i in 2: L.players[i].warp(Vector3(x - 1.2 + i * 2.4, y + 0.1, 0)); L.players[i].inv = 0
 		L.cam.snap(); await idle(int(arg("n", "50"))); if arg("nohint") != "": L.hud.hint_t = 0
 		L.cam.snap()
 		if m == "pause": L.hud.pause(); await idle(30)
 		if m == "summary": L.hud.summary(li); await idle(40)
 		if m == "shop": L.hud.shop(); await idle(30)
-		await snap("l%d_%s%s" % [li + 1, q, m], 10)
+		await snap("l%d_%s%s" % [li + 1, q.replace(":", "_"), m], 10)
 	get_tree().quit()

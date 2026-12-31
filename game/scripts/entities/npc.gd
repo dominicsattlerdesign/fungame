@@ -22,7 +22,7 @@ func prompt(_g) -> String: return "Einkaufen" if action == "shop" else "Reden"
 func _process(_d): bub.position.y = height + 0.45 + sin(Time.get_ticks_msec() * 0.004) * 0.08
 func _physics_process(_d):
 	if ed() or not auto_ or lvl.cut or lvl.flag(flag) or talking: return
-	for p in lvl.players: if p.alive() and p.is_on_floor() and near(p, 3.2): use(p); return
+	for p in lvl.players: if p.alive() and (p.is_on_floor() or p.swim) and near(p, 3.2): use(p); return
 func parse(t: String) -> Array:
 	var o := []
 	for l in t.split("\n"):

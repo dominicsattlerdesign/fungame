@@ -15,17 +15,21 @@ var qz_pic := CenterContainer.new()
 var qz_who: Label
 var boss_b: Control
 var boss_h := Ui.hbox(4)
+var boss_i: TextureRect
+var boss_n: Label
 var frames: Array = []
+var luft: Array = []
 func _ready():
 	layer = 10; root.theme = Ui.theme(); root.set_anchors_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(root)
 	for p in 2:
 		var h: int = Game.hero_of(p); var pn := Ui.panel(Game.COLORS[h].lightened(0.72), 34, 10); pn.position = Vector2(28, 24) if p == 0 else Vector2(1920 - 28 - 330, 24); pn.size = Vector2(330, 104); root.add_child(pn); var hb := Ui.hbox(8); pn.add_child(hb); hb.add_child(Ui.portrait("hero%d" % h, 84)); var v := Ui.vbox(-2); hb.add_child(v); v.add_child(Ui.label("%d  %s" % [p + 1, Game.HEROES[h]], 32, Game.COLORS[h].darkened(0.45))); var hh := Ui.hbox(2); v.add_child(hh); frames.append(pn)
+		var ab := ProgressBar.new(); ab.show_percentage = false; ab.max_value = 1; ab.custom_minimum_size = Vector2(300, 24); ab.add_theme_stylebox_override("background", Ui.box(Color("c8dcee"), 12, 4, Ui.INK, 0, 0)); ab.add_theme_stylebox_override("fill", Ui.box(Color("5ad8ff"), 12, 4, Ui.INK, 0, 0)); ab.position = pn.position + Vector2(15, 122); ab.visible = false; root.add_child(ab); luft.append(ab)
 		for i in 3: var t := Ui.tex("ui_herz", 46); hh.add_child(t); hearts[p].append(t)
 	var mid := Ui.hbox(26); mid.alignment = BoxContainer.ALIGNMENT_CENTER; mid.position = Vector2(560, 28); mid.size = Vector2(800, 70); root.add_child(mid)
 	for k in [["coins", "ui_muenze"], ["gems", "ui_kristall"], ["stars", "ui_stern"]]: var b := Ui.hbox(8); b.add_child(Ui.tex(k[1], 58)); var l := Ui.label("0", 44, Color.WHITE, 14); b.add_child(l); mid.add_child(b); cl[k[0]] = l
 	hint_p = Ui.panel(Color(1, 0.965, 0.886, 0.96), 34, 20); hint_p.visible = false; root.add_child(hint_p); hint_l = Ui.label("", 34); hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; hint_p.add_child(hint_l)
 	toasts.position = Vector2(1390, 170); toasts.size = Vector2(500, 10); toasts.alignment = BoxContainer.ALIGNMENT_BEGIN; root.add_child(toasts)
-	_quiz_ui(); boss_b = Ui.panel(Color("e6d4ff"), 30, 12); boss_b.position = Vector2(690, 112); boss_b.visible = false; root.add_child(boss_b); var bh := Ui.hbox(14); boss_b.add_child(bh); bh.add_child(Ui.tex("koenig", 70)); bh.add_child(Ui.label("König Grummelpilz", 34)); bh.add_child(boss_h)
+	_quiz_ui(); boss_b = Ui.panel(Color("e6d4ff"), 30, 12); boss_b.position = Vector2(690, 112); boss_b.visible = false; root.add_child(boss_b); var bh := Ui.hbox(14); boss_b.add_child(bh); boss_i = Ui.tex("koenig", 70); bh.add_child(boss_i); boss_n = Ui.label("König Grummelpilz", 34); bh.add_child(boss_n); bh.add_child(boss_h)
 	Game.changed.connect(refresh)
 func _quiz_ui():
 	qz = Ui.panel(Color("fff6e2"), 40, 22); qz.visible = false; qz.position = Vector2(360, 128); qz.custom_minimum_size = Vector2(1200, 0); root.add_child(qz); var h := Ui.hbox(26); qz.add_child(h); qz_pic.custom_minimum_size = Vector2(170, 170); h.add_child(qz_pic); var v := Ui.vbox(8); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(v); var t := Ui.hbox(20); v.add_child(t); qz_who = Ui.label("", 30, Color("c4502a")); t.add_child(qz_who); qz_n = Ui.label("", 30, Color("7a6aa0")); t.add_child(qz_n)
@@ -64,6 +68,7 @@ func refresh():
 	for k in cl: if cl[k].text != str(Game.data[k]): cl[k].text = str(Game.data[k]); cl[k].pivot_offset = cl[k].size / 2; cl[k].scale = Vector2(1.35, 1.35); cl[k].create_tween().tween_property(cl[k], "scale", Vector2.ONE, 0.25)
 func _process(d):
 	_marks()
+	if Level.me.players.size() == 2: for i in 2: var p: Player = Level.me.players[i]; luft[i].visible = p.swim and not Game.settings.easy and p.air < 0.97; luft[i].value = p.air; luft[i].modulate = Color(1, 0.5, 0.5) if p.air < 0.3 and fmod(p.air * 60, 1.0) < 0.5 else Color.WHITE
 	if Level.me.dialog and Level.me.dialog.active: hint_t = 0; hint_p.visible = false
 	if hint_t > 0:
 		hint_t -= d; hint_p.visible = true; hint_p.modulate.a = move_toward(hint_p.modulate.a, 1.0, d * 6); hint_p.reset_size(); hint_p.position = Vector2(960 - hint_p.size.x / 2, 1040 - hint_p.size.y)
@@ -85,7 +90,8 @@ func quiz_show(q: Dictionary, who: String, n: int, m: int):
 func quiz_progress(sel: int, k: float, at: Array): qz_bar.value = k; if qz.visible and sel < 0 and (at[0] >= 0) != (at[1] >= 0) or (at[0] != at[1] and at[0] >= 0 and at[1] >= 0): hint("Entscheidet gemeinsam: Stellt euch beide zur selben Antwort!", 0.6)
 func quiz_result(ok: bool, t: String): qz_q.text = ("Richtig! " if ok else "") + t; qz_q.add_theme_color_override("font_color", Color("2a8a3a") if ok else Color("b8452a")); qz_bar.visible = false; qz_who.text = ""; qz_n.text = ""; qz.reset_size(); Ui.pop(qz)
 func quiz_hide(): qz.visible = false
-func boss(hp: int):
+func boss(hp: int, name_ := "", bild := ""):
+	if name_ != "": boss_n.text = name_; boss_i.texture = load("res://art/sprites/%s.png" % bild); boss_b.reset_size(); boss_b.position.x = 960 - boss_b.size.x / 2
 	boss_b.visible = hp >= 0; for c in boss_h.get_children(): c.queue_free()
 	for i in 3: boss_h.add_child(Ui.tex("ui_herz" if i < hp else "ui_herz_leer", 56))
 # --- Fenster
@@ -98,9 +104,10 @@ func pause():
 	v.add_child(Ui.button("Sammelalbum", func(): var a := Album.new(); a.back = b; w.add_child(a), 520)); v.add_child(Ui.button("Einstellungen", func(): var o := Options.new(); o.back = b; w.add_child(o), 520))
 	v.add_child(Ui.button("Speichern und zum Menü", func(): Game.save(); Game.change("res://scenes/main_menu.tscn"), 520)); b.grab_focus()
 func shop(): var s := Shop.new(); open(s); await s.closed; await close(s); for p in Level.me.players: p.pup.dress()
+const SPL := {"wald3": "Der erste Sternsplitter gehört euch!\nWeiter geht es ins Unterwasserreich.", "meer2": "Der zweite Sternsplitter! Krakovius ist verliebt.\nAls Nächstes: das Dino-Tal!", "dino2": "Der dritte Sternsplitter! Rexi pfeift durch die Zahnlücke.\nAuf in die Wolkenstadt!", "wolken2": "Der vierte Sternsplitter! Alle Uhren gehen wieder.\nMhm, was duftet da? Das Süßigkeitenland!", "zucker2": "Der fünfte Sternsplitter! Die Kaiserin putzt Zähne.\nJetzt fehlt nur noch einer: im Weltraum!", "weltall2": "ALLE SECHS Sternsplitter!\nDas große Weltenportal leuchtet wieder!"}
 func summary(i: int):
 	var s: Dictionary = Level.me.stats; var p := Ui.panel(); p.custom_minimum_size = Vector2(980, 0); var v := Ui.vbox(20); p.add_child(v); var w := open(Ui.center(p, 0.35)); var t := Ui.label("Geschafft!", 84, Color("e8662a")); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t); var last := i + 1 >= Game.LEVELS.size()
-	var st := Ui.label("Der erste Sternsplitter gehört euch!\nDas Portal leuchtet wieder ein Stückchen heller." if last else "Kapitel „%s“ ist geschafft." % Game.LEVELS[i].name, 36); st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(st); var g := Ui.hbox(44); g.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(g)
+	var st := Ui.label(SPL[Game.LEVELS[i].id] if SPL.has(Game.LEVELS[i].id) else "Kapitel „%s“ ist geschafft." % Game.LEVELS[i].name, 36); st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(st); var g := Ui.hbox(44); g.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(g)
 	for k in [["ui_muenze", str(s.coins)], ["ui_kristall", str(s.gems)], ["ui_stern", "%d/3" % s.stars], ["ui_ok", "%d Quiz" % s.quiz]]: var b := Ui.vbox(2); b.add_child(Ui.tex(k[0], 100)); var l := Ui.label(k[1], 44); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; b.add_child(l); g.add_child(b)
 	var tm := Ui.label("Gemeinsame Zeit: %d:%02d Minuten" % [int(s.time) / 60, int(s.time) % 60], 30, Color("7a6aa0")); tm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(tm); var hb := Ui.hbox(24); hb.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(hb); var f: Button
 	if not last: f = Ui.button("Nächstes Kapitel", func(): Game.goto_level(i + 1), 420); hb.add_child(f)

@@ -11,6 +11,8 @@ var lvl_i := 0
 var shots := false
 var falls := 0
 var t0 := 0
+var cp0 := 0
+var bis := 99   ## nur bis zu diesem Speicherpunkt testen
 
 func arg(n: String, d := "") -> String:
 	for a in OS.get_cmdline_user_args(): if a == n: return "1"
@@ -22,11 +24,12 @@ func _ready():
 	get_tree().change_scene_to_file(Game.LEVELS[lvl_i].scene); await get_tree().process_frame; await get_tree().process_frame; L = Level.me
 	while L.players.size() < 2: await get_tree().process_frame
 	for h in 2: var x := W.new(); x.p = L.players[Game.player_of(h)]; x.i = x.p.idx; w.append(x)
-	t0 = Engine.get_physics_frames(); await [k1, k2, k3][lvl_i].call(int(arg("cp", "0")))
+	t0 = Engine.get_physics_frames(); cp0 = int(arg("cp", "0")); bis = int(arg("bis", "99")); await [k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13][lvl_i].call(cp0)
 	print("ERGEBNIS Kapitel %d: %s  Zeit %.0f s  Münzen %d Sterne %d Karten %d Blasen %d" % [lvl_i + 1, "OK" if fail == "" else "FEHLER " + fail, (Engine.get_physics_frames() - t0) / 60.0, Game.data.coins, Game.data.stars, Game.data.karten.size(), falls]); get_tree().quit(0 if fail == "" else 1)
 var was := [true, true]
 func _physics_process(d):
 	if w.size() < 2: return
+	if arg("spur") != "" and Engine.get_physics_frames() % 10 == 0: var q: Player = w[int(arg("spur")) - 1].p; print("%.2f M %.1f/%.1f v%.1f/%.1f fl%s j%d %s" % [Engine.get_physics_frames() / 60.0, q.global_position.x, q.global_position.y, q.velocity.x, q.velocity.y, q.is_on_floor(), q.jumps, str(w[int(arg("spur")) - 1].q[0]).left(24) if w[int(arg("spur")) - 1].q else "-"])
 	for x in w:
 		if was[x.i] and not x.p.alive(): falls += 1; print("  Blase %s bei %.1f/%.1f" % [Game.HEROES[x.p.hero], x.p.global_position.x, x.p.global_position.y])
 		was[x.i] = x.p.alive()
@@ -45,7 +48,7 @@ func _step(x: W, v: Dictionary, d: float):
 			var tx: float = c[1].call() if c[1] is Callable else c[1]; var dx := tx - pos.x; var s := signf(dx)
 			if Game.data.done.has(L.level_id): x.q.pop_front(); return
 			if absf(dx) < 0.3 and p.is_on_floor() and absf(p.velocity.x) < 9: x.q.pop_front(); return
-			v.x = s * clampf(absf(dx) * 1.2, 0.35, 1.0); var fl := p.is_on_floor(); var wall := ray(pos + Vector3(0, 0.45, 0), pos + Vector3(s * 0.75, 0.45, 0), 1) or ray(pos + Vector3(0, 1.2, 0), pos + Vector3(s * 0.75, 1.2, 0), 1); var hole := not ray(pos + Vector3(s * 0.5, 0.5, 0), pos + Vector3(s * 0.5, -1.6, 0)); var under := ray(pos + Vector3(0, 0.3, 0), pos + Vector3(0, -7, 0))
+			v.x = s * clampf(absf(dx) * 1.2, 0.35, 1.0); var fl := p.is_on_floor(); var wall := ray(pos + Vector3(0, 0.45 * p.gdir, 0), pos + Vector3(s * 0.75, 0.45 * p.gdir, 0), 1) or ray(pos + Vector3(0, 1.2 * p.gdir, 0), pos + Vector3(s * 0.75, 1.2 * p.gdir, 0), 1); var hole := not ray(pos + Vector3(s * 0.5, 0.5 * p.gdir, 0), pos + Vector3(s * 0.5, -1.6 * p.gdir, 0)); var under := ray(pos + Vector3(0, 0.3 * p.gdir, 0), pos + Vector3(0, -7 * p.gdir, 0))
 			if x.jc > 0: x.jc -= 1
 			for e in get_tree().get_nodes_in_group("hittable"):
 				if e is Enemy and e.kind != "gross" and absf(e.global_position.y - pos.y) < (2.4 if p.hero == 0 else 1.4) and signf(e.global_position.x - pos.x) == s and absf(e.global_position.x - pos.x) < (3.4 if p.hero == 0 else 6.5):
@@ -53,9 +56,10 @@ func _step(x: W, v: Dictionary, d: float):
 					else: v.x = 0.0
 					v.attack = Engine.get_physics_frames() % 30 < 4
 			if fl and x.jc <= 0 and absf(dx) > 0.5 and (wall or hole): x.jh = 24; x.jc = 30
-			elif not fl and x.jc <= 0 and x.jh <= 0 and p.jumps < 2 and p.velocity.y < -1.0 and (wall or not under or c.size() > 2): x.jh = 24; x.jc = 40
-			if p.hero == 1 and not fl and x.jh <= 0 and x.jc <= 0 and p.velocity.y < -1 and p.jumps >= 2 and not under: x.jh = 2
+			elif not fl and x.jc <= 0 and x.jh <= 0 and p.jumps < 2 and p.velocity.y * p.gdir < -1.0 and (wall or not under or c.size() > 2): x.jh = 24; x.jc = 40
+			if p.hero == 1 and not fl and x.jh <= 0 and x.jc <= 0 and p.velocity.y * p.gdir < -1 and p.jumps >= 2 and not under: x.jh = 2
 			if x.jh > 0: x.jh -= 1; v.jump = true
+			if p.ride and ray(pos + Vector3(0, 1.0, 0), pos + Vector3(s * 3.5, 1.0, 0), 1): v.attack = Engine.get_physics_frames() % 30 < 4
 		"hop":  # gezielter Sprung auf Ziel (x als Callable oder Zahl, y)
 			var tx: float = c[1].call() if c[1] is Callable else c[1]; var dx := tx - pos.x; x.st += 1
 			if x.st > 6 and p.is_on_floor() and absf(dx) < c[3] if c.size() > 3 else x.st > 6 and p.is_on_floor() and absf(dx) < 1.3: x.st = 0; x.jh = 0; x.q.pop_front(); return
@@ -63,7 +67,7 @@ func _step(x: W, v: Dictionary, d: float):
 			var rt := absf(dx) / 7.0; v.x = signf(dx) * clampf(absf(dx) * 0.9, 0.0, 1.0)
 			if x.st < 24: v.jump = x.st > 1
 			elif x.st < 26: v.jump = false
-			elif p.jumps < 2 and p.velocity.y < 1 and (pos.y < c[2] + 0.9 or absf(dx) > 3.0): x.jh = 22
+			elif p.jumps < 2 and p.velocity.y < 1 and (pos.y < c[2] - 0.1 or absf(dx) > 3.0): x.jh = 22
 			if x.jh > 0: x.jh -= 1; v.jump = true
 			elif p.hero == 1 and p.jumps >= 2 and p.velocity.y < -2 and absf(dx) > 1.2: v.jump = true
 		"wait": if c[1].call(): x.q.pop_front()
@@ -77,6 +81,60 @@ func _step(x: W, v: Dictionary, d: float):
 			if c[2].call(): x.q.pop_front(); return
 			v.x = c[1].x; v.y = c[1].y
 		"do": c[1].call(); x.q.pop_front()
+		"sw":  # schwimmen zu (x, y)
+			var z := Vector2(c[1] - pos.x, c[2] - pos.y); x.st += 1
+			if Game.data.done.has(L.level_id) or z.length() < (c[3] if c.size() > 3 else 0.8): x.st = 0; x.q.pop_front(); return
+			var n := z.normalized() * clampf(z.length(), 0.45, 1.0); v.x = n.x; v.y = n.y; if z.length() > 3.0: v.jump = x.st % 40 < 4
+			for e in get_tree().get_nodes_in_group("hittable"):
+				if e is Enemy and e.global_position.distance_to(pos) < (3.0 if p.hero == 0 else 6.0) and signf(e.global_position.x - pos.x) == signf(z.x): v.attack = x.st % 30 < 4; v.x *= 0.3; v.y = clampf(e.global_position.y - pos.y, -1, 1) * 0.6
+		"boss": _boss(x, v)
+		"luft":  # im Aufwind bleiben, bis Höhe c[2] erreicht ist
+			if pos.y > c[2]: x.q.pop_front(); x.st = 1; return
+			var dx: float = c[1] - pos.x; v.x = clampf(dx * 0.8, -1, 1); x.st += 1
+			if p.is_on_floor(): v.jump = x.st % 40 > 4 and x.st % 40 < 28
+			elif p.jumps < 2 and p.velocity.y < 0: v.jump = x.st % 20 < 8
+		"wind":  # Luma: dicht hinter Mika bleiben
+			var o := p.partner().global_position; if o.x > 80.5 and pos.x > 77: x.q.pop_front(); return
+			v.x = clampf((o.x - 0.9 - pos.x) * 2.0, -1, 1)
+		"rad":  # auf eine Gondel springen und oben wieder herunter
+			var R: Riesenrad = c[1]; var c0 := R.global_position; x.st += 1
+			if p.is_on_floor() and pos.x > c0.x + 1.2 and pos.y > c0.y + 1.8: x.st = 0; x.q.pop_front(); return
+			var auf = null; for q in R.ps: if absf(q.global_position.x - pos.x) < 1.5 and absf(q.global_position.y - pos.y) < 0.35: auf = q
+			if auf: v.x = clampf(auf.global_position.x - pos.x, -1, 1); x.jh = 0; return
+			for q in R.ps: var z: Vector3 = q.global_position; if z.x < c0.x - 0.5 and z.y > pos.y - 1.4 and z.y < pos.y + 1.6 and absf(z.x - pos.x) < 5.5: 
+				if p.is_on_floor(): x.jh = 22
+				v.x = clampf(z.x - pos.x, -1, 1)
+			if x.jh > 0: x.jh -= 1; v.jump = true
+		"flip":  # auf ein Schwerefeld treten, bis die Schwerkraft umgedreht ist
+			if p.gdir == c[2] and p.is_on_floor(): x.q.pop_front(); return
+			var dx: float = c[1] - pos.x; if p.gdir == c[2]: return
+			v.x = clampf(dx * 1.2, -1, 1); x.st += 1
+			for e in get_tree().get_nodes_in_group("hittable"): if e is Enemy and absf(e.global_position.y - pos.y) < 2.6 and signf(e.global_position.x - pos.x) == signf(dx) and absf(e.global_position.x - pos.x) < (3.0 if p.hero == 0 else 6.0): v.attack = x.st % 30 < 4; v.x = 0.0 if p.facing == signf(dx) else signf(dx) * 0.4
+			var s := signf(dx); if p.is_on_floor() and absf(dx) > 1.5 and ray(pos + Vector3(0, 0.45 * p.gdir, 0), pos + Vector3(s * 0.8, 0.45 * p.gdir, 0), 1): x.jh = 24
+			if x.jh > 0: x.jh -= 1; v.jump = true
+		"superp":  # Luma: auf dem Pudding stehen bleiben, bis Mika sie hochschleudert
+			if p.velocity.y > 20: x.st = 0; x.q.pop_front(); return
+			var dx: float = c[1] - pos.x; v.x = clampf(dx, -1, 1); v.y = -1.0; if absf(dx) > 1.0 and p.is_on_floor(): x.jh = 22
+			if x.jh > 0: x.jh -= 1; v.jump = true; v.y = 0.0
+		"bumm":  # Mika: hochspringen und Bodenschlag
+			x.st += 1; if L.flag("aufzug"): x.st = 0; x.q.pop_front(); return
+			var o := p.partner().global_position; v.x = clampf(63.2 - pos.x, -1, 1)
+			if o.y < 9.5 and absf(o.x - 64) < 1.4 and x.st % 90 > 20: v.jump = x.st % 90 < 40; v.ability = x.st % 90 > 44 and x.st % 90 < 48
+			else: v.y = -1.0
+		"auflift":
+			var b: Node3D = c[1].b; if p.is_on_floor() and absf(pos.y - b.global_position.y) < 0.4 and absf(pos.x - c[2]) < 1.2: x.q.pop_front(); return
+			if b.global_position.y < 9.2 or absf(pos.x - c[2]) < 2.0: v.x = clampf(c[2] - pos.x, -1, 1); if p.is_on_floor() and b.global_position.y > pos.y + 0.3: x.jh = 20
+			if x.jh > 0: x.jh -= 1; v.jump = true
+		"uhr":  # eigenen Zeiger auf die verlangte Zeit drehen
+			var U: Uhrraetsel = c[1]; if L.flag(U.flag): x.q.pop_front(); return
+			v["interact" if p.hero == 0 else "ability"] = true; var z := U.ziel(); var df: int = (z[0] - U.h) if p.hero == 0 else (z[1] / 5 - U.mi); if df != 0: v.x = 1.0
+		"riese":  # Riesenkreatur: Luma friert ein, Mika haut drauf
+			var e = null; for q in get_tree().get_nodes_in_group("hittable"): if q is Enemy and q.kind == "gross": e = q
+			x.st += 1; if e == null: x.q.pop_front(); return
+			var dx: float = e.global_position.x - pos.x; var s := signf(dx)
+			if p.hero == 1: v.x = s * 0.35 if p.facing != s else clampf(absf(dx) - 5.5, -1, 1) * s if absf(absf(dx) - 5.5) > 1.0 else 0.0; v.attack = not e.frozen and x.st % 34 < 4
+			elif e.frozen and absf(dx) < 2.7: v.x = s * 0.3 if p.facing != s else 0.0; v.attack = x.st % 28 < 4
+			else: v.x = clampf(absf(dx) - (2.4 if e.frozen else 6.0), -1, 1) * s
 func run(a: Array, b: Array, name_: String, limit := 40.0):
 	if fail != "": return
 	w[0].q = a.duplicate(true); w[1].q = b.duplicate(true); w[0].st = 0; w[1].st = 0; var f := Engine.get_physics_frames()
@@ -163,11 +221,7 @@ func k3(cp: int):
 			if is_instance_valid(e) and e.frozen: await run([["go", func(): return e.global_position.x - 2.6 if is_instance_valid(e) else 100.0], ["axis", Vector2(0.5, 0), func(): return w[0].p.facing > 0], ["frames", 4], ["tap", "attack"], ["frames", 35]], [], "Schlag %d" % (e.hp if is_instance_valid(e) else 0), 15)
 		check(gone.call(), "Riesenschleim besiegt"); await run([go(119)], [go(120)], "Tor 2", 30)
 	if cp < 4:
-		var c: TeamCannon = ent("Teamkanone1")
-		for a in [30.0, 40.5, 27.0, 32.0, 34.0, 25.0, 42.0, 29.0]:
-			if L.flag("kanone") or fail != "": break
-			await run([go(126), ["hold", "interact", func(): return absf(c.ang - a) < 0.4 and c.charge >= 1.0 and c.ball == null, func(): return Vector2(0, clampf((a - c.ang), -1, 1) if absf(c.ang - a) >= 0.4 else 0.0)], ["do", func(): w[0].hold = {"interact": true}], ["tap", "attack"], ["frames", 10], ["wait", func(): return c.ball == null], ["do", func(): w[0].hold = {}]], [go(121.8), ["hold", "ability", func(): return c.charge >= 1.0]], "Schuss %.0f Grad" % a, 30)
-		check(L.flag("kanone"), "Rätsel: Teamkanone"); w[0].hold = {}; await run([["frames", 90], go(158.5)], [["frames", 90], go(157.5)], "Zugbrücken", 40)
+		await kanone(); await run([["frames", 90], go(158.5)], [["frames", 90], go(157.5)], "Zugbrücken", 40)
 	await run([go(177)], [go(176)], "Arena", 60)
 	var b: BossKing = ent("Koenig1"); var over := fl("koenig"); var fr := Engine.get_physics_frames()
 	while not over.call() and fail == "":
@@ -184,3 +238,147 @@ func k3(cp: int):
 			h.jump = danger and Engine.get_physics_frames() % 40 < 26; x.hold = h
 	for x in w: x.hold = {}
 	check(over.call(), "König Grummelpilz"); check(Game.data.costumes.has("m4"), "Belohnung"); await run([go(212.6)], [go(213.4)], "Endportal", 60); await run([["wait", func(): return Game.data.done.has("wald3")]], [], "Kapitelende", 10)
+
+## Spielt einen Bosskampf mit, reagiert auf Warnungen, Wellen und offene Phasen
+func _boss(x: W, v: Dictionary):
+	var b: BossWelt = ent("Boss1"); var p := x.p; var pos := p.global_position; var g := p.gdir; x.st += 1
+	if L.flag("boss"): x.q.pop_front(); return
+	if L.cut or b.state in ["done", "intro"]: return
+	if arg("log") != "" and x.st % 60 == 0 and p.hero == 0: print("t%d %s hp%d guard%d bx%.1f by%.1f | M %.1f/%.1f h%d | L %.1f/%.1f h%d | c%d w%d s%d" % [x.st / 60, b.state, b.hp, b.guard, b.global_position.x, b.global_position.y, pos.x, pos.y, p.hearts, p.partner().global_position.x, p.partner().global_position.y, p.partner().hearts, b.cols.size(), b.waves.size(), b.shots.size()])
+	var sw := p.swim; var bx := b.global_position.x; var s := signf(bx - pos.x); var tx := bx - s * (4.5 if p.hero == 1 else 5.5); var ty := b.home.y + 0.3
+	if b.state == "wait": tx = b.home.x - b.arena + 3.0
+	elif p.hero == 0:
+		if b.state == "dizzy":
+			tx = bx - s * (1.4 if b.kind != "trex" else 1.8); ty = b.global_position.y + b.mid - 0.8
+			if b.kind == "trex" and absf(tx - pos.x) < 1.0: v.interact = true; return
+			if b.kind != "trex" and absf(bx - pos.x) < 2.6: v.attack = x.st % 28 < 4
+		for k in b.kids: if is_instance_valid(k) and k.art == "wecker" and k.kalt > 0.6 and not k.flug: tx = k.global_position.x - signf(k.global_position.x - pos.x) * 1.0; if absf(k.global_position.x - pos.x) < 1.9: v.attack = x.st % 28 < 4
+	else:
+		if b.kind == "krake": v.bumper = b.state == "idle" and x.st % 50 < 4
+		elif b.kind == "uhrmacher":
+			for k in b.kids: if is_instance_valid(k) and k.kalt <= 0 and not k.flug: var ks := signf(k.global_position.x - pos.x); tx = k.global_position.x - ks * 4.0; if absf(k.global_position.x - pos.x) < 5.5: s = ks; v.attack = x.st % 34 < 4
+		else: v.attack = b.state != "dizzy" and x.st % 34 < 4
+		ty = b.global_position.y + b.mid - 0.9
+	tx = clampf(tx, b.home.x - b.arena + 1.0, b.home.x + b.arena - 1.0); var dx := tx - pos.x
+	if absf(dx) > 0.4: v.x = clampf(dx, -1, 1)
+	elif p.facing != s: v.x = s * 0.35
+	for c in b.cols: if c.l > -0.3 and c.l < 1.9 and absf(c.n.global_position.x - pos.x) < 1.9:
+		var w_ := signf(pos.x - c.n.global_position.x + 0.01); if absf(pos.x + w_ * 2.0 - b.home.x) > b.arena - 0.4: w_ = -w_
+		v.x = w_
+	for a in b.waves: if a.l > 0 and a.oben == (g < 0) and signf(pos.x - a.n.global_position.x) == a.d and absf(pos.x - a.n.global_position.x) < 2.7: x.jh = 16 if x.jh <= 0 and p.is_on_floor() else x.jh
+	if x.jh > 0: x.jh -= 1; v.jump = x.jh > 0
+	if sw: v.y = clampf(ty - pos.y, -1, 1)
+func teil(k: int) -> bool: return cp0 <= k and k < bis and fail == ""
+func sw(x, y, r := 0.8) -> Array: return ["sw", x, y, r]
+func w8(f: Callable) -> Array: return ["wait", f]
+func takte(x0: float, y: float, n: int, st := 3.5, erst := 0) -> Array:
+	var o := []
+	for i in n: var gr := (i + erst) % 2; o.append(w8(func(): return fmod(Engine.get_physics_frames() / 180.0 + gr * 0.5, 1.0) < 0.12)); o.append(hop(x0 + i * st, y, 1.0))
+	return o
+func ende(x: float, id: String, y := NAN):
+	if is_nan(y): await run([go(x - 0.4)], [go(x + 0.4)], "Portal", 60)
+	else: await run([sw(x - 0.4, y)], [sw(x + 0.4, y)], "Portal", 60)
+	await run([w8(func(): return Game.data.done.has(id))], [], "Kapitelende", 12)
+func kampf(): await run([["boss"]], [["boss"]], "Boss", 200)
+func beide(a: Array, n: String, t := 40.0): await run(a, [["frames", 25]] + a, n, t)
+func swquiz(n: String):
+	var z: QuizGate = ent(n)
+	for k in 60:
+		if fail != "" or z.done(): break
+		while not z.done() and (z.busy or z.q.is_empty() or L.cut): await get_tree().physics_frame
+		if z.done(): break
+		var a: int = int(z.q.richtig); if k == 0: a = (a + 1) % 3
+		var x: float = z.global_position.x + z.off(a).x; var y := z.global_position.y + 0.3; var c := func(): return z.busy or z.done()
+		await run([sw(x - 0.4, y + 2.5), sw(x - 0.4, y, 0.5), w8(c)], [sw(x + 0.4, y + 2.5), sw(x + 0.4, y, 0.5), w8(c)], "Quizfrage " + str(z.n + 1), 25)
+	check(z.done(), "Quiz gelöst")
+func perle(x: float, y: float): await run([sw(x + 0.6, y + 0.4, 0.5), w8(func(): return ent("Riesenmuschel1").k > 0.7), ["tap", "interact"]], [sw(x - 1.0, y + 0.4, 0.5), ["hold", "ability", fl("perle")]], "Riesenmuschel", 25)
+
+func k4(_c):
+	if teil(0): await run([go(9), go(14)], [go(8), go(13)], "Strand", 30); await beide([sw(20, -2.6), sw(23.5, -4.4), w8(fl("intro"))], "Kapitänin", 70); await beide([sw(30, -4.5), sw(39.5, -5.0), sw(47, -5.5), sw(52, -5)], "Riff", 60)
+	if teil(1):
+		await run([sw(57, -7.8, 0.5), ["hold", "interact", fl("strom_aus")]], [w8(fl("ventil")), sw(60, -5.8), sw(74.4, -6.6), ["frames", 10], ["tap", "ability"]], "Rätsel: Strömung", 40)
+		await run([sw(70, -6), sw(79, -5), sw(92, -5.5), sw(99, -8)], [sw(81, -5.5), sw(92, -6), sw(98, -8)], "Garten", 60); await perle(102.5, -10.4); await beide([sw(106, -9), sw(113, -9.4)], "Tor", 20)
+	if teil(2): await beide([sw(118.5, -8)], "Prüfung", 30); await swquiz("Quiztueren1"); await beide([sw(131, -9), sw(134, -8.5)], "Korallentor", 30)
+	if teil(3): await beide([sw(139, -6.5), sw(150, -6.5), sw(163, -9), sw(168.6, -12)], "Strömungsbahn", 50); await run([sw(170, -12.6, 0.4), ["axis", Vector2(1, 0), func(): return w[0].p.velocity.x > 0.1], ["tap", "attack"], ["frames", 40], ["tap", "attack"], ["frames", 40], ["tap", "attack"], ["frames", 60]], [], "Rissfels", 20); await beide([sw(176, -12), sw(186, -11.5), sw(196, -11.5)], "Endspurt", 40); await ende(200, "meer1", -12.8)
+func k5(_c):
+	if teil(0): await run([go(12.5), w8(fl("intro"))], [go(11.5)], "Quirina", 60); await beide([sw(20, 3), sw(32.5, 1.5)], "Tiefe", 40)
+	if teil(1):
+		var z: SymbolPuzzle = ent("Symbolraetsel1"); await run([], [sw(46, 1.5), ["tap", "bumper"], ["frames", 30]], "Zauberlicht", 25)
+		for k in 4: 
+			var i: int = z.order[k]; var x: float = z.nodes[i].global_position.x; var m := z.kinds[i] == 0; var c := func(): return z.step > k
+			await run([sw(x - 1.0, 0.4, 0.4), ["axis", Vector2(0.4, 0), func(): return w[0].p.facing > 0], ["tap", "attack"], w8(c)] if m else [], [sw(x, 0.4, 0.5), ["tap", "ability"], w8(c)] if not m else [], "Symbol %d" % (k + 1), 25)
+		await beide([sw(53, 2), sw(58, 2), sw(64.5, 4)], "Tor", 25)
+	if teil(1): await beide([sw(67, 5), sw(74, 8.5), sw(81, 7.5), sw(82, 2), sw(101.5, 2)], "Strudel", 70)
+	if teil(2): await beide([sw(110, 2)], "Quiz", 20); await swquiz("Quiztueren1"); await beide([sw(120, 2), sw(126, 1.2)], "Tor", 25)
+	if teil(3): await run([sw(134, 1.0, 0.4), ["axis", Vector2(1, 0), func(): return w[0].p.facing > 0], ["tap", "attack"], ["frames", 40], ["tap", "attack"], ["frames", 40], ["tap", "attack"], ["frames", 50]], [sw(131, 1)], "Rissfels", 25); await beide([sw(142, 1.5)], "Enge", 20); await perle(147, 0); await beide([sw(151, 1.4), sw(162, 1)], "Tor", 25)
+	if teil(4): await kampf(); await ende(206, "meer2", 0.4)
+func k6(_c):
+	if teil(0): await run([go(15.6), w8(fl("intro"))], [go(14.6)], "Oma Brontina", 70); await beide([go(29), go(36), go(46.5)], "Tal", 50)
+	if teil(1): await beide([go(51.3)] + takte(54.6, 1.2, 5) + [hop(72.6, 1), go(74)], "Taktsteine", 60)
+	if teil(2):
+		await beide([go(88.5)], "Raptoren", 40); var P: Array = ["Lavastein1", "Lavastein2", "Lavastein3"]
+		for i in 3: var q: Lavaplatte = ent(P[i]); var y0 := 1.0; await run([], [["axis", Vector2(0.4, 0), func(): return w[1].p.facing > 0], ["do", func(): q.spark(w[1].p) if absf(q.global_position.x - w[1].p.global_position.x) < 9 else null]], "Funke", 10); await beide([hop(q.global_position.x, y0, 0.9)], "Lavastein", 8)
+		await beide([hop(106.6, 1)], "Ufer", 10)
+	if teil(3): await beide([go(112)], "Quiz", 20); await quiz("Quiztueren1"); await run([go(127.5)], [go(128.4)], "Tor", 25)
+	if teil(4): await run([go(131.6)], [go(132.4), ["tap", "interact"], ["frames", 10]], "Aufsteigen", 20); await run([["go", 214.0]], [w8(fl("ritt"))], "Ritt", 50); await ende(228, "dino1")
+func gey(i: int) -> Array: var q: Geysir = ent("Geysir%d" % i); return [["to", q.global_position.x - 2.0], w8(func(): return not q.an and fmod(q.t + q.phase * q.periode, q.periode) < 0.5), ["to", q.global_position.x + 2.3]]
+func k7(_c):
+	if teil(0): await run([go(10.5), w8(fl("intro"))], [go(9.5)], "Gleitfix", 60); await beide([go(18.5), ["luft", 18.5, 7.6], ["hop", 23.5, 7.0, 1.6]], "Dampfgeysir", 40); await beide([go(24)], "oben", 40); await beide([go(43.5), go(47.4)], "Hochweg", 50)
+	if teil(1):
+		var a := []
+		for i in range(1, 6): a += gey(i)
+		await beide(a + [go(80.5)], "Lavageysire", 80)
+	if teil(2): await run([go(84.5), w8(fl("tor1"))], [w8(fl("platte1")), go(91)] + takte(93.5, 3.2, 4) + [hop(107.6, 3), ["tap", "ability"]], "Rätsel: Platte + Takt", 60); await run([go(91)] + takte(93.5, 3.2, 4) + [hop(108.5, 3), go(111)], [go(110.5)], "Mika im Takt", 50)
+	if teil(3): await beide([go(114.5)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(128.6)], "Tor", 20); await run([["to", 196.4]], [["to", 195.4]], "Verfolgungsjagd", 60)
+	if teil(4): await kampf(); await ende(240, "dino2")
+func k8(_c):
+	if teil(0): await run([go(11), w8(fl("intro"))], [go(10)], "Hamster", 70); await beide([go(17.3), ["luft", 22.0, 7.6], hop(27.5, 6, 1.6)], "Aufwind", 40); await beide([go(49)], "Wolkenweg", 50)
+	if teil(1): await run([go(77), go(81.6)], [["wind"], go(81)], "Gegenwind", 90)
+	if teil(2):
+		var R: Riesenrad = ent("Riesenrad1"); await run([go(88), ["hold", "interact", fl("rad1_auto")]], [go(91.8), ["rad", R, 1], hop(107.4, 11, 1.6), go(107.8), ["tap", "ability"]], "Rätsel: Riesenrad", 90); await run([go(91.8), ["rad", R, 1], hop(107.4, 11, 1.6), go(111.4)], [go(110.6)], "Mika fährt", 90)
+	if teil(3): await beide([go(114.6)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(129)], "Tor", 25); await beide([["luft", 133.5, 19.6], hop(140, 18, 1.8), ["frames", 20], ["luft", 146.0, 18.8], hop(151.4, 17, 1.8)], "Windsprünge", 60)
+	if teil(4):
+		var U: Uhrraetsel = ent("Uhrraetsel1"); await run([go(157.6), ["uhr", U]], [go(164.4), ["uhr", U]], "Turmuhr", 60); await beide([go(176), ["to", 201.0]], "Abwind", 50); await ende(218, "wolken1")
+func k9(_c):
+	if teil(0): await run([go(10.6), w8(fl("intro"))], [go(9.6)], "Hamster", 60); for i in 2: var a := [go(21.2 - i * 0.5), ["rad", ent("Riesenrad1"), 1], hop(35.4, 7.4, 1.2), ["rad", ent("Riesenrad2"), 1], hop(51, 13, 1.6), go(52 - i)]; await run(a if i == 0 else [], a if i == 1 else [], "Zahnräder " + Game.HEROES[i], 90)
+	if teil(1): await beide([go(63.2)] + takte(66.6, 13.2, 4, 3.6) + [hop(81.2, 13), go(82)], "Taktsteine", 60)
+	if teil(2): await run([go(88), ["hold", "interact", fl("fan_auto")]], [go(91), w8(fl("fan")), ["luft", 94.6, 23.0], hop(100, 22, 1.6), ["tap", "ability"]], "Rätsel: Windmaschine", 40); await run([go(91.6), ["luft", 94.6, 23.0], hop(100, 22, 1.6), go(104.4)], [go(103.6)], "Mika hoch", 30)
+	if teil(3): await beide([go(107.6)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(122)], "Tor", 25); await run([["to", 191.4]], [["to", 190.6]], "Verfolgungsjagd", 60)
+	if teil(4): await kampf(); await ende(238, "wolken2")
+func k10(_c):
+	var hart := [["tap", "bumper"], ["frames", 20]]
+	if teil(0): await run([go(12), w8(fl("intro"))], [go(11)], "Zimtbart", 70); await run([go(17.6), w8(func(): return ent("Karamell1").t > 2), go(28.4)], [go(18)] + hart + [go(29.4)], "Karamell", 30); await beide([go(45.4), hop(48.6, 3.4, 9.0), hop(52.6, 8, 1.4)], "Pudding", 60)
+	if teil(1): await run([go(60.4), w8(func(): return absf(w[1].p.global_position.x - 64.0) < 0.6), hop(65.6, 8.5, 9.0), ["bumm"], w8(fl("aufzug"))], [["superp", 64.0, 8.5], hop(73.0, 17.5, 1.4), ["tap", "ability"]], "Superhüpfer", 50); var m: Mover = ent("Plattform1"); await run([["auflift", m, 68.4], w8(func(): return w[0].p.global_position.y > 16.9), hop(72.6, 17.5, 1.4), go(77)], [go(76)], "Mika im Aufzug", 60)
+	if teil(2): await beide([go(80.5)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(96)], "Tor", 25); await run([["to", 166.6]], [["to", 165.8]], "Kaugummikugel", 70)
+	if teil(3): await run([go(171.4), w8(func(): return ent("Karamell2").t > 2), go(183.4)], [go(171)] + hart + [go(182.6)], "Karamell 2", 40); await run([["riese"]], [["riese"]], "Riesen-Gummibär", 60); await beide([go(200)], "Tor", 25); await ende(220, "zucker1")
+func k11(_c):
+	if teil(0): await run([go(12.4), w8(fl("intro"))], [go(11.4)], "Zimtbart", 60); await beide([go(28.8), w8(func(): return ent("Plattform1").b.global_position.x < 34.0), hop(plat("Plattform1"), 0.6, 1.4), w8(func(): return ent("Plattform1").b.global_position.x > 36.0 and ent("Plattform2").b.global_position.x < 42.3), hop(plat("Plattform2"), 1.4, 1.4), w8(func(): return ent("Plattform2").b.global_position.x > 43), hop(48.4, 2, 1.4), go(49.4)], "Schwebewolken", 70)
+	if teil(1): await kanone(); await beide([go(84.4)], "Zugbrücke", 40)
+	if teil(2): await run([go(93), w8(func(): return ent("Karamell1").t > 2), go(102.6)], [go(92.6), ["tap", "bumper"], ["frames", 20], go(101.8)], "Karamell", 40); await beide([hop(107, 2.2, 9.0), hop(113.4, 5.4, 9.0), hop(119.6, 8.0, 9.0), hop(125, 10.4, 1.4)], "Pudding", 40)
+	if teil(3): await beide([go(129.4)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(157)], "Tor", 40)
+	if teil(4): await kampf(); await ende(204, "zucker2")
+func k12(_c):
+	if teil(0): await run([go(10.6), w8(fl("intro"))], [go(9.6)], "Blubb", 60); await run([go(17.6), ["tap", "interact"], w8(fl("maus"))], [go(16.6)], "Selene", 60); await beide([go(30), ["flip", 41.5, -1.0], ["flip", 57.0, 1.0], go(65)], "Oben und unten", 60)
+	if teil(1): await run([["flip", 70.0, -1.0], go(75.5), w8(fl("tor1"))], [["frames", 50], ["flip", 70.0, -1.0], w8(fl("platte1")), ["flip", 80.5, 1.0], go(88.6), ["tap", "ability"]], "Rätsel: Deckenplatte", 60); await run([["flip", 80.5, 1.0], go(95.4)], [go(94.6)], "Mika nach", 40)
+	if teil(2):
+		await beide([go(100.6)], "Quiz", 20); await quiz("Quiztueren1"); await beide([go(118.6), w8(func(): return ent("Plattform1").b.global_position.x < 124.6), hop(plat("Plattform1"), 1.2, 1.4), w8(func(): return ent("Plattform1").b.global_position.x > 126.2), hop(133.5, 3.0, 1.6), hop(140.5, 2.4, 1.5), hop(146.2, 0, 1.4)], "Weltraumspaziergang", 60)
+	if teil(3): 
+		var l := func(n): var q: Laser = ent(n); return w8(func(): return fmod(q.t / q.periode + q.phase, 1.0) > 0.5 and fmod(q.t / q.periode + q.phase, 1.0) < 0.6)
+		await beide([go(149.4), l.call("Laser2"), go(153), l.call("Laser3"), go(157), ["flip", 161.5, -1.0], ["flip", 173.5, 1.0], ["flip", 181.5, -1.0], ["flip", 193.5, 1.0]], "Laser und Felder", 70); await ende(212, "weltall1")
+func k13(_c):
+	if teil(0): await run([go(10.4), w8(fl("intro"))], [go(9.4)], "Selene", 60); await run([go(23.5), ["hold", "interact", fl("strom_aus")]], [go(25), w8(fl("strom")), go(35.2), ["tap", "ability"]], "Rätsel: Strom", 40); await beide([go(39.6)], "weiter", 25)
+	if teil(1):
+		var a := [go(41.2)]
+		for i in 6: a += [w8(func(): return fmod(Engine.get_physics_frames() / 240.0 + (i % 2) * 0.5, 1.0) < 0.10), hop(45.2 + i * 4.3, 0.6 + 0.4 * (i % 3), 1.2)]
+		await beide(a + [hop(71.0, 0, 1.4), go(73.5)], "Taktplatten", 60)
+	if teil(2):
+		await beide([go(77)], "Quiz", 20); await quiz("Quiztueren1"); await run([go(94.5), w8(fl("feld_an"))], [w8(fl("platte2")), ["flip", 97.5, -1.0], go(106.6), ["tap", "ability"]], "Rätsel: Feld", 40); await beide([["flip", 97.5, -1.0] , ["flip", 111.0, 1.0]] , "Mika nach", 40)
+		var l := func(n): var q: Laser = ent(n); return w8(func(): return fmod(q.t / q.periode + q.phase, 1.0) > 0.5 and fmod(q.t / q.periode + q.phase, 1.0) < 0.6)
+		await beide([go(113.2), l.call("Laser3"), go(117), l.call("Laser4"), go(121), go(124.4)], "Laser", 40)
+	if teil(3): await beide([go(136)], "Blubb", 30); await kampf(); await ende(181, "weltall2")
+func kanone():
+	var c: TeamCannon = ent("Teamkanone1")
+	for a in [30.0, 40.5, 27.0, 32.0, 34.0, 25.0, 42.0, 29.0, 36.0, 38.0, 22.0, 45.0, 48.0, 19.0, 52.0, 55.0, 16.0, 58.0]:
+		if L.flag("kanone") or fail != "": break
+		await run([go(c.global_position.x), ["hold", "interact", func(): return absf(c.ang - a) < 0.4 and c.charge >= 1.0 and c.ball == null, func(): return Vector2(0, clampf((a - c.ang), -1, 1) if absf(c.ang - a) >= 0.4 else 0.0)], ["do", func(): w[0].hold = {"interact": true}], ["tap", "attack"], ["frames", 10], ["wait", func(): return c.ball == null], ["do", func(): w[0].hold = {}]], [go(c.global_position.x - 4.2), ["hold", "ability", func(): return c.charge >= 1.0]], "Schuss %.0f Grad" % a, 30)
+	check(L.flag("kanone"), "Rätsel: Teamkanone"); w[0].hold = {}

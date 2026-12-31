@@ -38,7 +38,7 @@ func _physics_process(d):
 		return
 	var at := []
 	for p in lvl.players:
-		var w := -1; for i in 3: if p.alive() and p.is_on_floor() and absf(p.global_position.x - (global_position.x + off(i).x)) < 1.25 and absf(p.global_position.y - global_position.y) < 1.0: w = i
+		var w := -1; for i in 3: if p.alive() and (p.is_on_floor() or p.swim) and absf(p.global_position.x - (global_position.x + off(i).x)) < 1.25 and absf(p.global_position.y - global_position.y) < (1.0 if not p.swim else 2.6): w = i
 		at.append(w)
 	var s: int = at[0] if at[0] == at[1] and at[0] >= 0 and not dead[at[0]] else -1
 	if s != sel: sel = s; sel_t = 0

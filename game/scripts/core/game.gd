@@ -8,7 +8,18 @@ const SETTINGS := "user://einstellungen.json"
 const LEVELS := [
  {"id": "wald1", "name": "Lichtung am Portal", "scene": "res://levels/wald1.tscn"},
  {"id": "wald2", "name": "Schlucht der Wasserfälle", "scene": "res://levels/wald2.tscn"},
- {"id": "wald3", "name": "Reich des Pilzkönigs", "scene": "res://levels/wald3.tscn"}]
+ {"id": "wald3", "name": "Reich des Pilzkönigs", "scene": "res://levels/wald3.tscn"},
+ {"id": "meer1", "name": "Das bunte Riff", "scene": "res://levels/meer1.tscn"},
+ {"id": "meer2", "name": "Liebeslied der Tiefe", "scene": "res://levels/meer2.tscn"},
+ {"id": "dino1", "name": "Ritt durchs Dino-Tal", "scene": "res://levels/dino1.tscn"},
+ {"id": "dino2", "name": "Der Vulkan hat Rhythmus", "scene": "res://levels/dino2.tscn"},
+ {"id": "wolken1", "name": "Straßen aus Wind", "scene": "res://levels/wolken1.tscn"},
+ {"id": "wolken2", "name": "Der große Uhrturm", "scene": "res://levels/wolken2.tscn"},
+ {"id": "zucker1", "name": "Die klebrige Allee", "scene": "res://levels/zucker1.tscn"},
+ {"id": "zucker2", "name": "Das Tortenschloss", "scene": "res://levels/zucker2.tscn"},
+ {"id": "weltall1", "name": "Oben ist unten", "scene": "res://levels/weltall1.tscn"},
+ {"id": "weltall2", "name": "Der einsame Putzroboter", "scene": "res://levels/weltall2.tscn"}]
+const WORLDS := [["wald", "Zauberwald", 0, 3], ["meer", "Unterwasserreich", 3, 2], ["dino", "Dino-Tal", 5, 2], ["wolken", "Wolkenstadt", 7, 2], ["zucker", "Süßigkeitenland", 9, 2], ["weltall", "Weltraumstation", 11, 2]]
 const HEROES := ["Mika", "Luma"]
 const COLORS := [Color("ff8a2a"), Color("9a6bff")]
 ## Kostüme: hue = Farbverschiebung, sat/val = Sättigung/Helligkeit, hut = Sprite-Name, spur = Partikelspur
@@ -18,18 +29,33 @@ const COSTUMES := {
  "m2": {"hero": 0, "name": "Meeresblau", "hue": 0.52, "sat": 0.95, "preis": 40},
  "m3": {"hero": 0, "name": "Himbeerheld", "hue": 0.87, "preis": 70, "hut": "blumen"},
  "m4": {"hero": 0, "name": "Pilzritter", "hue": 0.72, "preis": -1, "hut": "krone", "spur": "p_star"},
+ "m5": {"hero": 0, "name": "Tiefseetaucher", "hue": 0.46, "preis": -1, "hut": "taucher", "spur": "p_bubble"},
+ "m6": {"hero": 0, "name": "Dinoforscher", "hue": 0.22, "sat": 0.85, "preis": -1, "hut": "dino"},
+ "m7": {"hero": 0, "name": "Erfinder", "hue": 0.94, "sat": 0.75, "val": 0.9, "preis": -1, "hut": "zylinder"},
+ "m8": {"hero": 0, "name": "Zuckerbäcker", "hue": 0.82, "sat": 0.8, "val": 1.1, "preis": -1, "hut": "cupcake", "spur": "p_flake"},
+ "m9": {"hero": 0, "name": "Raumpilot", "hue": 0.6, "sat": 0.75, "val": 1.1, "preis": -1, "hut": "astronaut", "spur": "p_star"},
  "l0": {"hero": 1, "name": "Sternenrobe", "hue": 0.0, "preis": 0},
  "l1": {"hero": 1, "name": "Smaragdzauber", "hue": 0.63, "sat": 0.9, "preis": 40},
  "l2": {"hero": 1, "name": "Feuerfunke", "hue": 0.27, "preis": 40},
  "l3": {"hero": 1, "name": "Eisblume", "hue": 0.78, "sat": 0.8, "val": 1.15, "preis": 70, "spur": "p_flake"},
- "l4": {"hero": 1, "name": "Pilzhoheit", "hue": 0.16, "preis": -1, "hut": "krone", "spur": "p_star"}}
+ "l4": {"hero": 1, "name": "Pilzhoheit", "hue": 0.16, "preis": -1, "hut": "krone", "spur": "p_star"},
+ "l5": {"hero": 1, "name": "Meerjungmagie", "hue": 0.72, "preis": -1, "hut": "taucher", "spur": "p_bubble"},
+ "l6": {"hero": 1, "name": "Urzeitzauber", "hue": 0.5, "sat": 0.9, "preis": -1, "hut": "dino"},
+ "l7": {"hero": 1, "name": "Uhrwerkmagierin", "hue": 0.36, "sat": 0.8, "preis": -1, "hut": "zylinder"},
+ "l8": {"hero": 1, "name": "Tortenfee", "hue": 0.12, "sat": 0.8, "val": 1.1, "preis": -1, "hut": "cupcake", "spur": "p_flake"},
+ "l9": {"hero": 1, "name": "Sternennebel", "hue": 0.92, "sat": 0.95, "preis": -1, "hut": "astronaut", "spur": "p_star"}}
 const CARDS := {
  "pilz": {"name": "Frechpilz", "text": "Klaut gern Socken. Wer ihm auf den Hut hüpft, macht Puff!"}, "schleim": {"name": "Wabbelschleim", "text": "Schmeckt nach Waldmeister. Behauptet er zumindest."}, "eule": {"name": "Professor Eulalius", "text": "Weiß alles. Außer, wo seine Brille ist (auf dem Schnabel)."},
  "schnecke": {"name": "Schnarchschnecke", "text": "Hat 1987 mit Gähnen angefangen und ist noch nicht fertig."}, "eichhorn": {"name": "Händler Nussbaum", "text": "Tauscht Münzen gegen Mode. Nüsse gibt er nie her!"}, "flatter": {"name": "Flatterdrache", "text": "Zu klein zum Feuerspucken. Übt aber jeden Tag."},
- "fuchs": {"name": "Blaufuchs", "text": "Wechselt die Farbe je nach Laune. Heute: Blaubeere."}, "igel": {"name": "Igelina Blütenstich", "text": "Trägt ihren Garten immer bei sich."}, "frosch": {"name": "Quakmeister Willi", "text": "Kann drei Lieder. Alle heißen Quak."}, "koenig": {"name": "König Grummelpilz", "text": "Grummelt nur, weil ihm ein Sternsplitter auf die Krone fiel."}}
+ "fuchs": {"name": "Blaufuchs", "text": "Wechselt die Farbe je nach Laune. Heute: Blaubeere."}, "igel": {"name": "Igelina Blütenstich", "text": "Trägt ihren Garten immer bei sich."}, "frosch": {"name": "Quakmeister Willi", "text": "Kann drei Lieder. Alle heißen Quak."}, "koenig": {"name": "König Grummelpilz", "text": "Grummelt nur, weil ihm ein Sternsplitter auf die Krone fiel."},
+ "seepferd": {"name": "Kapitänin Schaumkrönchen", "text": "Hat 14 Meere befahren. Rückwärts, weil sie sich verschwommen hat."}, "krabbe": {"name": "Klapperkrabbe", "text": "Läuft seitwärts, weil geradeaus jeder kann."}, "kugelfisch": {"name": "Pustebacke", "text": "Hält die Luft an, seit jemand Buh gesagt hat."}, "qualle": {"name": "Quirina Qualle", "text": "Leuchtet im Dunkeln und winkt gern jemandem zu."}, "krake": {"name": "Krakovius", "text": "Acht Arme, drei Herzen und ein Liebeslied."},
+ "langhals": {"name": "Oma Brontina", "text": "Sieht jedes Unwetter drei Tage früher."}, "raptor": {"name": "Flitzeraptor", "text": "Rennt so schnell, dass er manchmal vor sich selbst ankommt."}, "ptero": {"name": "Segelsaurier", "text": "Seine Landungen übt er seit der Kreidezeit."}, "trike": {"name": "Trixi", "text": "Drei Hörner, ein Sattel und immer Hunger auf Farn."}, "trex": {"name": "Rexi Rumpelzahn", "text": "Gefährlichster Räuber der Urzeit. Hat Angst vorm Zahnarzt."},
+ "hamster": {"name": "Turbo Hamsterle", "text": "Treibt die ganze Stadt an. Überstunden: 4 000."}, "schaf": {"name": "Wolkenschaf", "text": "Wer es zählt, schläft ein. Es selbst schläft beim Zählen ein."}, "uhrvogel": {"name": "Tickvogel", "text": "Kommt immer pünktlich. Leider zur falschen Uhrzeit."}, "uhrmacher": {"name": "Meister Tickotack", "text": "Hat an alles gedacht. Und dann alles vergessen."},
+ "lebkuchen": {"name": "Meister Zimtbart", "text": "Backt Brötchen und hat Angst vor Tee."}, "gummi": {"name": "Gummibert", "text": "Fällt hin, federt hoch, freut sich."}, "muffin": {"name": "Muffelmuffin", "text": "Schlecht gelaunt, aber unten noch warm."}, "kaiserin": {"name": "Kaiserin Karies-Schreck", "text": "Neues Gesetz: Torte nur am Sonntag."},
+ "alien": {"name": "Blubb vom Planeten Blubb", "text": "Sagt Blubb und meint: Schön, euch zu sehen!"}, "drohne": {"name": "Piepsdrohne", "text": "Bewacht den Mülleimer. Sehr, sehr ernsthaft."}, "mondmaus": {"name": "Astromaus Selene", "text": "Ist wegen des Käses gekommen. Und wegen der Aussicht geblieben."}, "putzbot": {"name": "Wischbert 3000", "text": "Sauberster Freund des Universums."}}
 const PLANTS := {"glockenblume": "Mondglocke", "sonnenauge": "Sonnenauge", "funkelfarn": "Funkelfarn", "himbeere": "Lachbeere", "schirmpilz": "Regenschirmpilz"}
-const FOSSILS := {"ammonit": "Schneckenstein", "urfisch": "Urzeit-Spirale", "farn": "Uralt-Ringel"}
-const ERFOLGE := {"erstes": "Weltenspringer!|Das erste Kapitel geschafft", "quiz": "Schlaue Köpfe|5 Fragen beim ersten Versuch richtig", "sammler": "Schatzsucher|100 Münzen gesammelt", "karten": "Kreaturenfreunde|Alle 10 Kreaturenkarten gefunden", "koenig": "Königsfreunde|König Grummelpilz aufgemuntert", "blumen": "Grüner Daumen|Igelina geholfen", "team": "Superteam|5-mal per Räuberleiter gesprungen", "sterne": "Sternenfänger|Alle 9 Sterne gefunden"}
+const FOSSILS := {"ammonit": "Schneckenstein", "urfisch": "Urzeit-Spirale", "farn": "Uralt-Ringel", "trilobit": "Panzerkäferstein", "dinozahn": "Riesenzahn", "bernstein": "Mücke im Bernstein"}
+const ERFOLGE := {"erstes": "Weltenspringer!|Das erste Kapitel geschafft", "quiz": "Schlaue Köpfe|5 Fragen beim ersten Versuch richtig", "sammler": "Schatzsucher|100 Münzen gesammelt", "karten": "Kreaturenfreunde|Alle Kreaturenkarten gefunden", "koenig": "Königsfreunde|König Grummelpilz aufgemuntert", "krake": "Liebesboten|Krakovius glücklich gemacht", "trex": "Zahnärzte|Rexis Wackelzahn gezogen", "uhrmacher": "Pünktlich!|Meister Tickotack geholfen", "kaiserin": "Saubere Sache|Der Kaiserin Zähneputzen beigebracht", "putzbot": "Bester Freund|Wischbert ist nicht mehr allein", "alle": "Weltenretter|Alle sechs Sternsplitter gefunden", "blumen": "Grüner Daumen|Igelina geholfen", "team": "Superteam|5-mal per Räuberleiter gesprungen", "sterne": "Sternenfänger|Alle 39 Sterne gefunden"}
 var settings := {"musik": 0.7, "effekte": 0.9, "quality": 1, "auto": true, "fullscreen": true, "easy": false, "vorlesen": false, "rumble": true}
 var data := {}
 var state := "menu"

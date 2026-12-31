@@ -33,8 +33,8 @@ func collect(p: Player):
 		"coin": Game.add_coin(); lvl.stats.coins += 1; Snd.sfx("coin", -6); Fx.burst(lvl, global_position, "p_spark", Color("ffd75a"), 8, 0.45, {"size": 0.3, "v0": 1.0, "v1": 3.0, "damp": 3.0})
 		"gem": Game.data.gems += 1; lvl.stats.gems += 1; Snd.sfx("crystal"); Fx.sparkle(lvl, global_position, Color("7af0ff"))
 		"star":
-			Game.data.stars += 1; lvl.stats.stars += 1; Snd.sfx("star"); Fx.confetti(lvl, global_position); p.pup.play("cheer", 1.0); Game.toast.emit("Ein Stern! %d von 9" % Game.data.stars, "stern")
-			if Game.data.stars >= 9: Game.erfolg("sterne")
+			Game.data.stars += 1; lvl.stats.stars += 1; Snd.sfx("star"); Fx.confetti(lvl, global_position); p.pup.play("cheer", 1.0); Game.toast.emit("Ein Stern! %d von %d" % [Game.data.stars, Game.LEVELS.size() * 3], "stern")
+			if Game.data.stars >= Game.LEVELS.size() * 3: Game.erfolg("sterne")
 		"key": Game.data.schluessel += 1; Snd.sfx("pickup"); Fx.sparkle(lvl, global_position); Game.toast.emit("Ein Schlüssel! Wo ist die Truhe?", "schluessel")
 		"pflanze": Game.add_to("pflanzen", id, "Gefunden: " + Game.PLANTS[id], "blume"); Snd.sfx("pickup"); Fx.sparkle(lvl, global_position, Color("a8ff8a")); lvl.set_flag("pflanze_" + id, true, true)
 		"fossil": Game.add_to("fossilien", id, "Fossil: " + Game.FOSSILS[id], "fossil"); Snd.sfx("pickup"); Fx.sparkle(lvl, global_position)

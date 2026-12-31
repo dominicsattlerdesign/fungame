@@ -3,6 +3,12 @@ class_name Level extends Node3D
 static var me: Level
 signal flag_changed(n: String, v: bool)
 @export var level_id := "wald1"
+@export var world := "wald"        ## Aussehen, siehe Welt.T
+@export var swim_y := -1000.0      ## Wasserspiegel zum Schwimmen
+@export var max_y := 1000.0        ## höher = verloren (Weltraum)
+@export var grav := 1.0
+@export var mood_top := ""         ## Stimmung über bzw. unter Wasser
+@export var mood_low := ""
 @export var title := "Zauberwald"
 @export var music := "forest"
 @export var min_x := 0.0
@@ -20,13 +26,13 @@ var stats := {"coins": 0, "stars": 0, "gems": 0, "time": 0.0, "quiz": 0}
 var mood: Mood
 var grounds: Array = []
 
-func _enter_tree(): if not Engine.is_editor_hint(): me = self
+func _enter_tree(): if not Engine.is_editor_hint(): me = self; Welt.use(world)
 func _ready():
 	Game.state = "level"; for n in Game.data.flags: if n.begins_with(level_id + "/"): flags[n.get_slice("/", 1)] = Game.data.flags[n]
 	grounds = find_children("*", "Ground", true, false).filter(func(g): return g.solid); mood = find_children("*", "Mood", true, false)[0]
 	hud = Hud.new(); add_child(hud); dialog = Dialog.new(); add_child(dialog); cam.lvl = self; add_child(cam)
 	for i in 2: var p := Player.new(); add_child(p); players.append(p); p.setup(i, self)
-	cp = Game.data.checkpoint; respawn(); cam.snap(); Snd.music(music); hud.title_card(title); hud.refresh()
+	cp = Game.data.checkpoint; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()
 	Game.toast.connect(hud.toast); Inp.devices_changed.connect(_devices)
 func _devices():
 	if not is_instance_valid(hud): return
@@ -59,6 +65,7 @@ func light_pulse(pos: Vector3):
 	for e in get_tree().get_nodes_in_group("reveal"): if e.global_position.distance_to(pos) < 9.5: e.reveal()
 var slow := 0.0
 func _process(d):
+	if mood_low != "" and cam.cam: mood.blend_to(mood_low if cam.cam.global_position.y < swim_y + 0.6 else mood_top, 0.7)
 	stats.time += d; Game.data.time += d
 	# Läuft das Spiel auf diesem PC dauerhaft unter 40 Bildern/s, wird die Grafikstufe einmal gesenkt (bis der Spieler sie selbst wählt)
 	if Game.settings.auto and stats.time > 6.0 and Game.settings.quality > 0 and not OS.get_cmdline_user_args().has("--fenster") and DisplayServer.get_name() != "headless":
@@ -72,5 +79,9 @@ func finish():
 	Snd.music("victory"); Fx.confetti(self, (players[0].global_position + players[1].global_position) / 2 + Vector3(0, 1, 0))
 	var i: int = Game.LEVELS.map(func(l): return l.id).find(level_id); if not Game.data.done.has(level_id): Game.data.done.append(level_id)
 	Game.erfolg("erstes"); Game.data.unlocked = maxi(Game.data.unlocked, mini(i + 2, Game.LEVELS.size())); if i + 1 < Game.LEVELS.size(): Game.data.level = i + 1
+	else: Game.erfolg("alle")
 	Game.data.checkpoint = 0; Game.save(); await wait(1.4); hud.summary(i)
 func partner_of(p: Player) -> Player: return p.partner()
+
+func _umgebung():
+	var a := AudioStreamPlayer.new(); var s: AudioStreamOggVorbis = load("res://audio/sfx/%s.ogg" % {"wald": "amb_forest", "zucker": "amb_forest", "meer": "amb_meer", "dino": "amb_lava", "wolken": "amb_wind", "weltall": "amb_station"}.get(world, "amb_forest")); s.loop = true; a.stream = s; a.bus = "Umgebung"; a.volume_db = -9.0; add_child(a); a.play()

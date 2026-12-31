@@ -1,0 +1,534 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/level.gd" id="1_m7gmp"]
+[ext_resource type="Script" path="res://scripts/world/mood.gd" id="2_4uf3v"]
+[ext_resource type="Script" path="res://scripts/world/backdrop.gd" id="3_ejgi8"]
+[ext_resource type="Script" path="res://scripts/world/life.gd" id="4_byelh"]
+[ext_resource type="Script" path="res://scripts/entities/deck.gd" id="5_ywysq"]
+[ext_resource type="Script" path="res://scripts/entities/portal.gd" id="6_mvmm1"]
+[ext_resource type="Script" path="res://scripts/entities/npc.gd" id="7_670rg"]
+[ext_resource type="Script" path="res://scripts/entities/enemy.gd" id="8_wramc"]
+[ext_resource type="Script" path="res://scripts/entities/kurbel.gd" id="9_urg3g"]
+[ext_resource type="Script" path="res://scripts/entities/laser.gd" id="10_ev6sl"]
+[ext_resource type="Script" path="res://scripts/entities/magic_crystal.gd" id="11_vx7ua"]
+[ext_resource type="Script" path="res://scripts/entities/zone.gd" id="12_vktrs"]
+[ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="13_n175s"]
+[ext_resource type="Script" path="res://scripts/entities/taktstein.gd" id="14_qjwkk"]
+[ext_resource type="Script" path="res://scripts/entities/quiz_gate.gd" id="15_2s6gl"]
+[ext_resource type="Script" path="res://scripts/entities/gate.gd" id="16_73ld2"]
+[ext_resource type="Script" path="res://scripts/entities/plate.gd" id="17_bfxob"]
+[ext_resource type="Script" path="res://scripts/entities/schwerefeld.gd" id="18_3q7fv"]
+[ext_resource type="Script" path="res://scripts/entities/chest.gd" id="19_7dsoh"]
+[ext_resource type="Script" path="res://scripts/entities/boss_welt.gd" id="20_tjtky"]
+[ext_resource type="Script" path="res://scripts/entities/prop.gd" id="21_jbu27"]
+[ext_resource type="Script" path="res://scripts/entities/collectible.gd" id="22_llfwx"]
+
+[node name="Weltall 2" type="Node3D"]
+script = ExtResource("1_m7gmp")
+level_id = "weltall2"
+world = "weltall"
+max_y = 24.0
+grav = 0.72
+title = "Der einsame Putzroboter"
+music = "weltall"
+max_x = 206.0
+water_y = -10.0
+
+[node name="Umgebung" type="Node3D" parent="."]
+
+[node name="Stimmung1" type="Node3D" parent="Umgebung"]
+script = ExtResource("2_4uf3v")
+preset = "nebel"
+
+[node name="Hintergrund1" type="Node3D" parent="Umgebung"]
+script = ExtResource("3_ejgi8")
+length = 206.0
+water_y = -14.0
+seed_ = 36
+species = PackedStringArray()
+planeten = true
+
+[node name="Leben1" type="Node3D" parent="Umgebung"]
+script = ExtResource("4_byelh")
+length = 206.0
+water_y = -14.0
+butterflies = 0
+birds = 0
+fish = 0
+fireflies = true
+shafts = 0
+petals = false
+
+[node name="Boden" type="Node3D" parent="."]
+
+[node name="Deck1" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(56, 1)
+
+[node name="Deck2" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 8, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(22, 1)
+
+[node name="Deck3" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.7, 0, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(34.6, 1)
+
+[node name="Deck4" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 8, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(34, 1)
+
+[node name="Deck5" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.5, 5.4, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(3, 5.4)
+
+[node name="Deck6" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(86, 1)
+
+[node name="Deck7" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 9, 0)
+script = ExtResource("5_ywysq")
+size = Vector2(30, 1)
+
+[node name="Objekte" type="Node3D" parent="."]
+
+[node name="Portal1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+script = ExtResource("6_mvmm1")
+exit = false
+
+[node name="Figur1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+script = ExtResource("7_670rg")
+sprite = "mondmaus"
+height = 1.6
+who = "Astromaus Selene"
+lines = "Psst! Hört ihr das Wischen? Wisch, wisch, wisch. Tag und Nacht.
+Das ist Wischbert 3000. Alle sind weggeflogen, und niemand hat ihm Bescheid gesagt.
+Luma|Das ist aber traurig.
+Er hat den letzten Sternsplitter. Seid nett zu ihm, ja?"
+voice = "talk_maus"
+flag = "intro"
+faces_left = true
+auto_ = true
+
+[node name="Kreatur1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.4, 0)
+script = ExtResource("8_wramc")
+kind = "drohne"
+range_ = 2.5
+
+[node name="Rad1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 0)
+script = ExtResource("9_urg3g")
+flag = "strom"
+text = "Halten: Strom abdrehen"
+
+[node name="Laser1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+script = ExtResource("10_ev6sl")
+hoehe = 7.0
+periode = 0.0
+off_flag = "strom,strom_aus"
+
+[node name="Laser2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 0)
+script = ExtResource("10_ev6sl")
+hoehe = 7.0
+periode = 0.0
+off_flag = "strom,strom_aus"
+
+[node name="Zauberkristall1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 0)
+script = ExtResource("11_vx7ua")
+flag = "strom_aus"
+done_text = "Die Laser sind aus. Weiter geht's!"
+
+[node name="Zone1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 0)
+script = ExtResource("12_vktrs")
+width = 8.0
+hint = "Mika dreht den Strom ab ({0:interact} halten). Luma läuft durch und weckt den Kristall ({1:ability})."
+until_flag = "strom_aus"
+hint_time = 8.0
+
+[node name="Kontrollpunkt1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0, 0)
+script = ExtResource("13_n175s")
+
+[node name="Zone2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, 2, 0)
+script = ExtResource("12_vktrs")
+width = 3.0
+hint = "Blinkende Platten im Takt der Station!"
+
+[node name="Taktstein1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 0.6, 0)
+script = ExtResource("14_qjwkk")
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Taktstein2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5, 1, 0)
+script = ExtResource("14_qjwkk")
+gruppe = 1
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Taktstein3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.8, 1.4, 0)
+script = ExtResource("14_qjwkk")
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Taktstein4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.1, 0.6, 0)
+script = ExtResource("14_qjwkk")
+gruppe = 1
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Taktstein5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, 1, 0)
+script = ExtResource("14_qjwkk")
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Taktstein6" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.7, 1.4, 0)
+script = ExtResource("14_qjwkk")
+gruppe = 1
+width = 3.5
+takt = 4.0
+farbe = Color(0.41568628, 0.84705883, 1, 1)
+
+[node name="Kontrollpunkt2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.5, 0, 0)
+script = ExtResource("13_n175s")
+index = 2
+
+[node name="Quiztueren1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 0, 0)
+script = ExtResource("15_2s6gl")
+count = 2
+difficulty = 2
+filters = PackedStringArray("Weltraum", "bild")
+asker = "Astromaus Selene"
+
+[node name="Tor1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, 0)
+script = ExtResource("16_73ld2")
+open_flags = PackedStringArray("quiz1")
+
+[node name="Platte1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.5, 0, 0)
+script = ExtResource("17_bfxob")
+flag = "platte2"
+
+[node name="Schwerefeld1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.5, 0, 0)
+script = ExtResource("18_3q7fv")
+need_flag = "platte2,feld_an"
+
+[node name="Zauberkristall2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 107.5, 7, 0)
+script = ExtResource("11_vx7ua")
+flag = "feld_an"
+done_text = "Das Schwerkraftfeld bleibt an! Mika, jetzt du."
+
+[node name="Schwerefeld2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 7, 0)
+script = ExtResource("18_3q7fv")
+oben = true
+
+[node name="Zone3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 2, 0)
+script = ExtResource("12_vktrs")
+width = 7.0
+hint = "Das Feld braucht Strom! Mika bleibt auf der Platte stehen, Luma läuft an die Decke und weckt den Kristall."
+cam_pos = Vector3(5, 1.4, 0)
+cam_dist = 19.0
+until_flag = "feld_an"
+hint_time = 9.0
+
+[node name="Laser3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115, 0, 0)
+script = ExtResource("10_ev6sl")
+hoehe = 7.0
+periode = 3.0
+
+[node name="Laser4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 0)
+script = ExtResource("10_ev6sl")
+hoehe = 7.0
+periode = 3.0
+phase = 0.5
+
+[node name="Kreatur2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 2.4, 0)
+script = ExtResource("8_wramc")
+kind = "drohne"
+range_ = 2.0
+
+[node name="Kontrollpunkt3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 0, 0)
+script = ExtResource("13_n175s")
+index = 3
+
+[node name="Figur2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0, 0)
+script = ExtResource("7_670rg")
+sprite = "alien"
+who = "Blubb"
+lines = "Blubb. (Er zeigt nach rechts und macht ein trauriges Gesicht.)
+Luma|Keine Angst. Niemand muss allein bleiben."
+voice = "talk_alien"
+faces_left = true
+
+[node name="Truhe1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 0, -0.9)
+script = ExtResource("19_7dsoh")
+reward = "coins:30,gem:5"
+
+[node name="Zone4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 2, 0)
+script = ExtResource("12_vktrs")
+width = 3.0
+hint = "Wisch, wisch, wisch … Da ist er."
+until_flag = "boss"
+
+[node name="Boss1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 0)
+script = ExtResource("20_tjtky")
+kind = "putzbot"
+arena = 12.5
+decke = 8.0
+
+[node name="Schwerefeld3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.5, 0, 0)
+script = ExtResource("18_3q7fv")
+
+[node name="Schwerefeld4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.5, 0, 0)
+script = ExtResource("18_3q7fv")
+
+[node name="Schwerefeld5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.5, 8, 0)
+script = ExtResource("18_3q7fv")
+oben = true
+
+[node name="Schwerefeld6" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.5, 8, 0)
+script = ExtResource("18_3q7fv")
+oben = true
+
+[node name="Schwerefeld7" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 8, 0)
+script = ExtResource("18_3q7fv")
+oben = true
+
+[node name="Portal2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181, 0, 0)
+script = ExtResource("6_mvmm1")
+color = Color(1, 0.6901961, 0.9411765, 1)
+need_flag = "boss"
+
+[node name="Zone5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 2, 0)
+script = ExtResource("12_vktrs")
+hint = "ALLE sechs Sternsplitter! Das große Weltenportal öffnet sich!"
+
+[node name="Deko" type="Node3D" parent="."]
+
+[node name="Deko1" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.4, -5.013823)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 0.8394516
+turn = -13.826574
+
+[node name="Deko2" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.094291, -0.4, -3.822125)
+script = ExtResource("21_jbu27")
+model = "konsole"
+size = 1.0812619
+turn = -9.958721
+
+[node name="Deko3" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.305233, -0.4, -4.163848)
+script = ExtResource("21_jbu27")
+model = "schuessel"
+size = 1.0093442
+turn = -10.967914
+
+[node name="Deko4" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.205742, -0.4, -3.9799914)
+script = ExtResource("21_jbu27")
+model = "crystal_pink"
+size = 0.9046787
+turn = -18.07984
+
+[node name="Deko5" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.816364, -0.4, -4.732047)
+script = ExtResource("21_jbu27")
+model = "schuessel"
+size = 0.9705906
+turn = 4.432829
+
+[node name="Deko6" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.161194, -0.4, -4.792767)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 1.0788192
+turn = 7.0265007
+
+[node name="Deko7" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.42901, -0.4, -4.110741)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 0.8539253
+turn = -14.66684
+
+[node name="Deko8" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.5, -0.4, -4.636547)
+script = ExtResource("21_jbu27")
+model = "schuessel"
+size = 1.0517045
+turn = 1.1553936
+
+[node name="Deko9" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.13074, -0.4, -4.655856)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 0.8085179
+turn = 11.700296
+
+[node name="Deko10" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.74388, -0.4, -5.0996776)
+script = ExtResource("21_jbu27")
+model = "crystal_pink"
+size = 0.9670003
+turn = 16.14595
+
+[node name="Deko11" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.906906, -0.4, -4.989827)
+script = ExtResource("21_jbu27")
+model = "kuppel"
+size = 1.0935158
+turn = -11.88905
+
+[node name="Deko12" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.5, -0.4, -3.8564603)
+script = ExtResource("21_jbu27")
+model = "konsole"
+size = 0.9836645
+turn = 16.691265
+
+[node name="Deko13" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.52187, -0.4, -3.8681908)
+script = ExtResource("21_jbu27")
+model = "crystal_blue"
+size = 0.91385025
+turn = -2.7550411
+
+[node name="Deko14" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.50192, -0.4, -5.1701965)
+script = ExtResource("21_jbu27")
+model = "kuppel"
+size = 0.9167807
+turn = -2.4281387
+
+[node name="Deko15" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.5, -0.4, -4.898394)
+script = ExtResource("21_jbu27")
+model = "crystal_pink"
+size = 0.9562046
+turn = -1.0239754
+
+[node name="Deko16" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.2506, -0.4, -5.051746)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 0.9569957
+turn = -8.995695
+
+[node name="Deko17" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.02544, -0.4, -4.1963573)
+script = ExtResource("21_jbu27")
+model = "crystal_blue"
+size = 1.0889515
+turn = -7.862176
+
+[node name="Deko18" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.85565, -0.4, -3.8508506)
+script = ExtResource("21_jbu27")
+model = "kuppel"
+size = 0.8949293
+turn = 6.471422
+
+[node name="Deko19" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.72191, -0.4, -3.986349)
+script = ExtResource("21_jbu27")
+model = "lampe"
+size = 1.0153513
+turn = -5.227275
+
+[node name="Deko20" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, -0.2, -4.8)
+script = ExtResource("21_jbu27")
+model = "rakete"
+size = 1.2
+
+[node name="Sammeln" type="Node3D" parent="."]
+
+[node name="Muenze1" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Muenze2" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Muenze3" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.8, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Muenze4" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.1, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Muenze5" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Muenze6" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.7, 2.6, 0)
+script = ExtResource("22_llfwx")
+
+[node name="Stern1" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.8, 7.6, 0)
+script = ExtResource("22_llfwx")
+kind = "star"
+
+[node name="Stern2" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.5, 6.2, 0)
+script = ExtResource("22_llfwx")
+kind = "star"
+hidden = true
+
+[node name="Stern3" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 6.4, 0)
+script = ExtResource("22_llfwx")
+kind = "star"
+hidden = true

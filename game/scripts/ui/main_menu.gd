@@ -8,7 +8,7 @@ var logo: Control
 var t := 0.0
 func _ready():
 	Game.state = "menu"; add_child(Vista.new()); add_child(ui); root.theme = Ui.theme(); root.set_anchors_preset(Control.PRESET_FULL_RECT); ui.add_child(root); root.add_to_group("modal"); Snd.music("menu")
-	logo = Control.new(); logo.position = Vector2(110, 60); root.add_child(logo); var a := Ui.label("Die", 74, Color("fff3c8"), 26, Color("3a2a78")); a.position = Vector2(30, 0); logo.add_child(a); var b := Ui.label("Weltenspringer", 128, Color("ffc83a"), 40, Color("3a2a78")); b.position = Vector2(0, 58); logo.add_child(b); var c := Ui.label("Das Geheimnis des Zauberwaldes", 40, Color.WHITE, 18, Color("3a2a78")); c.position = Vector2(20, 222); logo.add_child(c); var s := Ui.tex("ui_stern", 110); s.position = Vector2(900, -6); s.size = Vector2(110, 110); s.pivot_offset = Vector2(55, 55); s.name = "St"; logo.add_child(s)
+	logo = Control.new(); logo.position = Vector2(110, 60); root.add_child(logo); var a := Ui.label("Die", 74, Color("fff3c8"), 26, Color("3a2a78")); a.position = Vector2(30, 0); logo.add_child(a); var b := Ui.label("Weltenspringer", 128, Color("ffc83a"), 40, Color("3a2a78")); b.position = Vector2(0, 58); logo.add_child(b); var c := Ui.label("Sechs Welten, zwei Helden, ein Portal", 40, Color.WHITE, 18, Color("3a2a78")); c.position = Vector2(20, 222); logo.add_child(c); var s := Ui.tex("ui_stern", 110); s.position = Vector2(900, -6); s.size = Vector2(110, 110); s.pivot_offset = Vector2(55, 55); s.name = "St"; logo.add_child(s)
 	box.position = Vector2(130, 385); root.add_child(box)
 	if Game.has_save(): first = Ui.button("Spiel fortsetzen", _continue, 520); box.add_child(first)
 	var n := Ui.button("Neues Abenteuer", _new, 520); box.add_child(n); if first == null: first = n

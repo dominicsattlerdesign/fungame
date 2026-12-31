@@ -1151,16 +1151,716 @@
    "erklaerung": "Das Mikroskop! Mit dem Teleskop schaut man zu den Sternen."
   },
   {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Womit atmen Fische unter Wasser?",
+   "antworten": [
+    "Mit dem Schnabel",
+    "Mit den Flossen",
+    "Mit Kiemen"
+   ],
+   "richtig": 2,
+   "erklaerung": "Kiemen holen Sauerstoff aus dem Wasser. Ganz ohne Schnorchel!"
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Arme hat ein Krake?",
+   "antworten": [
+    "8",
+    "6",
+    "10"
+   ],
+   "richtig": 0,
+   "erklaerung": "Acht Arme! Beim Kitzeln ein echter Vorteil.",
+   "tipp": "Genauso viele, wie eine Spinne Beine hat."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie schmeckt Meerwasser?",
+   "antworten": [
+    "Süß",
+    "Salzig",
+    "Nach Zitrone"
+   ],
+   "richtig": 1,
+   "erklaerung": "Salzig! Darum soll man es nicht trinken."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Meerestier seht ihr hier?",
+   "antworten": [
+    "Krabbe",
+    "Qualle",
+    "Seestern"
+   ],
+   "richtig": 2,
+   "erklaerung": "Ein Seestern! Verliert er einen Arm, kann der sogar nachwachsen.",
+   "tipp": "Es sieht aus wie etwas am Nachthimmel.",
+   "bild": "frage_seestern"
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches Tier baut Korallenriffe?",
+   "antworten": [
+    "Winzige Korallentiere",
+    "Biber",
+    "Seepferdchen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Korallen sind viele winzige Tierchen, die zusammen ein Riff bauen. Teamwork!"
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wer trägt beim Seepferdchen die Eier aus?",
+   "antworten": [
+    "Die Mama",
+    "Der Papa",
+    "Die Oma"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Seepferdchen-Papa hat einen Bauchbeutel für die Babys."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Ein Delfin ist ein …",
+   "antworten": [
+    "Fisch",
+    "Vogel",
+    "Säugetier"
+   ],
+   "richtig": 2,
+   "erklaerung": "Delfine atmen Luft und säugen ihre Babys. Sie sind keine Fische!",
+   "tipp": "Er muss zum Luftholen nach oben."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was hat eine Muschel manchmal in sich?",
+   "antworten": [
+    "Eine Perle",
+    "Einen Schlüssel",
+    "Ein Ei"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine Perle! Sie entsteht um ein winziges Körnchen herum."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Welches ist der größte Ozean?",
+   "antworten": [
+    "Der Atlantik",
+    "Der Pazifik",
+    "Die Nordsee"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Pazifik ist größer als alle Länder der Erde zusammen."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wodurch entstehen Ebbe und Flut?",
+   "antworten": [
+    "Durch große Fische",
+    "Durch Schiffe",
+    "Vor allem durch den Mond"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der Mond zieht am Wasser. Ganz schön stark, der kleine Kerl!",
+   "tipp": "Schaut nachts nach oben."
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Welches Tier schnattert und klickt so?",
+   "antworten": [
+    "Delfin",
+    "Hai",
+    "Krabbe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Delfine klicken und pfeifen, um sich zu verständigen.",
+   "tipp": "Es springt gern aus dem Wasser.",
+   "ton": "tier_delfin"
+  },
+  {
+   "kategorie": "Meer",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was macht ein Kugelfisch, wenn er Angst hat?",
+   "antworten": [
+    "Er singt",
+    "Er bläst sich auf",
+    "Er wird unsichtbar"
+   ],
+   "richtig": 1,
+   "erklaerung": "Er pumpt sich voll Wasser und wird rund wie ein Ball."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Dinosaurier hatte drei Hörner?",
+   "antworten": [
+    "Tyrannosaurus Rex",
+    "Langhals",
+    "Triceratops"
+   ],
+   "richtig": 2,
+   "erklaerung": "Tri heißt drei. Triceratops: das Dreihorngesicht!",
+   "tipp": "Ihr seid gerade auf einem geritten."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Von wem ist diese Fußspur?",
+   "antworten": [
+    "Von einem Dinosaurier",
+    "Von einer Ente",
+    "Von einem Hund"
+   ],
+   "richtig": 0,
+   "erklaerung": "Drei lange Zehen: ein Raubsaurier! Solche Spuren findet man in Stein.",
+   "tipp": "Achtet auf die drei Zehen.",
+   "bild": "frage_dinospur"
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie kamen Dinosaurier zur Welt?",
+   "antworten": [
+    "Aus Blumen",
+    "Aus Eiern",
+    "Mit dem Storch"
+   ],
+   "richtig": 1,
+   "erklaerung": "Dinos legten Eier. Manche waren so groß wie ein Fußball."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie nennt man versteinerte Knochen?",
+   "antworten": [
+    "Kristalle",
+    "Vulkane",
+    "Fossilien"
+   ],
+   "richtig": 2,
+   "erklaerung": "Fossilien! Forscher graben sie ganz vorsichtig mit dem Pinsel aus."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welche Tiere sind mit den Dinosauriern am nächsten verwandt?",
+   "antworten": [
+    "Vögel",
+    "Hunde",
+    "Fische"
+   ],
+   "richtig": 0,
+   "erklaerung": "Vögel! Jedes Huhn hat einen Dino in der Familie.",
+   "tipp": "Sie legen auch Eier und haben Federn."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was fraß der Triceratops?",
+   "antworten": [
+    "Fleisch",
+    "Pflanzen",
+    "Fisch"
+   ],
+   "richtig": 1,
+   "erklaerung": "Er war ein Pflanzenfresser. Salat, aber in Riesenportionen!"
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wie heißt flüssiges Gestein, das aus einem Vulkan fließt?",
+   "antworten": [
+    "Honig",
+    "Asphalt",
+    "Lava"
+   ],
+   "richtig": 2,
+   "erklaerung": "Lava! Sie ist über 1000 Grad heiß."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "8-10",
+   "schwierigkeit": 3,
+   "frage": "Wann starben die großen Dinosaurier aus?",
+   "antworten": [
+    "Vor 66 Millionen Jahren",
+    "Vor 100 Jahren",
+    "Vor 2000 Jahren"
+   ],
+   "richtig": 0,
+   "erklaerung": "Vor 66 Millionen Jahren. Da gab es noch lange keine Menschen.",
+   "tipp": "Es ist sehr, SEHR lange her."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wofür brauchte der Langhals seinen langen Hals?",
+   "antworten": [
+    "Zum Schwimmen",
+    "Um an hohe Blätter zu kommen",
+    "Zum Schlafen"
+   ],
+   "richtig": 1,
+   "erklaerung": "So kam er an die Blätter ganz oben. Giraffen machen das heute noch so."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Hatte der Tyrannosaurus Rex lange oder kurze Arme?",
+   "antworten": [
+    "Ganz lange",
+    "Gar keine",
+    "Ganz kurze"
+   ],
+   "richtig": 2,
+   "erklaerung": "Winzige Ärmchen! Schuhe binden war unmöglich."
+  },
+  {
+   "kategorie": "Dinos",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was heißt „Dinosaurier“ übersetzt?",
+   "antworten": [
+    "Schreckliche Echse",
+    "Großer Hund",
+    "Müder Drache"
+   ],
+   "richtig": 0,
+   "erklaerung": "Schreckliche Echse! Dabei waren viele ganz friedlich."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie spät ist es auf dieser Uhr?",
+   "antworten": [
+    "12 Uhr",
+    "9 Uhr",
+    "3 Uhr"
+   ],
+   "richtig": 1,
+   "erklaerung": "Kurzer Zeiger auf der 9, langer auf der 12: genau 9 Uhr!",
+   "tipp": "Schaut auf den kurzen Zeiger.",
+   "bild": "frage_uhr_neun"
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "7-9",
+   "schwierigkeit": 1,
+   "frage": "Wie spät ist es auf dieser Uhr?",
+   "antworten": [
+    "halb 7",
+    "8 Uhr",
+    "halb 8"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der kurze Zeiger ist auf halbem Weg zur 8. Also halb 8!",
+   "tipp": "Halb heißt: auf dem Weg zur nächsten Stunde.",
+   "bild": "frage_uhr_halb8"
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wie spät ist es auf dieser Uhr?",
+   "antworten": [
+    "Viertel nach 4",
+    "Viertel vor 4",
+    "halb 4"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der lange Zeiger auf der 3 heißt: eine Viertelstunde ist vorbei.",
+   "tipp": "Der lange Zeiger hat ein Viertel geschafft.",
+   "bild": "frage_uhr_viertel"
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Stunden hat ein Tag?",
+   "antworten": [
+    "12",
+    "24",
+    "60"
+   ],
+   "richtig": 1,
+   "erklaerung": "24 Stunden, Tag und Nacht zusammen. Schlafen zählt mit!"
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie viele Tage hat eine Woche?",
+   "antworten": [
+    "5",
+    "10",
+    "7"
+   ],
+   "richtig": 2,
+   "erklaerung": "Sieben Tage. Und leider nur ein Samstag."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Tag kommt nach Mittwoch?",
+   "antworten": [
+    "Donnerstag",
+    "Dienstag",
+    "Freitag"
+   ],
+   "richtig": 0,
+   "erklaerung": "Donnerstag! Dann ist es nicht mehr weit bis zum Wochenende."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Sekunden hat eine Minute?",
+   "antworten": [
+    "100",
+    "60",
+    "10"
+   ],
+   "richtig": 1,
+   "erklaerung": "60 Sekunden. Zählt mal mit angehaltener … nein, lieber mit Luft!"
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Minuten hat eine halbe Stunde?",
+   "antworten": [
+    "15",
+    "50",
+    "30"
+   ],
+   "richtig": 2,
+   "erklaerung": "Die Hälfte von 60 ist 30.",
+   "tipp": "Eine ganze Stunde hat 60 Minuten."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Monat kommt nach März?",
+   "antworten": [
+    "April",
+    "Mai",
+    "Februar"
+   ],
+   "richtig": 0,
+   "erklaerung": "April, April! Nein, diesmal ganz im Ernst."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Es ist 14 Uhr. Wie sagt man noch?",
+   "antworten": [
+    "4 Uhr morgens",
+    "2 Uhr nachmittags",
+    "Mitternacht"
+   ],
+   "richtig": 1,
+   "erklaerung": "14 minus 12 ist 2: zwei Uhr am Nachmittag.",
+   "tipp": "Rechnet 14 minus 12."
+  },
+  {
+   "kategorie": "Uhrzeit",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Monate hat ein Jahr?",
+   "antworten": [
+    "10",
+    "7",
+    "12"
+   ],
+   "richtig": 2,
+   "erklaerung": "Zwölf Monate, von Januar bis Dezember."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie oft am Tag soll man Zähne putzen?",
+   "antworten": [
+    "2-mal",
+    "1-mal im Monat",
+    "Nie"
+   ],
+   "richtig": 0,
+   "erklaerung": "Morgens und abends! Sagt das bloß nicht der Kaiserin.",
+   "bild": "frage_zahn"
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Wie lange putzt man am besten die Zähne?",
+   "antworten": [
+    "2 Sekunden",
+    "2 Minuten",
+    "2 Stunden"
+   ],
+   "richtig": 1,
+   "erklaerung": "Zwei Minuten: ungefähr so lang wie ein kurzes Lied."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welches Obst seht ihr hier?",
+   "antworten": [
+    "Birne",
+    "Banane",
+    "Apfel"
+   ],
+   "richtig": 2,
+   "erklaerung": "Ein Apfel! Knackig, süß und gut für den Bauch.",
+   "bild": "frage_apfel"
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Woraus wird Schokolade gemacht?",
+   "antworten": [
+    "Aus Kakaobohnen",
+    "Aus Kastanien",
+    "Aus Erde"
+   ],
+   "richtig": 0,
+   "erklaerung": "Kakaobohnen wachsen an Bäumen, direkt am Stamm!"
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was macht viel Zucker mit den Zähnen?",
+   "antworten": [
+    "Er macht sie blau",
+    "Er kann Löcher machen",
+    "Er macht sie länger"
+   ],
+   "richtig": 1,
+   "erklaerung": "Bakterien lieben Zucker und machen daraus Säure. Putzen hilft!"
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Woraus macht man Pommes?",
+   "antworten": [
+    "Aus Karotten",
+    "Aus Käse",
+    "Aus Kartoffeln"
+   ],
+   "richtig": 2,
+   "erklaerung": "Aus Kartoffeln! Die wachsen unter der Erde."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Was ist am besten gegen den Durst?",
+   "antworten": [
+    "Wasser",
+    "Sirup",
+    "Suppe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Wasser! Euer Körper besteht sogar zum größten Teil daraus."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie heißen die ersten Zähne von Kindern?",
+   "antworten": [
+    "Saftzähne",
+    "Milchzähne",
+    "Käsezähne"
+   ],
+   "richtig": 1,
+   "erklaerung": "Milchzähne! Ihr habt 20 davon, und alle fallen irgendwann aus."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches davon ist ein Gemüse?",
+   "antworten": [
+    "Erdbeere",
+    "Brot",
+    "Brokkoli"
+   ],
+   "richtig": 2,
+   "erklaerung": "Brokkoli! Er sieht aus wie ein winziger Baum."
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Ihr teilt 12 Kekse gerecht unter 4 Kindern. Wie viele bekommt jedes?",
+   "antworten": [
+    "3",
+    "4",
+    "6"
+   ],
+   "richtig": 0,
+   "erklaerung": "12 geteilt durch 4 ist 3. Krümel zählen nicht.",
+   "tipp": "4 mal wie viel ist 12?"
+  },
+  {
+   "kategorie": "Essen und Zähne",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Woraus wird Käse gemacht?",
+   "antworten": [
+    "Aus Mehl",
+    "Aus Milch",
+    "Aus Mondstaub"
+   ],
+   "richtig": 1,
+   "erklaerung": "Aus Milch! Der Mond ist leider doch nicht aus Käse."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Warum schweben Astronauten in der Raumstation?",
+   "antworten": [
+    "Sie haben Flügel",
+    "Der Wind trägt sie",
+    "Sie sind schwerelos"
+   ],
+   "richtig": 2,
+   "erklaerung": "Sie fallen ständig um die Erde herum, darum spüren sie kein Gewicht."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Planet hat so große Ringe?",
+   "antworten": [
+    "Saturn",
+    "Mars",
+    "Erde"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Saturn! Seine Ringe sind aus Eis und Steinen.",
+   "bild": "frage_saturn"
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Wie viele Planeten hat unser Sonnensystem?",
+   "antworten": [
+    "5",
+    "8",
+    "12"
+   ],
+   "richtig": 1,
+   "erklaerung": "Acht: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus und Neptun."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Was brauchen Astronauten draußen im All unbedingt?",
+   "antworten": [
+    "Eine Badehose",
+    "Einen Regenschirm",
+    "Einen Raumanzug"
+   ],
+   "richtig": 2,
+   "erklaerung": "Im All gibt es keine Luft. Der Anzug bringt sie mit."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Welcher Planet heißt auch der Rote Planet?",
+   "antworten": [
+    "Mars",
+    "Neptun",
+    "Venus"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Mars! Sein Staub ist voller Rost."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "7-9",
+   "schwierigkeit": 2,
+   "frage": "Welches Tier flog 1957 als erstes um die Erde?",
+   "antworten": [
+    "Ein Huhn",
+    "Die Hündin Laika",
+    "Ein Elefant"
+   ],
+   "richtig": 1,
+   "erklaerung": "Laika, eine kleine Hündin. Sie ist bis heute berühmt."
+  },
+  {
+   "kategorie": "Weltraum",
+   "alter": "8-10",
+   "schwierigkeit": 2,
+   "frage": "Was ist eine Sternschnuppe wirklich?",
+   "antworten": [
+    "Ein fallender Stern",
+    "Eine Rakete",
+    "Ein Steinchen, das verglüht"
+   ],
+   "richtig": 2,
+   "erklaerung": "Kleine Steinchen verglühen in der Luft. Wünschen darf man sich trotzdem was!"
+  },
+  {
    "kategorie": "Tiere",
    "alter": "6-8",
    "schwierigkeit": 1,
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
+    "Kuckuck",
     "Pferd",
-    "Huhn",
-    "Kuckuck"
+    "Huhn"
    ],
-   "richtig": 2,
+   "richtig": 0,
    "erklaerung": "Kuckuck! Er ruft den ganzen Tag seinen eigenen Namen.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_kuckuck"
@@ -1171,11 +1871,11 @@
    "schwierigkeit": 1,
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
-    "Specht",
     "Löwe",
+    "Specht",
     "Schwein"
    ],
-   "richtig": 0,
+   "richtig": 1,
    "erklaerung": "Tok-tok-tok! Der Specht klopft mit dem Schnabel an Bäume.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_specht"
@@ -1187,10 +1887,10 @@
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
     "Esel",
-    "Kuh",
-    "Elefant"
+    "Elefant",
+    "Kuh"
    ],
-   "richtig": 1,
+   "richtig": 2,
    "erklaerung": "Muuuh! Der Magen der Kuh hat vier Kammern, und sie kaut fast den ganzen Tag.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_kuh"
@@ -1201,11 +1901,11 @@
    "schwierigkeit": 1,
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
+    "Katze",
     "Huhn",
-    "Wolf",
-    "Katze"
+    "Wolf"
    ],
-   "richtig": 2,
+   "richtig": 0,
    "erklaerung": "Miau! Übersetzt heißt das meistens: Futter, bitte.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_katze"
@@ -1216,11 +1916,11 @@
    "schwierigkeit": 1,
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
-    "Hund",
     "Schwein",
+    "Hund",
     "Pferd"
    ],
-   "richtig": 0,
+   "richtig": 1,
    "erklaerung": "Wuff! Hunde können viel besser riechen als wir.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_hund"
@@ -1232,10 +1932,10 @@
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
     "Elefant",
-    "Eule",
-    "Löwe"
+    "Löwe",
+    "Eule"
    ],
-   "richtig": 1,
+   "richtig": 2,
    "erklaerung": "Huhu! Die Eule ist nachts wach und kann den Kopf sehr weit drehen.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_eule"
@@ -1246,11 +1946,26 @@
    "schwierigkeit": 1,
    "frage": "Hört genau hin! Wer macht dieses Geräusch?",
    "antworten": [
-    "Löwe",
-    "Schwein",
-    "Biene"
+    "Schaf",
+    "Wolf",
+    "Esel"
    ],
-   "richtig": 2,
+   "richtig": 0,
+   "erklaerung": "Määh! Aus seiner Wolle werden warme Pullover.",
+   "tipp": "Hört noch mal in Gedanken hin …",
+   "ton": "tier_schaf"
+  },
+  {
+   "kategorie": "Tiere",
+   "alter": "6-8",
+   "schwierigkeit": 1,
+   "frage": "Hört genau hin! Wer macht dieses Geräusch?",
+   "antworten": [
+    "Löwe",
+    "Biene",
+    "Schwein"
+   ],
+   "richtig": 1,
    "erklaerung": "Summ! Bienen schlagen über 200-mal pro Sekunde mit den Flügeln.",
    "tipp": "Hört noch mal in Gedanken hin …",
    "ton": "tier_biene"

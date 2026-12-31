@@ -4,6 +4,8 @@ class_name Chase extends Entity
 @export var length := 70.0
 @export var speed := 5.6
 @export var flag := "nuss"
+@export var model := "nut"
+@export var ruf := "LAUFT! Die Riesennuss rollt!"
 var m: Node3D
 var on := false
 var x := 0.0
@@ -11,7 +13,7 @@ var y := 0.0
 var vy := 0.0
 var snd := 0.0
 var lastg := 0.0
-func build(): m = Mat.inst("nut", self, Vector3(-9, 1.75, 0), 1.15)
+func build(): m = Mat.inst(model, self, Vector3(-9, 1.75, 0), 1.15)
 func start(): if lvl.flag(flag): m.visible = false
 func on_respawn(): if on: _reset()
 func _reset(): on = false; x = -9; vy = 0; lastg = global_position.y; m.position = Vector3(-9, 1.75, 0); lvl.cam.zone = {}; Snd.music(lvl.music)
@@ -34,7 +36,7 @@ func _physics_process(d):
 	if x >= length: _end()
 func _begin():
 	on = true; x = -9; lvl.cut = true; Snd.sfx("crack"); lvl.cam.shake(0.5); Snd.music("chase", 0.4); for p in lvl.players: p.pup.play("shock", 1.2); p.velocity = Vector3.ZERO
-	await lvl.wait(1.1); lvl.cut = false; lvl.hud.hint("LAUFT! Die Riesennuss rollt!", 3.0)
+	await lvl.wait(1.1); lvl.cut = false; lvl.hud.hint(ruf, 3.0)
 func _caught():
 	Snd.sfx("boss_hurt"); lvl.cut = true; for p in lvl.players: p.pup.play("shock", 0.8)
 	await Fade.out(0.3); for i in 2: lvl.players[i].warp(global_position + Vector3(3.0 + i * 1.4, 0.4, 0)); lvl.players[i].hearts = 3

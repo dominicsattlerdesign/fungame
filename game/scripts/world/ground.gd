@@ -80,7 +80,7 @@ func _add(n: Node): n.set_meta("gen", true); add_child(n)
 
 static func terrain_mat() -> ShaderMaterial:
 	if Mat._m.has("terrain"): return Mat._m.terrain
-	var m := Mat.make("terrain", {"grass_t": Mat.tex("grass"), "rock_t": Mat.tex("rock"), "dirt_t": Mat.tex("dirt"), "rock_n": Mat.tex("rock_n"), "dirt_n": Mat.tex("dirt_n"), "noise_t": Mat.tex("noise")}); Mat._m.terrain = m; return m
+	var m := Mat.make("terrain", {"grass_t": Mat.tex("grass"), "rock_t": Mat.tex("rock"), "dirt_t": Mat.tex("dirt"), "rock_n": Mat.tex("rock_n"), "dirt_n": Mat.tex("dirt_n"), "noise_t": Mat.tex("noise"), "caus_t": Mat.tex("caustics")}); Mat._m.terrain = m; Welt.paint(m); return m
 
 func _scatter(x0: float, x1: float):
 	var r := RandomNumberGenerator.new(); r.seed = seed_ * 977 + int(x0 + global_position.x); var L := x1 - x0; var A := {}
@@ -88,18 +88,18 @@ func _scatter(x0: float, x1: float):
 		if not A.has(n): A[n] = []
 		A[n].append(Transform3D(Basis.from_euler(Vector3(r.randf_range(-tilt, tilt), r.randf() * TAU, r.randf_range(-tilt, tilt))).scaled(Vector3(s, s * r.randf_range(0.8, 1.25), s)), Vector3(x, _surf(x, z) - 0.02, z)))
 	if grass > 0:
-		for i in int(L * 26 * grass):
+		for i in int(L * 26 * grass * Welt.v("tuft_n")):
 			var x := r.randf_range(x0 + 0.05, x1 - 0.05); var z: float = r.randf_range(-back, front - 0.05); 
 			if path and absf(z + 0.2) < 0.95 and r.randf() < 0.88 and x > x0 + 1.0 and x < x1 - 1.0: continue
 			var n := _noise.get_noise_2d((x + global_position.x) * 9.0, z * 9.0 + global_position.z)
 			if n < -0.22 and r.randf() < 0.6: continue
-			put.call("grass_tuft", x, z, r.randf_range(0.7, 1.25) * (1.0 if z < 1.4 else 0.75))
-		for i in int(L * 5 * grass): put.call("grass_tuft", r.randf_range(x0, x1), front - r.randf() * 0.12, r.randf_range(0.8, 1.2), 0.5)
-		for i in int(L * 0.35 * grass): put.call("fern", r.randf_range(x0 + 0.5, x1 - 0.5), r.randf_range(-back + 0.4, -2.0), r.randf_range(0.6, 1.1))
+			put.call(Welt.v("tuft"), x, z, r.randf_range(0.7, 1.25) * (1.0 if z < 1.4 else 0.75))
+		for i in int(L * 5 * grass * Welt.v("tuft_n")): put.call(Welt.v("tuft"), r.randf_range(x0, x1), front - r.randf() * 0.12, r.randf_range(0.8, 1.2), 0.5)
+		for i in int(L * 0.35 * grass): put.call(Welt.v("fern"), r.randf_range(x0 + 0.5, x1 - 0.5), r.randf_range(-back + 0.4, -2.0), r.randf_range(0.6, 1.1))
 	if flowers > 0:
 		for i in int(L * 0.32 * flowers):
-			var cx := r.randf_range(x0 + 0.6, x1 - 0.6); var cz: float = r.randf_range(-4.8, -1.6) if r.randf() < 0.65 else r.randf_range(1.6, 2.3); var k: String = ["flower_yellow", "flower_pink", "flower_blue"][r.randi() % 3]
-			for j in r.randi_range(2, 6): put.call(k, clampf(cx + r.randfn() * 0.5, x0 + 0.2, x1 - 0.2), clampf(cz + r.randfn() * 0.4, -back + 0.3, 2.4), r.randf_range(0.7, 1.1))
+			var cx := r.randf_range(x0 + 0.6, x1 - 0.6); var cz: float = r.randf_range(-4.8, -1.6) if r.randf() < 0.65 else r.randf_range(1.6, 2.3); var k: String = Welt.v("flowers")[r.randi() % 3]
+			for j in r.randi_range(2, 6): put.call(k, clampf(cx + r.randfn() * 0.5, x0 + 0.2, x1 - 0.2), clampf(cz + r.randfn() * 0.4, -back + 0.3, 2.4), r.randf_range(0.7, 1.1) * (0.32 if cz > 0 and k.begins_with("drops") else 1.0))
 	for n in A: _multi(n, A[n])
 
 func _multi(n: String, tr: Array):
@@ -113,4 +113,4 @@ func _multi(n: String, tr: Array):
 		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Mat.mesh(n); mm.instance_count = ch[k].size()
 		for i in ch[k].size(): mm.set_instance_transform(i, ch[k][i])
 		var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if n == "grass_tuft" else GeometryInstance3D.SHADOW_CASTING_SETTING_ON; mi.visibility_range_end = 75.0; _add(mi)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if n in ["grass_tuft", "seegras", "streusel"] else GeometryInstance3D.SHADOW_CASTING_SETTING_ON; mi.visibility_range_end = 75.0; _add(mi)

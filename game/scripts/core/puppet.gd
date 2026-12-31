@@ -22,6 +22,7 @@ var _mat: ShaderMaterial
 var _hat: MeshInstance3D
 var step_cb := Callable()
 var _phase := 0.0
+var tilt := 0.0        ## Neigung beim Schwimmen (Grad)
 
 func _set_state(s): if s != state: state = s; t = 0.0
 
@@ -94,6 +95,9 @@ func pose(s: String) -> Dictionary:
 		"double": var k := clampf(t / 0.42, 0, 1); P = {"torso": -30, "head": -10, "uaF": 80, "laF": 80, "uaB": 70, "laB": 80, "thF": 95, "shF": -110, "thB": 80, "shB": -110, "y": 0.1, "face": 1}; joint.root.rotation_degrees.z = -360.0 * k; cur.rot = -360.0 * k if k < 1 else 0.0; P.rot = cur.rot
 		"fall": P = {"torso": -4, "head": -8, "uaF": -92 + a * 6, "laF": 14, "uaB": 112 - a * 6, "laB": 16, "thF": 26, "shF": -34, "thB": -10, "shB": -30, "sx": 0.97, "sy": 1.03}
 		"glide": var g := sin(t * 14.0); P = {"torso": -14, "head": 6, "uaF": -98 + g * 8, "laF": 4, "uaB": 100 + g * 8, "laB": 5, "thF": 14 + g * 5, "shF": -30, "thB": -12 - g * 5, "shB": -30, "face": 1}
+		"swim": var c := sin(t * 7.0 * speed); P = {"rot": -66 + tilt, "torso": -4, "head": 34, "uaF": 128 + c * 42, "laF": 26 - c * 18, "uaB": 118 - c * 42, "laB": 26 + c * 18, "thF": 8 + sin(t * 13) * 26, "shF": -18 - cos(t * 13) * 14, "thB": 4 - sin(t * 13) * 26, "shB": -18 + cos(t * 13) * 14, "y": sin(t * 3) * 0.03, "prop": 30}
+		"float": var c := sin(t * 3.2); P = {"torso": -8 + c * 3, "head": 6 - c * 3, "uaF": 62 + c * 24, "laF": 24, "uaB": -46 - c * 24, "laB": 30, "thF": 22 + sin(t * 5) * 22, "shF": -40, "thB": -4 - sin(t * 5) * 22, "shB": -36, "y": c * 0.06, "prop": 8}
+		"ride": var c := sin(t * 11.0 * speed); P = {"torso": -10 + c * 3, "head": 8 - c * 3, "uaF": 66 + c * 5, "laF": 24, "uaB": 58 + c * 5, "laB": 26, "thF": 74, "shF": -76, "thB": 66, "shB": -70, "y": absf(c) * 0.05, "prop": 10, "face": 1}
 		"land": P = {"torso": -16, "head": 6, "uaF": 40, "laF": 30, "uaB": -45, "laB": 25, "thF": 46, "shF": -72, "thB": 12, "shB": -62, "y": -0.13, "sx": 1.12, "sy": 0.86}
 		"climb": var c := sin(t * 9.0 * speed); P = {"torso": -5, "head": 12, "uaF": 140 + c * 28, "laF": 40 - c * 22, "uaB": 140 - c * 28, "laB": 40 + c * 22, "thF": 48 + c * 26, "shF": -78, "thB": 48 - c * 26, "shB": -78}
 		"push": var c := sin(t * 7.0) * signf(speed); P = {"torso": -24, "head": 14, "uaF": 84, "laF": 14, "uaB": 78, "laB": 18, "thF": 24 + c * 26, "shF": -34, "thB": -14 - c * 26, "shB": -20, "y": -0.05}
