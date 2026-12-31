@@ -57,8 +57,13 @@ func light_pulse(pos: Vector3):
 	var l := OmniLight3D.new(); l.light_color = Color("9affea"); l.omni_range = 11; l.light_energy = 0; add_child(l); l.global_position = pos; var tw := create_tween(); tw.tween_property(l, "light_energy", 5.0, 0.25); tw.tween_property(l, "light_energy", 0.0, 1.6); tw.tween_callback(l.queue_free)
 	Fx.burst(self, pos, "p_ring", Color("8affe8"), 3, 0.7, {"size": 15.0, "v0": 0.0, "v1": 0.0, "grav": Vector3.ZERO, "s0": 0.05}); Fx.burst(self, pos, "p_spark", Color("c8fff4"), 40, 1.4, {"size": 0.3, "v0": 3.0, "v1": 9.0, "damp": 4.0, "grav": Vector3.ZERO})
 	for e in get_tree().get_nodes_in_group("reveal"): if e.global_position.distance_to(pos) < 9.5: e.reveal()
+var slow := 0.0
 func _process(d):
 	stats.time += d; Game.data.time += d
+	# Läuft das Spiel auf diesem PC dauerhaft unter 40 Bildern/s, wird die Grafikstufe einmal gesenkt (bis der Spieler sie selbst wählt)
+	if Game.settings.auto and stats.time > 6.0 and Game.settings.quality > 0 and not OS.get_cmdline_user_args().has("--fenster") and DisplayServer.get_name() != "headless":
+		slow = slow + d if Engine.get_frames_per_second() < 40 else maxf(0.0, slow - d * 2)
+		if slow > 5.0: slow = 0.0; Game.settings.quality -= 1; Game.apply_settings(); Game.save_settings(); hud.toast("Grafik angepasst, damit alles flüssig läuft.", "ok")
 func _unhandled_input(e):
 	if (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_START) or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_ESCAPE): if not get_tree().paused and not dialog.active and not hud.busy: hud.pause()
 func finish():

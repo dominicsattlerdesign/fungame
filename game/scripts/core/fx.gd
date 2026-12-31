@@ -24,7 +24,7 @@ static func make(tex: String, col: Color, n: int, life: float, p := {}) -> GPUPa
 static func burst(parent: Node, pos: Vector3, tex: String, col: Color, n := 16, life := 0.7, p := {}):
 	if not parent or not parent.is_inside_tree(): return
 	var g := make(tex, col, n, life, p); g.one_shot = true; g.explosiveness = p.get("expl", 0.95); g.top_level = true; parent.add_child(g); g.global_position = pos; g.emitting = true
-	parent.get_tree().create_timer(life + 0.4, false).timeout.connect(func(): if is_instance_valid(g): g.queue_free())
+	var tw := g.create_tween(); tw.tween_interval(life + 0.4); tw.tween_callback(g.queue_free)
 static func emitter(parent: Node, pos: Vector3, tex: String, col: Color, n: int, life: float, p := {}) -> GPUParticles3D:
 	var g := make(tex, col, n, life, p); g.position = pos; g.preprocess = p.get("pre", life); parent.add_child(g); return g
 static func sparkle(o: Node, pos: Vector3, c := Color(1, 0.85, 0.4)): burst(o, pos, "p_spark", c, 14, 0.7, {"size": 0.38, "v0": 1.5, "v1": 4.0, "damp": 3.0}); burst(o, pos, "p_ring", c, 1, 0.35, {"size": 1.6, "v0": 0.0, "v1": 0.0, "grav": Vector3.ZERO, "s0": 0.1})

@@ -30,7 +30,7 @@ const CARDS := {
 const PLANTS := {"glockenblume": "Mondglocke", "sonnenauge": "Sonnenauge", "funkelfarn": "Funkelfarn", "himbeere": "Lachbeere", "schirmpilz": "Regenschirmpilz"}
 const FOSSILS := {"ammonit": "Schneckenstein", "urfisch": "Urzeit-Spirale", "farn": "Uralt-Ringel"}
 const ERFOLGE := {"erstes": "Weltenspringer!|Das erste Kapitel geschafft", "quiz": "Schlaue Köpfe|5 Fragen beim ersten Versuch richtig", "sammler": "Schatzsucher|100 Münzen gesammelt", "karten": "Kreaturenfreunde|Alle 10 Kreaturenkarten gefunden", "koenig": "Königsfreunde|König Grummelpilz aufgemuntert", "blumen": "Grüner Daumen|Igelina geholfen", "team": "Superteam|5-mal per Räuberleiter gesprungen", "sterne": "Sternenfänger|Alle 9 Sterne gefunden"}
-var settings := {"musik": 0.7, "effekte": 0.9, "quality": 1, "fullscreen": true, "easy": false, "vorlesen": false, "rumble": true}
+var settings := {"musik": 0.7, "effekte": 0.9, "quality": 1, "auto": true, "fullscreen": true, "easy": false, "vorlesen": false, "rumble": true}
 var data := {}
 var state := "menu"
 

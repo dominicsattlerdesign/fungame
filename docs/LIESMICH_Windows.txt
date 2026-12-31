@@ -1,0 +1,10 @@
+DIE WELTENSPRINGER – Das Geheimnis des Zauberwaldes
+
+Start: Ordner entpacken, dann Weltenspringer.exe doppelklicken.
+Weltenspringer.exe und Weltenspringer.pck müssen im selben Ordner liegen.
+Meldet Windows eine unbekannte App: "Weitere Informationen", dann "Trotzdem ausführen" (das Spiel ist nicht signiert).
+
+Zwei Controller vor oder während des Spiels anstecken. Es geht auch mit Tastatur:
+  Spieler 1: WASD, Leertaste, E, Q, F, R
+  Spieler 2: Pfeiltasten, Num 0/1/2/3/5 (ohne Ziffernblock: Umschalt, Enter, Rücktaste, Minus, Punkt)
+Alle Tasten stehen im Spiel unter Einstellungen.

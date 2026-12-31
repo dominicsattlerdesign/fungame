@@ -18,7 +18,7 @@ var glow: MeshInstance3D
 var cd := 0.0
 var snd := 0.0
 func build():
-	Mat.inst("cannon_base", self, Vector3.ZERO, 1.35); piv = Node3D.new(); piv.position = Vector3(0, 1.75, 0); add_child(piv); glow = Mat.inst("cannon_barrel", piv, Vector3.ZERO, 1.35); piv.rotation.z = deg_to_rad(ang)
+	Mat.inst("cannon_base", self, Vector3(0, 0, -1.3), 1.35); piv = Node3D.new(); piv.position = Vector3(0, 1.75, -1.3); add_child(piv); glow = Mat.inst("cannon_barrel", piv, Vector3.ZERO, 1.35); piv.rotation.z = deg_to_rad(ang)
 	for v in targets: var t := Node3D.new(); t.position = Vector3(v.x, v.y, 0); add_child(t); var a := Mat.inst("mirror_disc", t, Vector3.ZERO, 1.7); a.rotation.y = 0.0; var c := Mat.inst("orb", t, Vector3(0, 0, 0.15), 1.5); c.set_instance_shader_parameter("icol", Color("ff5a7a")); tn.append(t); hitt.append(false)
 	for i in 16: var d := Mat.inst("orb", self, Vector3.ZERO, 0.35); d.set_instance_shader_parameter("icol", Color("ffe27a")); d.visible = false; dots.append(d)
 func start(): add_to_group("interact"); radius = 1.8; crystal = ChargeCrystal.new(); crystal.cn = self; crystal.position = Vector3(-4.2, 0, 0); add_child(crystal); if lvl.flag(flag): for t in tn: t.visible = false

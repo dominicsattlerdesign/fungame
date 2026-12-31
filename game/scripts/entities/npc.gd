@@ -15,7 +15,7 @@ class_name Npc extends Entity
 var s: CreatureSprite
 var bub: Label3D
 var talking := false
-func build(): s = CreatureSprite.new(); add_child(s); s.setup(sprite, height); s.facing = -1.0 if faces_left else 1.0; s.scale.x = s.facing; bub = label("!", 90, Vector3(0, height + 0.45, 0), Color("ffe27a"))
+func build(): s = CreatureSprite.new(); add_child(s); s.setup(sprite, height); s.facing = -1.0 if faces_left else 1.0; s.scale.x = s.facing; bub = label("!", 150, Vector3(0, height + 0.45, 0), Color("ffe27a"))
 func start(): add_to_group("interact"); radius = 2.0; if action == "" and flag != "" and lvl.flag(flag): bub.visible = false
 func can_use(_p, _g) -> bool: return not talking
 func prompt(_g) -> String: return "Einkaufen" if action == "shop" else "Reden"

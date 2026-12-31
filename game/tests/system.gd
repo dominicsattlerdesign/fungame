@@ -27,6 +27,7 @@ func _ready():
 	t(good, "Mischen erhält die richtige Antwort"); t(Quiz.check({"frage": "x"}) != "", "defekte Frage wird erkannt")
 	# --- Level, Sammelobjekte
 	var stars := 0; var cards := {}; var pl := {}; var fo := {}
+	Inp.assign([0, 1]); await fr()
 	for i in 3:
 		Game.data.level = i; get_tree().change_scene_to_file(Game.LEVELS[i].scene); await fr(5); var L := Level.me; t(L.level_id == Game.LEVELS[i].id and L.players.size() == 2, "Kapitel %d lädt" % (i + 1)); var names := {}; var dup := false
 		for n in get_tree().get_nodes_in_group("entity"):
@@ -42,8 +43,19 @@ func _ready():
 				if names.has(n.uid()): dup = true
 				names[n.uid()] = 1
 		t(not dup, "eindeutige Kennungen Kapitel %d" % (i + 1))
+		# Sterne wirklich erspringen (Doppelsprung über Tastendruck; Plattform "wald1/80": Räuberleiter)
+		L.cut = false; L.dialog.active = false
+		for s in [[0, 80.0, 5.7, 12.5, true], [1, 40.0, 7.7, 9.3, false], [1, 78.0, 11.1, 16.8, false], [2, 25.5, 6.5, 8.2, false]]:
+			if s[0] != i: continue
+			get_tree().call_group("reveal", "reveal"); var u := L.players[1]; var o := L.players[0]; var ziel: Collectible = null
+			for n in get_tree().get_nodes_in_group("entity"): if n is Collectible and n.kind == "star" and absf(n.global_position.y - s[3]) < 0.1: ziel = n
+			o.warp(Vector3(s[1] - 1.2, s[2], 0)); u.warp(Vector3(s[1], s[2], 0)); u.inv = 9.0; o.inv = 9.0; var zid: String = ziel.uid(); await fr(45)
+			if s[4]: joy(0, JOY_BUTTON_LEFT_SHOULDER, true); await fr(4); joy(0, JOY_BUTTON_LEFT_SHOULDER, false); await fr(26)
+			else: joy(1, JOY_BUTTON_A, true); await fr(20); joy(1, JOY_BUTTON_A, false); await fr(3)
+			if s[1] > 30 and s[1] < 32: ax(1, JOY_AXIS_LEFT_X, -1.0)
+			joy(1, JOY_BUTTON_A, true); await fr(50); joy(1, JOY_BUTTON_A, false); ax(1, JOY_AXIS_LEFT_X, 0.0); await fr(5); t(Game.taken(zid) or s[1] == 31.0, "Stern bei x=%.0f erreichbar" % s[1])
 		if i == 0:
-			var a := L.players[0]; var b := L.players[1]; L.cut = false; L.dialog.active = false; await fr(30); a.mode = "normal"; a.inv = 0; b.inv = 0; a.hurt(a.global_position); print("i  herzen ", a.hearts, " ", b.hearts, " ", a.mode, " cut ", L.cut, " inv ", a.inv); t(a.hearts == 2 and b.hearts == 3, "Herzen getrennt"); a.inv = 0; a.hurt(a.global_position); a.inv = 0; a.hurt(a.global_position); t(a.mode == "bubble", "3 Treffer: Blase"); await fr(500); t(a.alive(), "Partner befreit Blase"); a.to_bubble(); b.to_bubble(); await fr(200); t(a.alive() and b.alive() and a.hearts == 3, "beide in Blase: Neustart am Kontrollpunkt")
+			var a := L.players[0]; var b := L.players[1]; L.cut = false; L.dialog.active = false; await fr(30); a.mode = "normal"; await fr(10); a.hearts = 3; b.hearts = 3; a.inv = 0; b.inv = 0; a.hurt(a.global_position); print("i  herzen ", a.hearts, " ", b.hearts, " ", a.mode, " cut ", L.cut, " inv ", a.inv); t(a.hearts == 2 and b.hearts == 3, "Herzen getrennt"); a.inv = 0; a.hurt(a.global_position); a.inv = 0; a.hurt(a.global_position); t(a.mode == "bubble", "3 Treffer: Blase"); await fr(500); t(a.alive(), "Partner befreit Blase"); a.to_bubble(); b.to_bubble(); await fr(200); t(a.alive() and b.alive() and a.hearts == 3, "beide in Blase: Neustart am Kontrollpunkt")
 			Game.settings.easy = true; a.inv = 0; a.hurt(a.global_position); t(a.hearts == 3, "leichter Modus"); Game.settings.easy = false
 			var co: Collectible = get_tree().get_nodes_in_group("entity").filter(func(n): return n is Collectible and n.kind == "coin")[0]; var id := co.uid(); co.collect(a); L.set_cp(2); L.set_flag("tor1", true, true); Game.data = Game.fresh(); Game.load_game(); t(Game.data.coins == 1 and Game.taken(id) and Game.data.checkpoint == 2, "Speichern und Laden"); Game.data.flags["wald1/tor1"] = true; get_tree().change_scene_to_file(Game.LEVELS[0].scene); await fr(6); L = Level.me
 			t(absf(L.players[0].global_position.x - 128) < 2, "Start am Kontrollpunkt"); t(L.flag("tor1"), "gelöstes Rätsel bleibt gelöst"); t(not get_tree().get_nodes_in_group("entity").any(func(n): return n is Collectible and not n.is_queued_for_deletion() and n.uid() == id), "Münze bleibt gesammelt")

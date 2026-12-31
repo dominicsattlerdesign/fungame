@@ -243,5 +243,5 @@ func _anim():
 func _prompt():
 	prompt.text = ""
 	if mode != "normal" or lvl.cut: return
-	var e := target("interact"); if e: prompt.text = "%s  %s" % [Inp.glyph(idx, "interact"), e.prompt("interact")]; return
-	if hero == 1: e = target("magic"); if e: prompt.text = "%s  %s" % [Inp.glyph(idx, "ability"), e.prompt("magic")]
+	var e := target("interact"); if e: prompt.text = "[%s]  %s" % [Inp.glyph(idx, "interact"), e.prompt("interact")]; return
+	if hero == 1: e = target("magic"); if e: prompt.text = "[%s]  %s" % [Inp.glyph(idx, "ability"), e.prompt("magic")]

@@ -45,7 +45,7 @@ func _physics_process(d):
 	if sel >= 0:
 		sel_t += d; if sel_t >= 1.5: answer(sel)
 	lvl.hud.quiz_progress(sel, sel_t / 1.5, at)
-	for i in 3: doors[i].set_instance_shader_parameter("energy", 1.0 + (sel_t * 1.5 if i == sel else 0.0)); labels[i].scale = Vector3.ONE * (1.0 + (0.18 if i == sel else 0.0))
+	for i in 3: doors[i].set_instance_shader_parameter("energy", 1.0 + (sel_t * 0.5 if i == sel else 0.0)); labels[i].scale = Vector3.ONE * (1.0 + (0.18 if i == sel else 0.0))
 	if lvl.players.all(func(p): return absf(p.global_position.x - global_position.x) > spacing + 9): active = false; lvl.hud.quiz_hide(); lvl.cam.zone = {}
 func ask():
 	tries = 0; dead = [false, false, false]; q = Quiz.next(difficulty, filters[n % filters.size()] if filters.size() > 0 else ""); lvl.cam.zone = {"pos": global_position + Vector3(0, 1.6, 0), "dist": 15.5, "w": 0.75}; lvl.hud.quiz_show(q, asker, n + 1, count); Game.speak(q.frage); Snd.sfx("talk_owl", -4)

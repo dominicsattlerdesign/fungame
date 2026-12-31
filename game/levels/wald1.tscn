@@ -1377,7 +1377,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.6, 6.6, 0)
 script = ExtResource("22_pabnv")
 
 [node name="Stern1" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 12, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 12.5, 0)
 script = ExtResource("22_pabnv")
 kind = "star"
 
@@ -1425,7 +1425,7 @@ script = ExtResource("22_pabnv")
 kind = "pflanze:himbeere"
 
 [node name="Stern3" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 6.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 6.2, 0)
 script = ExtResource("22_pabnv")
 kind = "star"
 

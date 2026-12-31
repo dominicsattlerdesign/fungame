@@ -23,6 +23,7 @@ func want() -> Array:
 	elif not P[1].alive() and P[0].alive(): b = a + (b - a).limit_length(4.0)
 	var c := (a + b) * 0.5; var w := absf(a.x - b.x) + 7.5; var h := absf(a.y - b.y) + 6.2; look = lerpf(look, clampf((P[0].velocity.x + P[1].velocity.x) * 0.16, -2.4, 2.4), 0.03)
 	var d := clampf(maxf(w / (2.0 * tan(deg_to_rad(FOV / 2)) * 16.0 / 9.0), h / (2.0 * tan(deg_to_rad(FOV / 2)))), MIN_D, MAX_D); c.x += look
+	if lvl_dialog(): c.y -= 1.7
 	if not zone.is_empty(): c = c.lerp(zone.pos, zone.get("w", 0.6)); d = maxf(d, zone.dist)
 	return [c, d]
 func snap(): var w := want(); center = w[0]; dist = w[1]; _place()
@@ -46,3 +47,5 @@ func clamp_vx(p: Player, vx: float) -> float:
 	return vx
 func film_to(pos: Vector3, d: float, t: float, sp := 1.8): film = {"pos": pos, "dist": d, "speed": sp}; await lvl.wait(t)
 func film_end(): film = {}
+
+func lvl_dialog() -> bool: return Level.me != null and Level.me.dialog != null and Level.me.dialog.active

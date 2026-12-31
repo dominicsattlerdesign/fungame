@@ -21,8 +21,8 @@ func build():
 	m = Mat.inst(model, b)
 	match model:
 		"lift": m.scale = Vector3(width / 3.0, 1, 1)
-		"mush_big": var k := width / 3.4; m.scale = Vector3.ONE * k; m.position.y = -3.85 * k
-		"mush_violet": var k := width / 2.6; m.scale = Vector3.ONE * k; m.position.y = -4.5 * k
+		"mush_big": var k := width / 3.4; m.scale = Vector3.ONE * k; m.position = Vector3(0, -3.85 * k, -0.95)
+		"mush_violet": var k := width / 2.6; m.scale = Vector3.ONE * k; m.position = Vector3(0, -4.5 * k, -0.9)
 		"log": m.scale = Vector3(width / 2.2, 1.3, 1.6); m.position.y = -0.82
 		"cloudplat": m.scale = Vector3.ONE * width / 2.8
 	t = phase * period
