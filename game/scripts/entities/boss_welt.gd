@@ -106,7 +106,7 @@ func build():
 	schutz = Node3D.new(); add_child(schutz)
 	match kind:
 		"krake": 
-			for i in 3: var e := Fx.emitter(schutz, Vector3(0, mid, 0.6), "p_smoke", Color(0.16, 0.10, 0.36, 0.95), 34, 1.8, {"add": false, "size": 3.0, "v0": 0.2, "v1": 1.0, "ball": 2.4, "grav": Vector3.ZERO, "fade": true}); e.visibility_aabb = AABB(Vector3(-6, -6, -4), Vector3(12, 12, 8))
+			for i in 3: var e := Fx.emitter(schutz, Vector3(0, mid, 0.6), "p_smoke", Color(0.16, 0.10, 0.36, 0.95), 34, 1.8, {"add": false, "size": 3.0, "v0": 0.2, "v1": 1.0, "ball": 2.4, "grav": Vector3.ZERO, "fade": true}); e.local_coords = true; e.visibility_aabb = AABB(Vector3(-6, -6, -4), Vector3(12, 12, 8))
 		"putzbot": var b := MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 2.9; sm.height = 5.8; b.mesh = sm; b.position = Vector3(0, 2.4, 0.1); b.material_override = Mat.get_mat("bubble"); b.set_instance_shader_parameter("icol", Color("7ae8ff")); schutz.add_child(b)
 func start():
 	home = global_position; if lvl.flag(flag): _freund(); return
@@ -165,7 +165,7 @@ func _zeilen(a: Array) -> Array:
 		else: o.append([l[0], dd.name, l[1], dd.voice])
 	return o
 func _schutz(on: bool):
-	guard = {"krake": 1, "trex": 3, "uhrmacher": 99, "kaiserin": 4, "putzbot": 3}[kind]; schutz.visible = on
+	guard = {"krake": 1, "trex": 4, "uhrmacher": 99, "kaiserin": 3, "putzbot": 4}[kind]; schutz.visible = on
 	if on and kind == "kaiserin":
 		for k in kids: if is_instance_valid(k): k.queue_free()
 		kids = []
@@ -186,7 +186,7 @@ func _attack():
 			t = -1.2
 		"kaiserin":
 			if a == 1: Snd.sfx("roll"); for x in ([signf(_near().global_position.x - global_position.x)] if hp > 1 else [-1.0, 1.0]): _welle("kugel", x, 6.5)
-			else: Snd.sfx("spit"); for i in k + 1: _col("donut", clampf(_wer(i).global_position.x + (i / 2) * 2.6 * (1 if i % 2 else -1), home.x - arena + 1, home.x + arena - 1), 0.3 * i)
+			else: Snd.sfx("spit"); for i in k: _col("donut", clampf(_wer(i).global_position.x + (i / 2) * 2.6 * (1 if i % 2 else -1), home.x - arena + 1, home.x + arena - 1), 0.3 * i)
 		"putzbot":
 			var oben := a == 0; Snd.sfx("putz"); lvl.hud.hint("Achtung, er wischt %s!" % ("die DECKE" if oben else "den BODEN"), 1.6); for x in [-1.0, 1.0]: _welle("schaum", x, 6.0, oben, 1.1)
 			t = -1.6

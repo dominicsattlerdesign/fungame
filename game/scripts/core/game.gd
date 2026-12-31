@@ -78,6 +78,8 @@ func load_game():
 	if d is Dictionary: data = fresh(); data.merge(d, true)
 	for k in ["level", "checkpoint", "unlocked", "coins", "coins_total", "gems", "stars", "quiz_first", "boosts", "schluessel"]: data[k] = int(data[k])
 	data.roles = data.roles.map(func(x): return int(x))
+	# ältere Spielstände (nur Welt 1): nächstes Kapitel freischalten
+	for i in LEVELS.size() - 1: if data.done.has(LEVELS[i].id) and data.unlocked < i + 2: data.unlocked = i + 2; data.level = i + 1; data.checkpoint = 0
 func save(): _write(SAVE, data)
 func save_settings(): _write(SETTINGS, settings)
 func new_game():

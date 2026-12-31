@@ -1,7 +1,7 @@
-# Die Weltenspringer – Das Geheimnis des Zauberwaldes
+# Die Weltenspringer
 
 Kooperatives 2-Spieler-Abenteuer (2.5D, Godot 4.5.1, GDScript) für Kinder von 6 bis 10 Jahren.
-Der aktuelle Stand ist der **Vertical Slice**: Welt 1 mit drei Kapiteln vom Portal bis zum Pilzkönig.
+Vollständig spielbar: **6 Welten, 13 Kapitel, 6 Bosse**, vom Zauberwald bis zur Weltraumstation.
 
 ## Starten
 - **Editor:** Godot 4.5.1 öffnen, `game/project.godot` importieren, F5.

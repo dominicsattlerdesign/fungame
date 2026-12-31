@@ -1,4 +1,4 @@
-DIE WELTENSPRINGER – Das Geheimnis des Zauberwaldes
+DIE WELTENSPRINGER – sechs Welten, 13 Kapitel
 
 Start: Ordner entpacken, dann Weltenspringer.exe doppelklicken.
 Weltenspringer.exe und Weltenspringer.pck müssen im selben Ordner liegen.
@@ -8,3 +8,5 @@ Zwei Controller vor oder während des Spiels anstecken. Es geht auch mit Tastatu
   Spieler 1: WASD, Leertaste, E, Q, F, R
   Spieler 2: Pfeiltasten, Num 0/1/2/3/5 (ohne Ziffernblock: Umschalt, Enter, Rücktaste, Minus, Punkt)
 Alle Tasten stehen im Spiel unter Einstellungen.
+
+Alte Spielstände bleiben erhalten: Wer Welt 1 geschafft hat, startet direkt im Unterwasserreich.

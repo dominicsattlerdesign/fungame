@@ -10,10 +10,11 @@ func snap(n: String, frames := 6):
 func idle(n: int): for i in n: await get_tree().process_frame
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS; RenderingServer.render_loop_enabled = false; await get_tree().process_frame; get_tree().current_scene = null; Game.data = Game.fresh(); Game.settings.quality = int(arg("q", "2")); get_viewport().scaling_3d_scale = float(arg("s", "0.6")); var m := arg("menu"); var ch := func(s): get_tree().change_scene_to_file(s)
-	if m in ["main", "char", "options", "album", "garderobe", "credits"]:
+	if m in ["main", "char", "options", "album", "garderobe", "credits", "kapitel"]:
 		if m == "album": Game.data.karten = ["pilz", "eule", "fuchs", "igel"]; Game.data.pflanzen = ["himbeere"]; Game.data.erfolge = ["erstes", "quiz"]; Game.data.coins = 57
 		ch.call("res://scenes/%s.tscn" % ("credits" if m == "credits" else "main_menu")); await idle(90); var mm = get_tree().current_scene
 		if m != "main" and m != "credits": mm.get_child(1 if mm.get_child(0) is CanvasLayer else 0).free()
+		if m == "kapitel": Game.data.unlocked = 9; Game.data.done = ["wald1", "wald2", "wald3", "meer1", "meer2"]; Game.data.level = 5; mm._win(Chapters.new())
 		if m == "char": mm._win(CharSelect.new())
 		if m == "options": mm._win(Options.new())
 		if m == "album": mm._win(Album.new())

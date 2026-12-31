@@ -63,6 +63,7 @@ func _ready():
 			t(absf(L.players[0].global_position.x - 128) < 2, "Start am Kontrollpunkt"); t(L.flag("tor1"), "gelöstes Rätsel bleibt gelöst"); t(not get_tree().get_nodes_in_group("entity").any(func(n): return n is Collectible and not n.is_queued_for_deletion() and n.uid() == id), "Münze bleibt gesammelt")
 	t(stars == 39, "39 Sterne (%d)" % stars); t(cards.size() == Game.CARDS.size(), "alle Karten erreichbar (%s)" % str(Game.CARDS.keys().filter(func(k): return not cards.has(k)))); t(pl.size() == 5 and fo.size() == 6, "5 Pflanzen, 6 Fossilien")
 	var f := FileAccess.open(Game.SAVE, FileAccess.WRITE); f.store_string("{kaputt"); f.close(); Game.load_game(); t(Game.data.has("coins"), "defekter Spielstand führt nicht zum Absturz"); DirAccess.remove_absolute(Game.SAVE)
+	Game.data = Game.fresh(); Game.data.done = ["wald1", "wald2", "wald3"]; Game.data.unlocked = 3; Game.data.level = 2; Game.data.checkpoint = 5; Game.save(); Game.load_game(); t(Game.data.unlocked == 4 and Game.data.level == 3 and Game.data.checkpoint == 0, "alter Spielstand schaltet Welt 2 frei"); DirAccess.remove_absolute(Game.SAVE)
 	print("ERGEBNIS Systemtest: ", "OK" if bad == 0 else "%d FEHLER" % bad); get_tree().quit(bad)
 
 ## Neue Welten: jeden Stern vom Boden (oder von der Decke) darunter wirklich erreichen, erst Doppelsprung, dann Räuberleiter

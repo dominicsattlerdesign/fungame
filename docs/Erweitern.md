@@ -16,7 +16,10 @@ Immer drei Antworten, `richtig` zählt ab 0. `tipp`, `bild` (aus `art/sprites`) 
 2. Objekte hinzufügen und im Inspektor über Flag-Namen verbinden.
 3. In `scripts/core/game.gd` unter `LEVELS` eintragen.
 
-Die drei Kapitel wurden mit `scenes/level_builder.tscn` erzeugt. **Achtung:** Ein erneuter Lauf überschreibt Handänderungen an `levels/`.
+Welt 1 wurde mit `scenes/level_builder.tscn` erzeugt, Welt 2–6 mit `scenes/welten_builder.tscn` (einzeln: `-- nur=meer1`). **Achtung:** Ein erneuter Lauf überschreibt Handänderungen an `levels/`.
 
 ## Neue Welt
-Neue Mood-Voreinstellung, Baumarten/Farben am `Backdrop`, Musikstück in `audio/music`, Kreaturenbilder in `art/sprites`, Karten in `Game.CARDS`. Eine neue Welt braucht zusätzlich ihre eigene Bewegungsmechanik in `player.gd`.
+1. `scripts/world/welt.gd`: Eintrag mit Texturen, Bäumen, Kleinkram und Farben. `mood.gd`: Lichtstimmung.
+2. `Game.LEVELS` und `Game.WORLDS` ergänzen, Farbe und Bild in `ui/chapters.gd`, Schlusstext in `ui/hud.gd` (`SPL`), Umgebungsgeräusch in `level.gd` (`_umgebung`).
+3. Boss: Eintrag in `BossWelt.D` (Dialoge, Tipps, Belohnungen) und seine Angriffe in `_attack()`.
+4. Karten, Kostüme, Erfolge in `game.gd`; Bild `art/sprites/<name>.png`.
