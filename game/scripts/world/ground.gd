@@ -80,7 +80,7 @@ func _add(n: Node): n.set_meta("gen", true); add_child(n)
 
 static func terrain_mat() -> ShaderMaterial:
 	if Mat._m.has("terrain"): return Mat._m.terrain
-	var m := Mat.make("terrain", {"grass_t": Mat.tex("grass"), "rock_t": Mat.tex("rock"), "dirt_t": Mat.tex("dirt"), "rock_n": Mat.tex("rock_n"), "dirt_n": Mat.tex("dirt_n"), "noise_t": Mat.tex("noise"), "caus_t": Mat.tex("caustics")}); Mat._m.terrain = m; Welt.paint(m); return m
+	var m := Mat.make("terrain", {"grass_t": Mat.tex("grass"), "rock_t": Mat.tex("rock"), "dirt_t": Mat.tex("dirt"), "grass_n": Mat.tex("grass_n"), "rock_n": Mat.tex("rock_n"), "dirt_n": Mat.tex("dirt_n"), "noise_t": Mat.tex("noise"), "caus_t": Mat.tex("caustics")}); Mat._m.terrain = m; Welt.paint(m); return m
 
 func _scatter(x0: float, x1: float):
 	var r := RandomNumberGenerator.new(); r.seed = seed_ * 977 + int(x0 + global_position.x); var L := x1 - x0; var A := {}

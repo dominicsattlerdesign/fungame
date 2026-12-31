@@ -33,6 +33,7 @@ func _process(d):
 	trauma = maxf(0, trauma - d * 1.4); _n += d * 38; _place()
 func _place():
 	var hw := half_w(); var x := clampf(center.x, lvl.min_x + hw * 0.55, lvl.max_x - hw * 0.55); var s := trauma * trauma * 0.9; cam.position = Vector3(x + sin(_n) * s, maxf(center.y, lvl.water_y + 2.2) + 1.35 + dist * 0.135 + cos(_n * 1.3) * s, dist)
+	if lvl.mood: lvl.mood.linse.dof_blur_far_distance = dist + 17.0
 func shake(a: float): trauma = minf(1.0, trauma + a)
 ## Verhindert, dass jemand weiter weglaeuft, als die Kamera zeigen kann
 func clamp_vx(p: Player, vx: float) -> float:

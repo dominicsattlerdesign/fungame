@@ -1,5 +1,9 @@
 """Erzeugt alle prozeduralen, nahtlos kachelbaren Texturen (Zauberwald und Partikel). Aufruf: python3 tools/make_textures.py"""
 from texlib import *
+import texlib
+SCAN={"grass","dirt","rock","bark","wood","bricks"}   # kommen aus make_scans.py (Fotos)
+def save(a,n):
+    if n.removesuffix("_n") not in SCAN: texlib.save(a,n)
 n=1024
 # Gras
 b=ramp(eq(noise(n,2.2,2,60,1)),['2f7d2c','47a035','6cc043','93d455'])
@@ -30,13 +34,13 @@ save(normal(noise(512,3.2,3,60,51),14),'water_n'); save(normal(noise(512,3.0,4,6
 d1,d2,_=voronoi(512,64,61); c=np.exp(-((d2-d1)*34)**2); d1,d2,_=voronoi(512,64,71); c2=np.exp(-((d2-d1)*34)**2); save(np.stack([c,c2,eq(noise(512,2.2,2,80,53))],-1),'caustics')
 save(np.stack([eq(noise(512,2.4,2,100,81)),eq(noise(512,3,1,20,82)),eq(noise(512,2,8,200,83))],-1),'noise')
 # --- Alpha-Karten (4x Supersampling)
-def leafcard(name,cols,shape,cnt,seed,size=512):
+def leafcard(name,cols,shape,cnt,seed,size=1024,gr=.105):
     S=size*3; im=Image.new('RGBA',(S,S),(0,0,0,0)); r=np.random.default_rng(seed)
     items=[]
     for i in range(cnt):
         a=r.random()*6.283; rad=np.sqrt(r.random())*S*.36; items.append((S/2+np.cos(a)*rad,S/2+np.sin(a)*rad,a+r.normal()*.6,i/cnt))
     for x0,y0,a,t in items:
-        L=S*(.17+.05*r.random()); W=L*(.42 if shape=='leaf' else .16 if shape=='needle' else .8); tile=Image.new('RGBA',(int(L*2.4),)*2,(0,0,0,0)); d=ImageDraw.Draw(tile); c0=tile.size[0]/2
+        L=S*(gr+.05*r.random()); W=L*(.42 if shape=='leaf' else .16 if shape=='needle' else .8); tile=Image.new('RGBA',(int(L*2.4),)*2,(0,0,0,0)); d=ImageDraw.Draw(tile); c0=tile.size[0]/2
         s=np.linspace(0,1,24); prof=np.sin(np.pi*s**.75)**.9*W/2
         if shape=='round': prof=np.sqrt(np.clip(.25-(s-.5)**2,0,1))*W
         up=[(c0+(q-.5)*L,c0-p) for q,p in zip(s,prof)]; dn=[(c0+(q-.5)*L,c0+p) for q,p in zip(s,prof)]
@@ -47,8 +51,8 @@ def leafcard(name,cols,shape,cnt,seed,size=512):
     im=im.resize((size,size),Image.LANCZOS); a=np.asarray(im).astype(float)/255; al=a[...,3]
     # Farbe unter transparente Pixel ausdehnen (kein dunkler Saum)
     idx=ni.distance_transform_edt(al<.5,return_distances=False,return_indices=True); rgb=a[...,:3][idx[0],idx[1]]; save(np.dstack([rgb,al]),name)
-leafcard('leaves',['5a8f3a','6fae45','86c552','a5d95f'],'leaf',90,1); leafcard('leaves_round',['6b9a45','83b852','a2d063','c2e47a'],'round',50,2)
-leafcard('needles',['3c7a55','4c9464','63ad74','86c78c'],'needle',210,3); leafcard('blossom',['e878a8','f49ac0','fbbcd4','ffdcea'],'round',60,4)
+leafcard('leaves',['2f4a1e','43652a','587f35','739a45','8fae58'],'leaf',230,1); leafcard('leaves_round',['4a6228','64802f','829a40','a3b355'],'round',190,2,gr=.07)
+leafcard('needles',['23452f','2f5a3a','42704a','5f8a5c'],'needle',420,3,gr=.12); leafcard('blossom',['c9688e','e08fb0','f0b4ca','fbdce6'],'round',230,4,gr=.06)
 # Partikel
 def rad(n): y,x=(np.mgrid[0:n,0:n]+.5)/n*2-1; return np.hypot(x,y),np.arctan2(y,x)
 def part(a,name): save(np.dstack([np.ones(a.shape+(3,)),np.clip(a,0,1)]),name)

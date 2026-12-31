@@ -1,5 +1,9 @@
 """Bodentexturen der Welten 2-6. Aufruf: python3 tools/make_textures_welten.py"""
 from texlib import *
+import texlib
+SCAN={"sand","riff","mond","pflaster"}   # kommen aus make_scans.py (Fotos)
+def save(a,n):
+    if n.removesuffix("_n") not in SCAN: texlib.save(a,n)
 n=1024; y,x=np.mgrid[0:n,0:n]/n; P=2*np.pi
 # Meer: Sand mit Rippeln und Muschelstückchen
 w=noise(n,2.6,1,12,101); rip=np.sin((y*22+w*5)*P)*.5+.5; b=ramp(np.clip(.25+.4*rip+.35*eq(noise(n,1.6,8,400,102)),0,1),['c9a566','e0c084','f2dba4','fff0c8'])

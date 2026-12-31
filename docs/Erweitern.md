@@ -23,3 +23,8 @@ Welt 1 wurde mit `scenes/level_builder.tscn` erzeugt, Welt 2–6 mit `scenes/wel
 2. `Game.LEVELS` und `Game.WORLDS` ergänzen, Farbe und Bild in `ui/chapters.gd`, Schlusstext in `ui/hud.gd` (`SPL`), Umgebungsgeräusch in `level.gd` (`_umgebung`).
 3. Boss: Eintrag in `BossWelt.D` (Dialoge, Tipps, Belohnungen) und seine Angriffe in `_attack()`.
 4. Karten, Kostüme, Erfolge in `game.gd`; Bild `art/sprites/<name>.png`.
+
+## Vor dem Export
+1. `python3 tools/texturen_komprimieren.py an`, dann `godot --headless --path game --import`: große Texturen werden für die Grafikkarte komprimiert (weniger Grafikspeicher).
+2. Exportieren.
+3. Mit `aus` und erneutem Import zurück. Im Repository liegt der Stand `aus`. Nicht auf BC7 („high quality") umstellen: Ohne Grafikkarte lässt sich der Export dann nicht prüfen.

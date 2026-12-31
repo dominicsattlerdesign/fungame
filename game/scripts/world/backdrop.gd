@@ -65,13 +65,18 @@ func _put(T: Dictionary, n: String, t: Transform3D):
 func _emit(k: String, a: Array):
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = Mat.mesh(k.get_slice("|", 0)); mm.instance_count = a.size()
 	for i in a.size(): mm.set_instance_transform(i, a[i])
-	var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
+	var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; mi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(mi)
 func _ridge(z: float, top: float, amp: float, c: Color, step_: float):
-	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); var x := -190.0; var i := 0
-	while x < length + 190.0:
-		var y := top * 0.55 + absf(_n.get_noise_2d(x * 0.9, z)) * amp * 2.6 + _n.get_noise_2d(x * 4.0, z) * amp * 0.35 + (step_ * 0.4 if i % 3 == 0 else 0.0)
-		st.set_uv(Vector2(x / 100.0, 1)); st.add_vertex(Vector3(x, y, z)); st.set_uv(Vector2(x / 100.0, 0)); st.add_vertex(Vector3(x, -12, z)); x += step_; i += 1
-	var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = Mat.make("ridge", {"top": c, "bottom": Welt.v("ridge_low"), "noise_t": Mat.tex("noise")}); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
+	# Gebirgszug mit Tiefe, Fels, Schnee und Luftperspektive
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var x0 := -200.0; var nx := int((length + 400.0) / (step_ * 0.55)); var nz := 14; var q := FastNoiseLite.new(); q.seed = seed_ + int(top); q.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH; q.fractal_type = FastNoiseLite.FRACTAL_RIDGED; q.fractal_octaves = 5; q.frequency = 0.011
+	for i in nx + 1:
+		for j in nz + 1:
+			var x := x0 + i * step_ * 0.55; var v := float(j) / nz; var zz := z + 20.0 - v * 52.0; var e := sin(PI * clampf(v * 1.15, 0, 1)); var y := -12.0 + e * (top * 0.42 + (q.get_noise_2d(x, zz * 1.3) * 0.5 + 0.5) * amp * 2.1 + 8.0)
+			st.add_vertex(Vector3(x + _n.get_noise_2d(zz * 3.0, x) * 2.0, y, zz))
+	for i in nx:
+		for j in nz: var o := i * (nz + 1) + j; for k in [o, o + 1, o + nz + 2, o, o + nz + 2, o + nz + 1]: st.add_index(k)
+	st.generate_normals()
+	var schnee: float = Welt.v("schnee"); var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = Mat.make("berg", {"dunst": c, "unten": Welt.v("ridge_low"), "rock_t": Mat.tex("rock"), "noise_t": Mat.tex("noise"), "schnee_y": top * 0.42 + amp * 0.55 if schnee > 0 else 999.0, "haze": 0.42 if top < 25 else 0.62}); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
 
 func _clouds(x0: float, x1: float, r: RandomNumberGenerator):
 	var T := {}

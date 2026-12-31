@@ -297,7 +297,7 @@ def lampe(): m=M(); m.lathe([(.4,-.05),(.36,.12),(.1,.2),(.08,2.2),(0,2.2)],'met
 @model
 def pfeilfeld(): m=M(); m.lathe([(0,0),(.95,0),(.95,.1),(.85,.16),(0,.16)],'panel','ffffff',seg=28); ring(m,.72,.07,'glowtint','ffffff',(0,0,.16),axis='z'); m.add([(-.4,.0,.2),(.4,.0,.2),(0,-.45,.2),(0,.0,.2)],[(0,2,1)],'glowtint','ffffff'); return m
 if __name__=='__main__':
-    bpy.ops.wm.read_factory_settings(use_empty=True); mm.ICO=ico(); names=sys.argv[1:] or list(mm.L); tot=0
+    bpy.ops.wm.read_factory_settings(use_empty=True); mm.ICO=ico(); names=sys.argv[1:] or [n for n in mm.L if n not in mm.SCAN]; tot=0
     for n in names:
         try:
             with contextlib.redirect_stdout(io.StringIO()): t=mm.L[n]().export(n)

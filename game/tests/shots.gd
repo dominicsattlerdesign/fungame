@@ -31,5 +31,5 @@ func _ready():
 		if m == "pause": L.hud.pause(); await idle(30)
 		if m == "summary": L.hud.summary(li); await idle(40)
 		if m == "shop": L.hud.shop(); await idle(30)
-		await snap("l%d_%s%s" % [li + 1, q.replace(":", "_"), m], 10)
+		await snap("l%d_%s%s" % [li + 1, q.replace(":", "_"), m], int(arg("f", "8")))
 	get_tree().quit()

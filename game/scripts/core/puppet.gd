@@ -17,6 +17,8 @@ var once_t := 0.0
 var once_len := 0.0
 var face_override := -1
 var blink := 2.0
+var face := 0
+var face_t := 9.0
 var _tex: Texture2D
 var _mat: ShaderMaterial
 var _hat: MeshInstance3D
@@ -27,7 +29,7 @@ var tilt := 0.0        ## Neigung beim Schwimmen (Grad)
 func _set_state(s): if s != state: state = s; t = 0.0
 
 func setup(h: int):
-	hero = h; info = JSON.parse_string(FileAccess.get_file_as_string("res://art/sprites/hero%d.json" % h)); _tex = load("res://art/sprites/hero%d.png" % h); _mat = Mat.make("sprite", {"tex": _tex})
+	hero = h; info = JSON.parse_string(FileAccess.get_file_as_string("res://art/sprites/hero%d.json" % h)); _tex = load("res://art/sprites/hero%d.png" % h); _mat = Mat.make("sprite", {"tex": _tex, "eigen": 0.42 if Welt.cur == "weltall" else 0.22})
 	var J: Dictionary = info.joints
 	var root := _j("root", self, Vector3(0, J.hip[1], 0)); var torso := _j("torso", root, Vector3.ZERO)
 	_part("larm", _j("laB", _j("uaB", torso, _v(J.shoulderB, -0.05)), _v(J.elbow, -0.005))); _part("uarm", joint.uaB, 0.002)
@@ -36,7 +38,7 @@ func setup(h: int):
 	_part("shin", _j("shF", _j("thF", root, _v(J.legF, -0.012)), _v(J.knee, -0.004))); _part("thigh", joint.thF, 0.002)
 	_part("torso", torso)
 	var hd := _j("head", torso, _v(J.neck, 0.025))
-	for i in 4: heads.append(_part("head%d" % i, hd)); heads[i].visible = i == 0
+	for i in 5: heads.append(_part("head%d" % i, hd)); heads[i].visible = i == 0
 	_j("laF", _j("uaF", torso, _v(J.shoulderF, 0.05)), _v(J.elbow, 0.004))
 	if h == 1: _part("prop", _j("prop", joint.laF, _v(J.prop, -0.012)))
 	_part("larm", joint.laF, 0.0); _part("uarm", joint.uaF, 0.008)
@@ -78,9 +80,13 @@ func _process(d):
 	scale = Vector3(fx * cur.sx, cur.sy, 1)
 	var f: int = p.get("face", 0); blink -= d
 	if face_override >= 0: f = face_override
-	if blink < 0.0 and f == 0: f = 1 if blink > -0.11 and s == "idle" else 0
-	if blink < -0.11: blink = randf_range(2.0, 5.0)
-	for i in 4: heads[i].visible = i == f
+	# Gesicht ruhig halten: nur echte Gefühle wechseln es, und jedes bleibt kurz stehen (kein Flackern)
+	face_t += d
+	if f != face and (face_t > 0.45 or f == 2): face = f; face_t = 0.0
+	f = face
+	if f == 0 and blink < 0.0: f = 4      # Blinzeln: nur die Augen, der Mund bleibt still
+	if blink < -0.12: blink = randf_range(2.6, 6.0)
+	for i in 5: heads[i].visible = i == f
 
 func pose(s: String) -> Dictionary:
 	var a := sin(t * 2.2); var P := {}
@@ -92,12 +98,12 @@ func pose(s: String) -> Dictionary:
 			var st := int(floor(f / PI)); if st != get_meta("st", st) and step_cb.is_valid(): step_cb.call()
 			set_meta("st", st)
 		"jump": P = {"torso": -6, "head": 10, "uaF": -48, "laF": 35, "uaB": 148, "laB": 12, "thF": 48, "shF": -70, "thB": -18, "shB": -25, "sx": 0.93, "sy": 1.08}
-		"double": var k := clampf(t / 0.42, 0, 1); P = {"torso": -30, "head": -10, "uaF": 80, "laF": 80, "uaB": 70, "laB": 80, "thF": 95, "shF": -110, "thB": 80, "shB": -110, "y": 0.1, "face": 1}; joint.root.rotation_degrees.z = -360.0 * k; cur.rot = -360.0 * k if k < 1 else 0.0; P.rot = cur.rot
+		"double": var k := clampf(t / 0.42, 0, 1); P = {"torso": -30, "head": -10, "uaF": 80, "laF": 80, "uaB": 70, "laB": 80, "thF": 95, "shF": -110, "thB": 80, "shB": -110, "y": 0.1}; joint.root.rotation_degrees.z = -360.0 * k; cur.rot = -360.0 * k if k < 1 else 0.0; P.rot = cur.rot
 		"fall": P = {"torso": -4, "head": -8, "uaF": -92 + a * 6, "laF": 14, "uaB": 112 - a * 6, "laB": 16, "thF": 26, "shF": -34, "thB": -10, "shB": -30, "sx": 0.97, "sy": 1.03}
-		"glide": var g := sin(t * 14.0); P = {"torso": -14, "head": 6, "uaF": -98 + g * 8, "laF": 4, "uaB": 100 + g * 8, "laB": 5, "thF": 14 + g * 5, "shF": -30, "thB": -12 - g * 5, "shB": -30, "face": 1}
+		"glide": var g := sin(t * 14.0); P = {"torso": -14, "head": 6, "uaF": -98 + g * 8, "laF": 4, "uaB": 100 + g * 8, "laB": 5, "thF": 14 + g * 5, "shF": -30, "thB": -12 - g * 5, "shB": -30}
 		"swim": var c := sin(t * 7.0 * speed); P = {"rot": -66 + tilt, "torso": -4, "head": 34, "uaF": 128 + c * 42, "laF": 26 - c * 18, "uaB": 118 - c * 42, "laB": 26 + c * 18, "thF": 8 + sin(t * 13) * 26, "shF": -18 - cos(t * 13) * 14, "thB": 4 - sin(t * 13) * 26, "shB": -18 + cos(t * 13) * 14, "y": sin(t * 3) * 0.03, "prop": 30}
 		"float": var c := sin(t * 3.2); P = {"torso": -8 + c * 3, "head": 6 - c * 3, "uaF": 62 + c * 24, "laF": 24, "uaB": -46 - c * 24, "laB": 30, "thF": 22 + sin(t * 5) * 22, "shF": -40, "thB": -4 - sin(t * 5) * 22, "shB": -36, "y": c * 0.06, "prop": 8}
-		"ride": var c := sin(t * 11.0 * speed); P = {"torso": -10 + c * 3, "head": 8 - c * 3, "uaF": 66 + c * 5, "laF": 24, "uaB": 58 + c * 5, "laB": 26, "thF": 74, "shF": -76, "thB": 66, "shB": -70, "y": absf(c) * 0.05, "prop": 10, "face": 1}
+		"ride": var c := sin(t * 11.0 * speed); P = {"torso": -10 + c * 3, "head": 8 - c * 3, "uaF": 66 + c * 5, "laF": 24, "uaB": 58 + c * 5, "laB": 26, "thF": 74, "shF": -76, "thB": 66, "shB": -70, "y": absf(c) * 0.05, "prop": 10}
 		"land": P = {"torso": -16, "head": 6, "uaF": 40, "laF": 30, "uaB": -45, "laB": 25, "thF": 46, "shF": -72, "thB": 12, "shB": -62, "y": -0.13, "sx": 1.12, "sy": 0.86}
 		"climb": var c := sin(t * 9.0 * speed); P = {"torso": -5, "head": 12, "uaF": 140 + c * 28, "laF": 40 - c * 22, "uaB": 140 - c * 28, "laB": 40 + c * 22, "thF": 48 + c * 26, "shF": -78, "thB": 48 - c * 26, "shB": -78}
 		"push": var c := sin(t * 7.0) * signf(speed); P = {"torso": -24, "head": 14, "uaF": 84, "laF": 14, "uaB": 78, "laB": 18, "thF": 24 + c * 26, "shF": -34, "thB": -14 - c * 26, "shB": -20, "y": -0.05}

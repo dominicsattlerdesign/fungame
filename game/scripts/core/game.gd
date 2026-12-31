@@ -56,14 +56,22 @@ const CARDS := {
 const PLANTS := {"glockenblume": "Mondglocke", "sonnenauge": "Sonnenauge", "funkelfarn": "Funkelfarn", "himbeere": "Lachbeere", "schirmpilz": "Regenschirmpilz"}
 const FOSSILS := {"ammonit": "Schneckenstein", "urfisch": "Urzeit-Spirale", "farn": "Uralt-Ringel", "trilobit": "Panzerkäferstein", "dinozahn": "Riesenzahn", "bernstein": "Mücke im Bernstein"}
 const ERFOLGE := {"erstes": "Weltenspringer!|Das erste Kapitel geschafft", "quiz": "Schlaue Köpfe|5 Fragen beim ersten Versuch richtig", "sammler": "Schatzsucher|100 Münzen gesammelt", "karten": "Kreaturenfreunde|Alle Kreaturenkarten gefunden", "koenig": "Königsfreunde|König Grummelpilz aufgemuntert", "krake": "Liebesboten|Krakovius glücklich gemacht", "trex": "Zahnärzte|Rexis Wackelzahn gezogen", "uhrmacher": "Pünktlich!|Meister Tickotack geholfen", "kaiserin": "Saubere Sache|Der Kaiserin Zähneputzen beigebracht", "putzbot": "Bester Freund|Wischbert ist nicht mehr allein", "alle": "Weltenretter|Alle sechs Sternsplitter gefunden", "blumen": "Grüner Daumen|Igelina geholfen", "team": "Superteam|5-mal per Räuberleiter gesprungen", "sterne": "Sternenfänger|Alle 39 Sterne gefunden"}
-var settings := {"musik": 0.7, "effekte": 0.9, "quality": 1, "auto": true, "fullscreen": true, "easy": false, "vorlesen": false, "rumble": true}
+var settings := {"musik": 0.7, "effekte": 0.9, "quality": 2, "auto": true, "licht": 2, "fullscreen": true, "easy": false, "vorlesen": false, "rumble": true}
 var data := {}
 var state := "menu"
 
 func fresh() -> Dictionary: return {"version": 1, "level": 0, "checkpoint": 0, "unlocked": 1, "done": [], "coins": 0, "coins_total": 0, "gems": 0, "stars": 0, "taken": {}, "flags": {}, "karten": [], "pflanzen": [], "fossilien": [], "costumes": ["m0", "l0"], "wear": ["m0", "l0"], "erfolge": [], "quiz_first": 0, "boosts": 0, "time": 0.0, "roles": [0, 1], "schluessel": 0, "artefakte": []}
+var _warm: Array = []
+## Alle Shader vor dem ersten Bild übersetzen. Sonst kann die Engine beim Nachladen im laufenden Bild selten stehen bleiben (Sperre zwischen Haupt- und Hilfsthreads).
+func _shader_vorladen():
+	if DisplayServer.get_name() == "headless": return
+	for f in ResourceLoader.list_directory("res://shaders"): if f.ends_with(".gdshader"): var sh: Shader = load("res://shaders/" + f); sh.get_shader_uniform_list(); _warm.append(sh)
+	for a in [true, false]: _warm.append(Fx.mat("p_glow", a))
 func _ready():
+	_shader_vorladen()
 	process_mode = Node.PROCESS_MODE_ALWAYS; data = fresh()
 	var s = _read(SETTINGS); if s: settings.merge(s, true); settings.quality = int(settings.quality)
+	if s and not s.has("licht") and settings.auto: settings.quality = 2   # neue Beleuchtung: einmal die schönste Stufe versuchen
 	load_game(); apply_settings()
 func _read(p: String):
 	if not FileAccess.file_exists(p): return null

@@ -1,6 +1,7 @@
 """Zerlegt die Figurenbögen (art_src/*_bogen.png) in Gliedmaßen-Atlas + Gelenkdaten für puppet.gd."""
 from PIL import Image
 import numpy as np, json, os
+from PIL import ImageDraw
 from scipy import ndimage as ni
 R=os.path.join(os.path.dirname(__file__),'..'); O=R+'/game/art/sprites/'; U=2048/1200; Q=.78   # Koordinaten unten in 1200er-Einheiten
 H=[dict(src='mika_bogen',flip=False,total=1.86,
@@ -13,6 +14,28 @@ H=[dict(src='mika_bogen',flip=False,total=1.86,
   piv=dict(head0=(150,532),head1=(447,530),head2=(738,530),head3=(1033,532),torso=(174,835),uarm=(392,690),larm=(557,685),thigh=(728,675),shin=(882,675),prop=(1062,800)),
   sc=dict(head=1.22,torso=1.0,uarm=.72,larm=.72,thigh=.70,shin=.70,prop=1.05),
   ends=dict(uarm=(388,845),thigh=(724,862),shin=886,hand=(550,872)),shF=(128,722),shB=(232,722),neck=(182,668),legF=(152,842),legB=(206,842),recolor=[.76,.07],cloth=['torso','uarm','larm'],hat=[.02,.50,.42])]
+def passung(a,b,box,such=14):
+    """Verschiebung (dx,dy), mit der Bild b auf Bild a passt (Ausschnitt box von a, z. B. Brille oder Hutstern)"""
+    x0,y0,x1,y1=box; A=np.asarray(a.convert('RGB')).astype(float)[y0:y1,x0:x1]; B=np.asarray(b.convert('RGB')).astype(float); best=(1e9,0,0)
+    for dy in range(-such-12,such+13):
+        for dx in range(-such,such+1):
+            if y0+dy<0 or x0+dx<0 or y1+dy>B.shape[0] or x1+dx>B.shape[1]: continue
+            e=np.abs(A[::3,::3]-B[y0+dy:y1+dy:3,x0+dx:x1+dx:3]).mean()
+            if e<best[0]: best=(e,-dx,-dy)
+    return best
+# Bereiche in den fertigen Köpfen: Passmarke, Augen (Ellipsen cx,cy,rx,ry)
+AUGEN=[dict(marke=(180,190,340,300),augen=[(197,276,48,40),(325,276,25,36)]),dict(marke=(110,180,330,330),augen=[(207,275,32,28),(303,280,22,22)])]
+def blinzeln(h,crops,parts):
+    """head4 = ruhiges Gesicht (head0) mit geschlossenen Augen aus head1; der Mund bleibt unverändert"""
+    a=crops['head0']; b=crops['head1']; d=AUGEN[h]; e,dx,dy=passung(a,b,d['marke'],30); print('passung',h,e,dx,dy)
+    if h==1:   # Kerbe in Lumas Hutkrempe schließen
+        big=a.resize((a.width*4,a.height*4),Image.LANCZOS); g=ImageDraw.Draw(big); q=lambda *p:[(x*4,y*4) for x,y in p]
+        g.polygon(q((398,99),(411,106),(424,118),(434,132),(428,146),(405,150),(380,136),(384,112)),fill=(25,52,108,255)); g.line(q((396,97),(411,106),(424,118),(434,132),(438,142)),fill=(14,22,52,255),width=14,joint='curve')
+        a=big.resize(a.size,Image.LANCZOS); crops['head0']=a
+    v=Image.new('RGBA',a.size,(0,0,0,0)); v.paste(b,(dx,dy)); m=np.zeros((a.height,a.width)); yy,xx=np.mgrid[0:a.height,0:a.width]
+    for cx,cy,rx,ry in d['augen']: m=np.maximum(m,np.clip((1.15-np.hypot((xx-cx)/rx,(yy-cy)/ry))/.22,0,1))
+    A=np.asarray(a).astype(float); V=np.asarray(v).astype(float); m=(m*(V[...,3]>200)*(A[...,3]>200))[...,None]; o=A*(1-m)+V*m; o[...,3]=A[...,3]
+    crops['head4']=Image.fromarray(o.astype(np.uint8)); parts['head4']=dict(p=list(parts['head0']['p']))
 for h,c in enumerate(H):
     im=np.asarray(Image.open(f'{R}/art_src/{c["src"]}.png').convert('RGBA')).copy(); sc=lambda n:c['sc']['head' if n.startswith('head') else n]
     d=c['ends']; P=c['piv']; leg=(d['thigh'][1]-P['thigh'][1])*sc('thigh')+(d['shin']-P['shin'][1])*sc('shin'); ntop=(P['torso'][1]-c['neck'][1])*sc('torso'); htop=(P['head0'][1]-c['box']['head0'][1])*sc('head0'); m=c['total']/(leg+ntop+htop)
@@ -24,6 +47,7 @@ for h,c in enumerate(H):
         p=[(P[n][0]-x0)*U,(P[n][1]-y0)*U]; i=Image.fromarray(a); bx=i.getbbox(); i=i.crop(bx); p=[p[0]-bx[0],p[1]-bx[1]]
         if c['flip'] and n.startswith('head'): i=i.transpose(Image.FLIP_LEFT_RIGHT); p[0]=i.width-p[0]
         s=Q*sc(n); i=i.resize((round(i.width*s),round(i.height*s)),Image.LANCZOS); crops[n]=i; parts[n]=dict(p=[round(p[0]*s,1),round(p[1]*s,1)])
+    blinzeln(h,crops,parts)
     W=1024; x=y=4; rh=0; pos={}
     for n,i in sorted(crops.items(),key=lambda t:-t[1].height):
         if x+i.width+4>W: x=4; y+=rh+6; rh=0

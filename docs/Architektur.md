@@ -22,5 +22,9 @@ tools/               Python-Generatoren für Texturen, Modelle, Audio, Symbole, 
 - **Welten:** `Welt` liefert Texturen, Pflanzen und Farben je Welt; `Level` hält Wasserlinie (`swim_y`), Deckenhöhe und Schwerkraft.
 - **Speichern** (`user://spielstand.json`) schreibt erst in eine Nebendatei und benennt dann um.
 - **Kamera** hält beide im Bild. Wer zu weit zurückbleibt, fliegt als Blase nach.
+- **Licht:** `mood.gd` steuert je Stimmung Sonne, HDRI-Himmel (`HDR`), Farbkorrektur (`LOOK`, wird als 3D-Farbtabelle berechnet), Lichtnebel, Umgebungsverdeckung und Tiefenunschärfe. Die Stufe `quality` 0–2 schaltet die teuren Teile ab; bei weniger als 40 Bildern/s geht das Spiel selbst eine Stufe herunter.
+- **Schattenmuster:** `laubdach.gd` hängt unsichtbare Blätter bzw. Wolken über den Weg, die nur Schatten werfen.
+- **Materialien:** Normal-Maps, prozedurales Rauschen (`common.gdshaderinc`) gegen Kachelmuster, Lichtdurchleitung (`sss`) in `model.gdshader`.
+- **Shader** werden in `game.gd` beim Start übersetzt. Nicht entfernen: Beim Nachladen im laufenden Bild blieb die Engine sonst gelegentlich stehen.
 
 Windows-Speicherort: `%APPDATA%\Weltenspringer`.

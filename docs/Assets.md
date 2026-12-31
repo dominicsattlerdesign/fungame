@@ -4,11 +4,13 @@ Alle Inhalte sind für dieses Projekt entstanden oder frei lizenziert. Es wurden
 
 | Bereich | Herkunft | Quelle / Werkzeug |
 |---|---|---|
-| Mika und Luma (Gliedmaßen, 4 Gesichter) | KI-generierter Figurenbogen (Higgsfield), danach zerlegt und mit Gelenken versehen | `art_src/mika_bogen.png`, `luma_bogen.png` → `tools/make_heroes.py` |
+| Mika und Luma (Gliedmaßen, 4 Gesichter + Blinzeln) | KI-generierter Figurenbogen (Higgsfield), danach zerlegt und mit Gelenken versehen | `art_src/mika_bogen.png`, `luma_bogen.png` → `tools/make_heroes.py` |
 | 9 Kreaturen, König Grummelpilz | KI-generiert (Higgsfield), freigestellt | `art_src/kreaturen_bogen.png`, `koenig.png` → `tools/make_creatures.py` |
 | Kreaturen und Bosse der Welten 2–6 | KI-generiert (Higgsfield), freigestellt | `art_src/welten_bogen.png`, `bosse_bogen.png` → `tools/make_creatures_welten.py` |
 | 3D-Modelle (Bäume, Pilze, Tore, Mechanik …) | selbst per Skript in Blender gebaut | `tools/make_models.py`, `make_models_welten.py` |
-| Texturen (Gras, Fels, Rinde, Wasser …) | selbst per Skript erzeugt | `tools/make_textures.py`, `make_textures_welten.py` |
+| Texturen (Gras, Fels, Rinde, Wasser …) | selbst per Skript erzeugt, soweit nicht gescannt | `tools/make_textures.py`, `make_textures_welten.py` |
+| Gescannte Böden, Felsen, Rinde, Farne, Blumen, Baumstumpf | Poly Haven, CC0 (frei, auch gewerblich, ohne Namensnennung) | polyhaven.com → `tools/make_scans.py` (Quellnamen stehen im Skript) |
+| Himmel (7 HDRI-Aufnahmen) | Poly Haven, CC0 | polyhaven.com → `tools/make_himmel.py` (Quellnamen stehen im Skript) |
 | Symbole, Fragenbilder | selbst per Skript gezeichnet | `tools/make_icons.py`, `make_icons_welten.py` |
 | App-Symbol | aus den Porträts | `tools/make_icon.py` |
 | Musik und Geräusche | selbst per Skript synthetisiert | `tools/make_audio.py`, `make_audio_welten.py` |

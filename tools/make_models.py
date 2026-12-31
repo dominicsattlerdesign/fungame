@@ -69,7 +69,7 @@ class M:
             x=np.cross(e,g.normal(size=3)); x/=np.linalg.norm(x); y=np.cross(e,x); S=size*(.75+.5*g.random())/2; q=len(V)*4
             V.append(p+np.array([-x-y,x-y,x+y,-x+y])*S); F.append((q,q+1,q+2,q+3)); U.append([(0,0),(1,0),(1,1),(0,1)])
             nn=(V[-1]/r)*.75+d*.4+[0,0,up]; N.append(nn/np.linalg.norm(nn,axis=1,keepdims=True))
-            t=np.clip(d[2]*.5+.5+g.normal()*.12,0,1); K.append(np.tile(C(bot)*(1-t)+C(top)*t,(4,1)))
+            t=np.clip(d[2]*.5+.5+g.normal()*.16,0,1)*np.clip((np.linalg.norm(p/r)-.6)/.35,.25,1); K.append(np.tile(C(bot)*(1-t)+C(top)*t,(4,1)))
         return s.add(np.concatenate(V)+np.array(c),F,mat,np.concatenate(K),uv=np.concatenate(U),n=np.concatenate(N),wind=wind)
     def export(s,name):
         me=bpy.data.meshes.new(name); V=np.concatenate(s.v); me.from_pydata(V.tolist(),[],s.f); me.update()
@@ -107,20 +107,20 @@ def tree(name,h,r0,clumps,leaf,top,bot,seed,size=1.1,bend=.35,col='b08a68',grad=
     m=M(); p=trunk(m,h,r0,r0*.45,bend,seed,col=col,grad=grad); g=np.random.default_rng(seed)
     for (x,y,z,r) in clumps:
         c=np.array([x,y,z]); i=min(13,max(5,int(13*min(1,z/h)-3))); m.tube(curve(p[i],c-[0,0,r*.2],.12,6,seed),np.linspace(r0*.42,r0*.12,6),'bark',col,seg=7)
-        m.blob(c,(r*.74,r*.74,r*.6),'solid_leaf',bot,sub=2,amp=.08,seed=seed,grad=bot); m.cards(c,(r,r,r*.8),int(nc*r*r/1.6)+24,size,leaf,top,bot,seed=int(g.integers(9999)))
+        m.blob(c,(r*.74,r*.74,r*.6),'solid_leaf',bot,sub=2,amp=.08,seed=seed,grad=bot); m.cards(c,(r,r,r*.8),int(nc*r*r/1.1)+40,size*.92,leaf,top,bot,seed=int(g.integers(9999)))
     return m
 @model
-def tree_oak_a(): return tree('',3.4,.34,[(0,0,5.2,1.7),(-1.5,.1,4.2,1.25),(1.55,-.2,4.4,1.3),(.4,-.9,3.9,1.0),(-.3,.9,4.4,1.1)],'leaves','ffffff','5f8f6a',1)
+def tree_oak_a(): return tree('',3.4,.34,[(0,0,5.2,1.7),(-1.5,.1,4.2,1.25),(1.55,-.2,4.4,1.3),(.4,-.9,3.9,1.0),(-.3,.9,4.4,1.1)],'leaves','ffffff','46603f',1)
 @model
-def tree_oak_b(): return tree('',4.4,.3,[(.5,0,6.2,1.45),(-1.1,.2,5.2,1.2),(1.7,-.3,5.1,1.05),(-.2,-.8,4.6,.9),(2.2,.3,4.0,.7)],'leaves_round','fff4c8','6f9a5a',4,bend=.7)
+def tree_oak_b(): return tree('',4.4,.3,[(.5,0,6.2,1.45),(-1.1,.2,5.2,1.2),(1.7,-.3,5.1,1.05),(-.2,-.8,4.6,.9),(2.2,.3,4.0,.7)],'leaves_round','fff0c8','50683a',4,bend=.7)
 @model
 def tree_blossom(): return tree('',3.0,.27,[(0,0,4.5,1.5),(-1.4,-.2,3.8,1.05),(1.4,.1,3.7,1.15),(.3,-.9,3.4,.85)],'blossom','ffffff','d58ab8',7,bend=.6,col='8d6a6a',grad='4f3a44')
 @model
-def tree_teal(): return tree('',4.0,.3,[(0,0,5.7,1.55),(-1.3,0,4.7,1.1),(1.2,-.4,4.7,1.2)],'leaves_round','a8ffe6','3a8f9a',11,bend=.5,col='9a8fa8',grad='4f4a66')
+def tree_teal(): return tree('',4.0,.3,[(0,0,5.7,1.55),(-1.3,0,4.7,1.1),(1.2,-.4,4.7,1.2)],'leaves_round','b4ead2','2f5f62',11,bend=.5,col='9a8fa8',grad='4f4a66')
 @model
 def tree_fir():
     m=M(); trunk(m,5.6,.24,.05,.1,3,roots=4)
-    for i in range(6): r=1.75-i*.26; z=1.35+i*.82; m.lathe([(r*.86,z),(r*.5,z+.55),(.1,z+1.3)],'solid_leaf','3f7f62',seg=12,grad='22503f'); m.cards((0,0,z+.3),(r,r,.5),int(60*r)+12,.95,'needles','e8ffe0','4f8f78',seed=i+30,up=.5)
+    for i in range(6): r=1.75-i*.26; z=1.35+i*.82; m.lathe([(r*.86,z),(r*.5,z+.55),(.1,z+1.3)],'solid_leaf','24452f',seg=12,grad='16301f'); m.cards((0,0,z+.3),(r,r,.5),int(60*r)+12,.95,'needles','e8f4dc','3a5f4c',seed=i+30,up=.5)
     return m
 @model
 def tree_giant():
@@ -162,14 +162,14 @@ def house_blue(): return house('4a8ff0','2a4fb8',6,h=2.7,R=1.9)
 def house_yellow(): return house('ffb53a','d8662a',9,h=2.0,R=2.3)
 def leafbush(leaf,top,bot,seed,berries=None):
     m=M(); g=np.random.default_rng(seed)
-    for x,y,r in((0,0,.75),(.62,.1,.55),(-.6,-.1,.58),(.15,-.4,.5)): m.blob((x,y,r*.55),(r*.78,r*.78,r*.62),'solid_leaf',bot,sub=2,amp=.1); m.cards((x,y,r*.6),(r,r,r*.85),34,.72,leaf,top,bot,seed=int(g.integers(999)),wind=.6)
+    for x,y,r in((0,0,.75),(.62,.1,.55),(-.6,-.1,.58),(.15,-.4,.5)): m.blob((x,y,r*.55),(r*.78,r*.78,r*.62),'solid_leaf',bot,sub=2,amp=.1); m.cards((x,y,r*.6),(r,r,r*.85),60,.62,leaf,top,bot,seed=int(g.integers(999)),wind=.6)
     if berries:
         for i in range(14): a=g.random()*6.28; t=g.random()*1.2; m.blob((np.cos(a)*np.sin(t)*1.0,np.sin(a)*np.sin(t)*.8,.35+.8*np.cos(t)),.075,'plain',berries,sub=2)
     return m
 @model
-def bush_a(): return leafbush('leaves','f4ffd8','4f8a55',1)
+def bush_a(): return leafbush('leaves','f0f6d8','3c5f38',1)
 @model
-def bush_b(): return leafbush('leaves_round','ffffff','5a8f4a',2,'ff4f6a')
+def bush_b(): return leafbush('leaves_round','ffffff','42602f',2,'ff4f6a')
 @model
 def bush_c(): return leafbush('blossom','ffffff','b87ad0',3)
 def blade(m,p0,d,L,w,mat,c0,c1,arch=.5,seg=5,wind=1):
@@ -181,12 +181,19 @@ def blade(m,p0,d,L,w,mat,c0,c1,arch=.5,seg=5,wind=1):
 @model
 def fern():
     m=M(); g=np.random.default_rng(1)
-    for i in range(11): a=i*2.4; e=.75+g.random()*.5; blade(m,(0,0,0),(np.cos(a)*.8,np.sin(a)*.8,e),1.0+g.random()*.4,.11,'foliage','2f7a45','9be06a',arch=.75,seg=7)
+    for i in range(11): a=i*2.4; e=.75+g.random()*.5; blade(m,(0,0,0),(np.cos(a)*.8,np.sin(a)*.8,e),1.0+g.random()*.4,.11,'foliage','1f4a26','7fa84c',arch=.75,seg=7)
+    return m
+@model
+def laubdach():     # nur für Schatten: lockere Zweige mit Lücken
+    m=M(); g=np.random.default_rng(5)
+    for i in range(5):
+        a=i*1.257+g.random()*.6; l=1.4+g.random()*1.6; e=np.array([np.cos(a)*l,np.sin(a)*l,g.normal()*.3]); m.tube(curve((0,0,0),e,.2,5,i),np.linspace(.07,.02,5),'bark','806048',seg=5)
+        for t in(.45,.75,1.0): m.cards(e*t,(.55,.55,.3),7,.95,'leaves','ffffff','ffffff',seed=i*7+int(t*9))
     return m
 @model
 def grass_tuft():
     m=M(); g=np.random.default_rng(3)
-    for i in range(8): a=g.random()*6.28; blade(m,(g.normal()*.09,g.normal()*.09,-.03),(np.cos(a)*.33,np.sin(a)*.33,1),.34+g.random()*.22,.022,'grass','3f9035','c4ee6a',arch=.25,seg=4)
+    for i in range(15): a=g.random()*6.28; k=g.random(); blade(m,(g.normal()*.13,g.normal()*.13,-.03),(np.cos(a)*(.25+.5*k),np.sin(a)*(.25+.5*k),1),.22+g.random()*.3,.0135,'grass','3d5a28',['93b552','a8c062','7ea34a','cdc684'][int(g.integers(4)) if i%5 else 3],arch=.2+.35*k,seg=4)
     return m
 def flower(pet,cen,n,seed,glow=False,L=.62):
     m=M(); m.tube(curve((0,0,-.05),(.04,0,L),.05,6,seed),.018,'foliage','4f9a45',seg=5,wind=np.r_[np.repeat(np.linspace(0,1,6),5),0,1]); a0=0
@@ -455,8 +462,9 @@ def fish():
 @model
 def shard():
     m=crystals(['8affff','c0a0ff','ffffff'],8,1,1.1); return m
+SCAN={'rock_a','rock_b','rock_c','stump','fern','flower_yellow','flower_pink','flower_blue','mondfels'}   # kommen aus make_scans.py
 if __name__=='__main__':
-    bpy.ops.wm.read_factory_settings(use_empty=True); ICO=ico(); os.makedirs(OUT,exist_ok=True); names=sys.argv[1:] or list(L); tot=0
+    bpy.ops.wm.read_factory_settings(use_empty=True); ICO=ico(); os.makedirs(OUT,exist_ok=True); names=sys.argv[1:] or [n for n in L if n not in SCAN]; tot=0
     import io,contextlib
     for n in names:
         try:
