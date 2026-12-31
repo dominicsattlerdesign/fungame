@@ -19,7 +19,46 @@ var swapped := false
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS; process_physics_priority = -100
-	Input.joy_connection_changed.connect(func(_d, _c): assign()); assign()
+	Input.joy_connection_changed.connect(func(_d, _c): assign()); assign(); _menu_actions()
+
+# --- Menüs: beide Gamepads bedienen alle Fenster (Stick/Steuerkreuz, A = bestätigen, B = zurück, Start = Pause schließen)
+## Godot belegt ui_accept/ui_cancel ab Werk nur mit der Tastatur und die Richtungen nur mit Gamepad 0.
+func _menu_actions():
+	for m in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B], ["ui_up", JOY_BUTTON_DPAD_UP], ["ui_down", JOY_BUTTON_DPAD_DOWN], ["ui_left", JOY_BUTTON_DPAD_LEFT], ["ui_right", JOY_BUTTON_DPAD_RIGHT]]:
+		for e in InputMap.action_get_events(m[0]):
+			if e is InputEventJoypadButton or e is InputEventJoypadMotion: InputMap.action_erase_event(m[0], e)
+		var b := InputEventJoypadButton.new(); b.device = -1; b.button_index = m[1]; InputMap.action_add_event(m[0], b)
+	for m in [["ui_up", JOY_AXIS_LEFT_Y, -1.0], ["ui_down", JOY_AXIS_LEFT_Y, 1.0], ["ui_left", JOY_AXIS_LEFT_X, -1.0], ["ui_right", JOY_AXIS_LEFT_X, 1.0]]:
+		var a := InputEventJoypadMotion.new(); a.device = -1; a.axis = m[1]; a.axis_value = m[2]; InputMap.action_add_event(m[0], a)
+## Oberstes offenes Fenster (Gruppe "modal")
+func top_modal() -> Control:
+	var t: Control = null
+	for n in get_tree().get_nodes_in_group("modal"):
+		var x: Node = n
+		while x and not x.is_queued_for_deletion(): x = x.get_parent()
+		if x == null: t = n
+	return t
+## Hält die Auswahl immer im obersten Fenster: Fenster dahinter sind gesperrt und merken sich ihre letzte Auswahl
+func _process(_d):
+	var t := top_modal(); if t == null: return
+	for m in get_tree().get_nodes_in_group("modal"):
+		var want := Control.FOCUS_BEHAVIOR_ENABLED if m == t else Control.FOCUS_BEHAVIOR_DISABLED
+		if m.focus_behavior_recursive != want: m.focus_behavior_recursive = want
+	var f := get_viewport().gui_get_focus_owner()
+	if f and t.is_ancestor_of(f): t.set_meta("auswahl", weakref(f)); return
+	var l = t.get_meta("auswahl").get_ref() if t.has_meta("auswahl") else null
+	if l == null or l.is_queued_for_deletion() or not l.is_visible_in_tree(): l = _first_focus(t)
+	if l: l.grab_focus()
+func _first_focus(c: Node) -> Control:
+	for k in c.get_children():
+		if k is Control and k.focus_mode == Control.FOCUS_ALL and k.is_visible_in_tree() and not k.is_queued_for_deletion(): return k
+		var r := _first_focus(k)
+		if r: return r
+	return null
+func _input(e):
+	if not (e.is_action_pressed("ui_cancel") or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_START)): return
+	var t := top_modal()
+	if t and t.has_meta("cancel"): get_viewport().set_input_as_handled(); t.get_meta("cancel").call()
 
 func assign(pads: Array = Input.get_connected_joypads()):
 	if pads.size() >= 2: dev = [["joy:%d" % pads[0]], ["joy:%d" % pads[1]]]

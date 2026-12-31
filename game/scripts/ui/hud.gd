@@ -89,10 +89,10 @@ func boss(hp: int):
 	boss_b.visible = hp >= 0; for c in boss_h.get_children(): c.queue_free()
 	for i in 3: boss_h.add_child(Ui.tex("ui_herz" if i < hp else "ui_herz_leer", 56))
 # --- Fenster
-func open(c: Control) -> Control: busy = true; get_tree().paused = true; c.process_mode = Node.PROCESS_MODE_ALWAYS; add_child(c); return c
+func open(c: Control) -> Control: busy = true; get_tree().paused = true; c.process_mode = Node.PROCESS_MODE_ALWAYS; c.add_to_group("modal"); add_child(c); return c
 func close(c: Control): c.queue_free(); await get_tree().physics_frame; await get_tree().physics_frame; get_tree().paused = false; busy = false
 func pause():
-	Snd.sfx("ui_ok"); var p := Ui.panel(); var v := Ui.vbox(18); p.add_child(v); var w := open(Ui.center(p)); var t := Ui.label("Pause", 64); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t)
+	Snd.sfx("ui_ok"); var p := Ui.panel(); var v := Ui.vbox(18); p.add_child(v); var w := open(Ui.center(p)); w.set_meta("cancel", func(): Snd.sfx("ui_back"); close(w)); var t := Ui.label("Pause", 64); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t)
 	var b := Ui.button("Weiterspielen", func(): close(w), 520); v.add_child(b)
 	v.add_child(Ui.button("Zum letzten Kontrollpunkt", func(): await close(w); Level.me.both_down(), 520))
 	v.add_child(Ui.button("Sammelalbum", func(): var a := Album.new(); a.back = b; w.add_child(a), 520)); v.add_child(Ui.button("Einstellungen", func(): var o := Options.new(); o.back = b; w.add_child(o), 520))
