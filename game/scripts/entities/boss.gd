@@ -1,6 +1,6 @@
 @tool
 class_name BossKing extends Entity
-## König Grummelpilz. Runde: Angriffe -> Luma zerplatzt seinen Zauberschild -> er ist benommen -> Mika haut auf den Hut. 3 Runden.
+## König Grummelpilz. Runde: Angriffe -> Ida zerplatzt seinen Zauberschild -> er ist benommen -> Theo haut auf den Hut. 3 Runden.
 @export var arena := 11.0       ## halbe Breite
 @export var flag := "koenig"
 var s: CreatureSprite
@@ -43,7 +43,7 @@ func _physics_process(d):
 			vy -= 24 * d; global_position += Vector3(dir * 5.2, vy, 0) * d; global_position.x = clampf(global_position.x, home.x - arena + 3, home.x + arena - 3)
 			if global_position.y <= home.y and vy < 0: global_position.y = home.y; _stomp(); _to("idle")
 		"dizzy":
-			s.lean = sin(t * 5) * 0.13; if t > 7.0: s.lean = 0; _shield(true); Snd.sfx("boss_roar"); lvl.hud.hint("Der Schild ist wieder da! Schnell noch mal, Luma!", 3.0); _to("idle")
+			s.lean = sin(t * 5) * 0.13; if t > 7.0: s.lean = 0; _shield(true); Snd.sfx("boss_roar"); lvl.hud.hint("Der Schild ist wieder da! Schnell noch mal, Ida!", 3.0); _to("idle")
 	if state in ["idle", "jump"]:
 		var o := _near(); if state == "idle": s.facing = signf(o.global_position.x - global_position.x)
 		for p in lvl.players: if p.alive() and absf(p.global_position.x - global_position.x) < 1.7 and p.global_position.y < global_position.y + 3.6 and p.global_position.y > global_position.y - 1: p.hurt(global_position)
@@ -52,9 +52,9 @@ func _near() -> Player: var a: Player = lvl.players[0]; var b: Player = lvl.play
 func _intro():
 	state = "intro"; Snd.music("boss"); lvl.cam.film_to(global_position + Vector3(-2, 2.5, 0), 16, 0.1, 2.5)
 	if not lvl.flag("koenig_intro"):
-		await lvl.say([["koenig", "König Grummelpilz", "GRUMMEL! Wer trampelt da auf meinem Moos herum?!", "talk_king"], ["hero0", "Mika", "Wir brauchen den Sternsplitter in deiner Krone, damit wir das Portal reparieren können!", "talk_hero"], ["koenig", "König Grummelpilz", "Der gehört MIR! Seit er mir auf den Kopf gefallen ist, hab ich Kopfweh und miese Laune! GRUMMEL!", "talk_king"], ["hero1", "Luma", "Mika, sein Schild ist aus Magie! Ich zerplatze ihn mit meinen Funken. Dann bist du dran!", "talk_hero"]]); lvl.set_flag("koenig_intro", true)
+		await lvl.say([["koenig", "König Grummelpilz", "GRUMMEL! Wer trampelt da auf meinem Moos herum?!", "talk_king"], ["hero0", "Theo", "Wir brauchen den Sternsplitter in deiner Krone, damit wir das Portal reparieren können!", "talk_hero"], ["koenig", "König Grummelpilz", "Der gehört MIR! Seit er mir auf den Kopf gefallen ist, hab ich Kopfweh und miese Laune! GRUMMEL!", "talk_king"], ["hero1", "Ida", "Theo, sein Schild ist aus Magie! Ich zerplatze ihn mit meinen Funken. Dann bist du dran!", "talk_hero"]]); lvl.set_flag("koenig_intro", true)
 	lvl.cam.film_end(); lvl.cam.zone = {"pos": home + Vector3(0, 3.6, 0), "dist": 21.0, "w": 0.75}; b1 = body(Vector3(1, 30, 4), Vector3(-arena - 0.5, 15, 0)); b2 = body(Vector3(1, 30, 4), Vector3(arena + 0.5, 15, 0)); for b in [b1, b2]: b.top_level = true; b.global_position = home + Vector3(-arena - 0.5 if b == b1 else arena + 0.5, 15, 0)
-	Snd.sfx("boss_roar"); lvl.cam.shake(0.5); lvl.hud.boss(hp); lvl.hud.hint(Zone.fill("Luma: Zauberfunken {1:attack} auf den Schild!  Mika: danach draufhauen {0:attack}!"), 6.0); _to("idle")
+	Snd.sfx("boss_roar"); lvl.cam.shake(0.5); lvl.hud.boss(hp); lvl.hud.hint(Zone.fill("Ida: Zauberfunken {1:attack} auf den Schild!  Theo: danach draufhauen {0:attack}!"), 6.0); _to("idle")
 func _attack():
 	n_att += 1
 	if n_att % 2 == 1: vy = 13.0; dir = signf(_near().global_position.x - global_position.x); Snd.sfx("boss_roar", -4); s.hit(-0.25); _to("jump")
@@ -76,13 +76,13 @@ func _shots(d):
 		if w.l > 1.7 or absf(w.n.global_position.x - home.x) > arena: w.n.queue_free(); waves.erase(w)
 func spark(_p):
 	if state not in ["idle", "jump"]:
-		if state == "dizzy": lvl.hud.hint("Er ist benommen! Mika, hau auf den Hut!", 2.0)
+		if state == "dizzy": lvl.hud.hint("Er ist benommen! Theo, hau auf den Hut!", 2.0)
 		return
 	shield_hp -= 1; Snd.sfx("crystal"); s.flash(Color("c08aff")); shield.scale = Vector3.ONE * 0.85; create_tween().tween_property(shield, "scale", Vector3.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC)
-	if shield_hp <= 0: _shield(false); shield.visible = false; Snd.sfx("pop"); Snd.sfx("stun"); Fx.burst(self, global_position + Vector3(0, 2.4, 1), "p_bubble", Color("d8a0ff"), 40, 0.9, {"add": false, "size": 0.5, "v0": 3.0, "v1": 9.0, "damp": 4.0}); global_position.y = home.y; vy = 0; _to("dizzy"); lvl.hud.hint("Der Schild ist weg! Mika, jetzt du!", 3.0)
+	if shield_hp <= 0: _shield(false); shield.visible = false; Snd.sfx("pop"); Snd.sfx("stun"); Fx.burst(self, global_position + Vector3(0, 2.4, 1), "p_bubble", Color("d8a0ff"), 40, 0.9, {"add": false, "size": 0.5, "v0": 3.0, "v1": 9.0, "damp": 4.0}); global_position.y = home.y; vy = 0; _to("dizzy"); lvl.hud.hint("Der Schild ist weg! Theo, jetzt du!", 3.0)
 func smash(p):
 	if state != "dizzy": 
-		if state in ["idle", "jump"]: Snd.sfx("bubble"); p.velocity = Vector3(signf(p.global_position.x - global_position.x) * 9, 6, 0); p.knock = 0.2; lvl.hud.hint("Boing! Der Schild federt. Luma muss ihn erst zerplatzen!", 2.5)
+		if state in ["idle", "jump"]: Snd.sfx("bubble"); p.velocity = Vector3(signf(p.global_position.x - global_position.x) * 9, 6, 0); p.knock = 0.2; lvl.hud.hint("Boing! Der Schild federt. Ida muss ihn erst zerplatzen!", 2.5)
 		return
 	hp -= 1; lvl.hud.boss(hp); Snd.sfx("punch"); Snd.sfx("boss_hurt"); s.flash(Color.WHITE); s.hit(0.5); lvl.cam.shake(0.6); s.lean = 0; Fx.burst(self, global_position + Vector3(0, 3.5, 1), "p_star", Color("ffe27a"), 26, 1.0, {"add": false, "size": 0.5, "v0": 3.0, "v1": 9.0}); p.pup.play("cheer", 0.7)
 	if hp <= 0: _defeat(); return
@@ -90,7 +90,7 @@ func smash(p):
 func _defeat():
 	state = "done"; _clear(); remove_from_group("smash"); remove_from_group("hittable"); lvl.hud.boss(-1); shield.visible = false; Snd.music("village"); for p in lvl.players: p.velocity.x = 0
 	await lvl.wait(0.8); lvl.cam.film_to(global_position + Vector3(0, 2.5, 0), 15, 0.1, 2.5); s.hit(0.4); var sh := Mat.inst("shard", self, Vector3(0, 5.0, 0.4), 0.9); light(Color("8affff"), 3.0, 8.0, Vector3(0, 5, 1)); Snd.sfx("pop"); create_tween().tween_property(sh, "position", Vector3(0, 6.2, 0.4), 1.2).set_trans(Tween.TRANS_BACK)
-	await lvl.say([["koenig", "König Grummelpilz", "Autsch! Oh… Moment mal. Mein Kopfweh ist weg! Der Splitter hat die ganze Zeit gepikst!", "talk_king"], ["koenig", "König Grummelpilz", "Ich… ich bin ja gar nicht grummelig! Ich bin KITZELIG! Hihihi! Danke, ihr zwei!", "talk_king"], ["hero1", "Luma", "Dürfen wir den Splitter mitnehmen? Damit können wir das Portal reparieren.", "talk_hero"], ["koenig", "König Grummelpilz", "Aber klar! Und diese königlichen Kostüme schenke ich euch dazu. Ihr seid ab jetzt meine Ehrenpilze!", "talk_king"]])
+	await lvl.say([["koenig", "König Grummelpilz", "Autsch! Oh… Moment mal. Mein Kopfweh ist weg! Der Splitter hat die ganze Zeit gepikst!", "talk_king"], ["koenig", "König Grummelpilz", "Ich… ich bin ja gar nicht grummelig! Ich bin KITZELIG! Hihihi! Danke, ihr zwei!", "talk_king"], ["hero1", "Ida", "Dürfen wir den Splitter mitnehmen? Damit können wir das Portal reparieren.", "talk_hero"], ["koenig", "König Grummelpilz", "Aber klar! Und diese königlichen Kostüme schenke ich euch dazu. Ihr seid ab jetzt meine Ehrenpilze!", "talk_king"]])
 	Fx.confetti(self, sh.global_position); Snd.sfx("star"); create_tween().tween_property(sh, "scale", Vector3.ZERO, 0.4); Game.unlock_costume("m4"); Game.unlock_costume("l4"); Game.erfolg("koenig"); Game.card("koenig"); if not Game.data.artefakte.has("splitter"): Game.data.artefakte.append("splitter")
 	Game.toast.emit("Sternsplitter erhalten!", "stern"); lvl.cam.film_end(); lvl.cam.zone = {}; for b in [b1, b2]: b.queue_free()
 	b1 = null; lvl.set_flag(flag, true, true); Game.save(); s.breathe = 2.0

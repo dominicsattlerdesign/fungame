@@ -1,31 +1,31 @@
 @tool
 class_name BossWelt extends Entity
-## Bosse der Welten 2-6. Immer gleich aufgebaut: Angriffen ausweichen -> Luma knackt den Schutz -> Mika ist dran. Drei Runden, danach werden alle Freunde.
+## Bosse der Welten 2-6. Immer gleich aufgebaut: Angriffen ausweichen -> Ida knackt den Schutz -> Theo ist dran. Drei Runden, danach werden alle Freunde.
 @export_enum("krake", "trex", "uhrmacher", "kaiserin", "putzbot") var kind := "krake"
 @export var arena := 11.0
 @export var flag := "boss"
 @export var decke := 7.0        ## Höhe der Decke (nur Putzroboter)
 const D := {
  "krake": {"name": "Krakovius", "h": 5.4, "voice": "talk_krake", "y": 1.4, "karte": "krake", "kost": ["m5", "l5"], "erfolg": "krake", "top": 5.4, "col": "4a3a9a",
-  "intro": [["krake", "Ooooh Mondfee, Mondfee mein! Du leuchtest so schön … und du antwortest NIE!"], ["hero0", "Mika: Äh. Er singt einen Leuchtturm an."], ["krake", "WER STÖRT MEIN LIEBESLIED?! Vor Kummer mach ich gleich alles voll Tinte!"], ["hero1", "Luma: Mein Zauberlicht vertreibt die Tinte. Und dann, Mika … kitzeln!"]],
-  "tipp": "Luma: Zauberlicht {1:bumper} vertreibt die Tinte!  Mika: danach kitzeln {0:attack}!", "zu": "Alles voll Tinte! Luma muss sie mit dem Zauberlicht vertreiben.", "offen": "Die Tinte ist weg! Mika, kitzeln!",
-  "outro": [["krake", "Hihihi! Aufhören! Acht Arme, und alle kitzelig!"], ["hero1", "Luma: Krakovius, die Mondfee ist ein Leuchtturm. Aber die Qualle Quirina da drüben, die winkt dir schon die ganze Zeit!"], ["krake", "Quirina?! Oh. OH! Sie leuchtet ja AUCH! Schnell, wie sieht meine Fliege aus?"], ["krake", "Nehmt diesen glitzernden Splitter. Ich wollte ihn der Mondfee schenken. Und das hier dazu!"]]},
+  "intro": [["krake", "Ooooh Mondfee, Mondfee mein! Du leuchtest so schön … und du antwortest NIE!"], ["hero0", "Theo: Äh. Er singt einen Leuchtturm an."], ["krake", "WER STÖRT MEIN LIEBESLIED?! Vor Kummer mach ich gleich alles voll Tinte!"], ["hero1", "Ida: Mein Zauberlicht vertreibt die Tinte. Und dann, Theo … kitzeln!"]],
+  "tipp": "Ida: Zauberlicht {1:bumper} vertreibt die Tinte!  Theo: danach kitzeln {0:attack}!", "zu": "Alles voll Tinte! Ida muss sie mit dem Zauberlicht vertreiben.", "offen": "Die Tinte ist weg! Theo, kitzeln!",
+  "outro": [["krake", "Hihihi! Aufhören! Acht Arme, und alle kitzelig!"], ["hero1", "Ida: Krakovius, die Mondfee ist ein Leuchtturm. Aber die Qualle Quirina da drüben, die winkt dir schon die ganze Zeit!"], ["krake", "Quirina?! Oh. OH! Sie leuchtet ja AUCH! Schnell, wie sieht meine Fliege aus?"], ["krake", "Nehmt diesen glitzernden Splitter. Ich wollte ihn der Mondfee schenken. Und das hier dazu!"]]},
  "trex": {"name": "Rexi Rumpelzahn", "h": 5.6, "voice": "talk_trex", "y": 0.0, "karte": "trex", "kost": ["m6", "l6"], "erfolg": "trex", "top": 5.0, "col": "ffb45a",
-  "intro": [["trex", "AUAAAA! Mein Zahn! Mein ZAHN! ROAAAR!"], ["hero0", "Mika: Der hat ja riesige Zähne! Und einer wackelt!"], ["trex", "Ich bin erst sechs! Alle meine Milchzähne gehen raus, und das tut WEEEH! Bleibt weg!"], ["hero1", "Luma: Wir helfen dir! Meine Funken lockern den Zahn. Mika zieht ihn dann ganz schnell raus!"]],
-  "tipp": "Luma: Funken {1:attack} lockern den Zahn!  Mika: am Zahn ziehen {0:interact} (halten)!", "zu": "Der Zahn sitzt noch fest! Luma muss ihn mit Funken lockern.", "offen": "Der Zahn wackelt! Mika, hingehen und {0:interact} halten!",
-  "outro": [["trex", "… Oh. Es tut gar nicht mehr weh! Ich hab eine LÜCKE! Schaut mal! Schschön, oder?"], ["hero0", "Mika: Ich hab auch eine Zahnlücke! Da kann man super durchpfeifen."], ["trex", "Pfffiiit! Hihi! Hier, der Glitzerschplitter hat zwischen meinen Zähnen gesteckt. Und Koschtüme schenk ich euch auch!"]]},
+  "intro": [["trex", "AUAAAA! Mein Zahn! Mein ZAHN! ROAAAR!"], ["hero0", "Theo: Der hat ja riesige Zähne! Und einer wackelt!"], ["trex", "Ich bin erst sechs! Alle meine Milchzähne gehen raus, und das tut WEEEH! Bleibt weg!"], ["hero1", "Ida: Wir helfen dir! Meine Funken lockern den Zahn. Theo zieht ihn dann ganz schnell raus!"]],
+  "tipp": "Ida: Funken {1:attack} lockern den Zahn!  Theo: am Zahn ziehen {0:interact} (halten)!", "zu": "Der Zahn sitzt noch fest! Ida muss ihn mit Funken lockern.", "offen": "Der Zahn wackelt! Theo, hingehen und {0:interact} halten!",
+  "outro": [["trex", "… Oh. Es tut gar nicht mehr weh! Ich hab eine LÜCKE! Schaut mal! Schschön, oder?"], ["hero0", "Theo: Ich hab auch eine Zahnlücke! Da kann man super durchpfeifen."], ["trex", "Pfffiiit! Hihi! Hier, der Glitzerschplitter hat zwischen meinen Zähnen gesteckt. Und Koschtüme schenk ich euch auch!"]]},
  "uhrmacher": {"name": "Meister Tickotack", "h": 4.6, "voice": "talk_uhr", "y": 3.6, "karte": "uhrmacher", "kost": ["m7", "l7"], "erfolg": "uhrmacher", "top": 4.4, "col": "ffd35a",
-  "intro": [["uhrmacher", "Zu spät! Zu früh! Welcher Tag ist heute? Und wo ist meine Brille?"], ["hero1", "Luma: Auf deiner Nase! Das kommt mir irgendwie bekannt vor …"], ["uhrmacher", "Ruhe! Ich habe den goldenen Zeitsplitter verlegt, und jetzt klingeln ALLE Wecker! ALLE!"], ["hero0", "Mika: Er wirft mit Weckern! Luma, frier sie ein, dann kicke ich sie zurück!"]],
-  "tipp": "Luma: Wecker einfrieren {1:attack}!  Mika: gefrorene Wecker zurückschlagen {0:attack}!", "zu": "", "offen": "",
-  "outro": [["uhrmacher", "Ding, dong … Moment. Der letzte Wecker hat etwas aufgeweckt: meine ERINNERUNG!"], ["uhrmacher", "Der Splitter steckt in meiner Taschenuhr! Damit ich ihn nicht vergesse! Haha! Hab ich dann vergessen."], ["hero1", "Luma: Schreib dir doch einen Zettel!"], ["uhrmacher", "Gute Idee! Wo ist mein Stift? … Hinter dem Ohr. Nehmt den Splitter und diese Festkleidung, ihr Pünktlichen!"]]},
+  "intro": [["uhrmacher", "Zu spät! Zu früh! Welcher Tag ist heute? Und wo ist meine Brille?"], ["hero1", "Ida: Auf deiner Nase! Das kommt mir irgendwie bekannt vor …"], ["uhrmacher", "Ruhe! Ich habe den goldenen Zeitsplitter verlegt, und jetzt klingeln ALLE Wecker! ALLE!"], ["hero0", "Theo: Er wirft mit Weckern! Ida, frier sie ein, dann kicke ich sie zurück!"]],
+  "tipp": "Ida: Wecker einfrieren {1:attack}!  Theo: gefrorene Wecker zurückschlagen {0:attack}!", "zu": "", "offen": "",
+  "outro": [["uhrmacher", "Ding, dong … Moment. Der letzte Wecker hat etwas aufgeweckt: meine ERINNERUNG!"], ["uhrmacher", "Der Splitter steckt in meiner Taschenuhr! Damit ich ihn nicht vergesse! Haha! Hab ich dann vergessen."], ["hero1", "Ida: Schreib dir doch einen Zettel!"], ["uhrmacher", "Gute Idee! Wo ist mein Stift? … Hinter dem Ohr. Nehmt den Splitter und diese Festkleidung, ihr Pünktlichen!"]]},
  "kaiserin": {"name": "Kaiserin Karies-Schreck", "h": 5.2, "voice": "talk_kaiserin", "y": 0.0, "karte": "kaiserin", "kost": ["m8", "l8"], "erfolg": "kaiserin", "top": 5.2, "col": "ff8ac8",
-  "intro": [["kaiserin", "HALT! In meinem Reich gibt es zum Frühstück Torte, mittags Torte und abends DOPPELTE Torte!"], ["hero0", "Mika: Klingt super! … Und Zähneputzen?"], ["kaiserin", "Zähne-WAS? Dieses Wort ist VERBOTEN! Seitdem hab ich Bauchweh, und niemand darf es wissen!"], ["hero1", "Luma: Ihre Bonbons kreisen wie ein Schild. Ich schieße sie weg, dann bist du dran, Mika!"]],
-  "tipp": "Luma: die kreisenden Bonbons abschießen {1:attack}!  Mika: danach Krone wackeln lassen {0:attack}!", "zu": "Die Bonbons schützen sie! Luma muss sie erst abschießen.", "offen": "Keine Bonbons mehr! Mika, jetzt!",
-  "outro": [["kaiserin", "Oh nein, meine Krone! … Hm. Ohne die ist mein Kopf ja ganz leicht."], ["hero1", "Luma: Ein Stück Torte ist toll. Aber mit einem Apfel, viel Wasser und Zähneputzen geht das Bauchweh weg."], ["kaiserin", "Wirklich? Na schön! Neues Gesetz: Torte am SONNTAG. Und jeden Abend großes Kaiser-Zähneputzen! Mit Musik!"], ["kaiserin", "Dieser Splitter war mein liebster Kuchenstreusel. Er gehört euch! Und zieht euch etwas Hübsches an."]]},
+  "intro": [["kaiserin", "HALT! In meinem Reich gibt es zum Frühstück Torte, mittags Torte und abends DOPPELTE Torte!"], ["hero0", "Theo: Klingt super! … Und Zähneputzen?"], ["kaiserin", "Zähne-WAS? Dieses Wort ist VERBOTEN! Seitdem hab ich Bauchweh, und niemand darf es wissen!"], ["hero1", "Ida: Ihre Bonbons kreisen wie ein Schild. Ich schieße sie weg, dann bist du dran, Theo!"]],
+  "tipp": "Ida: die kreisenden Bonbons abschießen {1:attack}!  Theo: danach Krone wackeln lassen {0:attack}!", "zu": "Die Bonbons schützen sie! Ida muss sie erst abschießen.", "offen": "Keine Bonbons mehr! Theo, jetzt!",
+  "outro": [["kaiserin", "Oh nein, meine Krone! … Hm. Ohne die ist mein Kopf ja ganz leicht."], ["hero1", "Ida: Ein Stück Torte ist toll. Aber mit einem Apfel, viel Wasser und Zähneputzen geht das Bauchweh weg."], ["kaiserin", "Wirklich? Na schön! Neues Gesetz: Torte am SONNTAG. Und jeden Abend großes Kaiser-Zähneputzen! Mit Musik!"], ["kaiserin", "Dieser Splitter war mein liebster Kuchenstreusel. Er gehört euch! Und zieht euch etwas Hübsches an."]]},
  "putzbot": {"name": "Wischbert 3000", "h": 4.6, "voice": "talk_bot", "y": 0.0, "karte": "putzbot", "kost": ["m9", "l9"], "erfolg": "putzbot", "top": 4.6, "col": "7ae8ff",
-  "intro": [["putzbot", "PIEP. FUSSABDRUCK ERKANNT. ALLE SIND WEGGEFLOGEN. NUR DER SCHMUTZ IST GEBLIEBEN. ICH PUTZE. SEIT 4 000 TAGEN."], ["hero1", "Luma: Der Arme. Er ist ganz allein hier oben."], ["putzbot", "ALLEIN? WORT UNBEKANNT. BITTE HALTEN SIE STILL. SIE WERDEN JETZT GEWISCHT."], ["hero0", "Mika: Erst wischt er den Boden, dann die Decke! Wechselt die Seite! Luma, triff die Antenne!"]],
-  "tipp": "Weicht den Schaumwellen aus: Boden oder Decke!  Luma: Funken auf den Roboter {1:attack}!  Mika: danach {0:attack}!", "zu": "Sein Putzschild ist noch an! Luma muss mit Funken auf ihn schießen.", "offen": "Sein Schild ist aus! Mika, drück den Freunde-Knopf!",
-  "outro": [["putzbot", "PIEP … KNOPF GEDRÜCKT. NEUES PROGRAMM: FREUNDE. LADE … LADE … OH! DAS KRIBBELT IM KABEL!"], ["hero1", "Luma: Komm doch mit! In allen Welten gibt es viel zu putzen. Und viele, die sich über dich freuen."], ["putzbot", "ICH DARF … MIT? *SCHNIEF* DAS IST NUR WISCHWASSER. IN MEINEM AUGE."], ["putzbot", "DAS HIER IST DER LETZTE SPLITTER. ICH HABE IHN JEDEN TAG POLIERT. FÜR EUCH."]]}}
+  "intro": [["putzbot", "PIEP. FUSSABDRUCK ERKANNT. ALLE SIND WEGGEFLOGEN. NUR DER SCHMUTZ IST GEBLIEBEN. ICH PUTZE. SEIT 4 000 TAGEN."], ["hero1", "Ida: Der Arme. Er ist ganz allein hier oben."], ["putzbot", "ALLEIN? WORT UNBEKANNT. BITTE HALTEN SIE STILL. SIE WERDEN JETZT GEWISCHT."], ["hero0", "Theo: Erst wischt er den Boden, dann die Decke! Wechselt die Seite! Ida, triff die Antenne!"]],
+  "tipp": "Weicht den Schaumwellen aus: Boden oder Decke!  Ida: Funken auf den Roboter {1:attack}!  Theo: danach {0:attack}!", "zu": "Sein Putzschild ist noch an! Ida muss mit Funken auf ihn schießen.", "offen": "Sein Schild ist aus! Theo, drück den Freunde-Knopf!",
+  "outro": [["putzbot", "PIEP … KNOPF GEDRÜCKT. NEUES PROGRAMM: FREUNDE. LADE … LADE … OH! DAS KRIBBELT IM KABEL!"], ["hero1", "Ida: Komm doch mit! In allen Welten gibt es viel zu putzen. Und viele, die sich über dich freuen."], ["putzbot", "ICH DARF … MIT? *SCHNIEF* DAS IST NUR WISCHWASSER. IN MEINEM AUGE."], ["putzbot", "DAS HIER IST DER LETZTE SPLITTER. ICH HABE IHN JEDEN TAG POLIERT. FÜR EUCH."]]}}
 var s: CreatureSprite
 var hit_r := 1.9
 var mid := 2.2
@@ -48,7 +48,7 @@ var zug := 0.0
 var time := 0.0
 var dd := {}
 
-## Teile, die Luma treffen oder Mika schlagen kann (Wecker, kreisende Bonbons)
+## Teile, die Ida treffen oder Theo schlagen kann (Wecker, kreisende Bonbons)
 class Teil extends Entity:
 	var boss: BossWelt
 	var hit_r := 0.7
@@ -67,10 +67,10 @@ class Teil extends Entity:
 	func spark(_p):
 		if art == "bonbon": Snd.sfx("pop"); Snd.sfx("crystal", -6); Fx.burst(boss.lvl, global_position, "p_star", Color("ffd0f0"), 14, 0.6, {"size": 0.35, "v0": 2.0, "v1": 6.0}); boss.kids.erase(self); queue_free(); boss.treffer(); return
 		if flug: return
-		kalt = 6.0; v = Vector2(0, v.y); Snd.sfx("crystal"); m.set_instance_shader_parameter("icol", Color(0.5, 0.9, 1.6)); Fx.burst(self, global_position, "p_flake", Color("c8f4ff"), 16, 0.8, {"add": false, "size": 0.35, "v0": 1.0, "v1": 3.0}); lvl.hud.hint("Gefroren! Mika, schlag den Wecker zurück!", 2.0)
+		kalt = 6.0; v = Vector2(0, v.y); Snd.sfx("crystal"); m.set_instance_shader_parameter("icol", Color(0.5, 0.9, 1.6)); Fx.burst(self, global_position, "p_flake", Color("c8f4ff"), 16, 0.8, {"add": false, "size": 0.35, "v0": 1.0, "v1": 3.0}); lvl.hud.hint("Gefroren! Theo, schlag den Wecker zurück!", 2.0)
 	func smash(p):
 		if art != "wecker" or flug: return
-		if kalt <= 0: v = Vector2(signf(global_position.x - p.global_position.x) * 5.0, 7.0); Snd.sfx("bubble"); lvl.hud.hint("Der klingelt zu wild! Luma, erst einfrieren!", 2.0); return
+		if kalt <= 0: v = Vector2(signf(global_position.x - p.global_position.x) * 5.0, 7.0); Snd.sfx("bubble"); lvl.hud.hint("Der klingelt zu wild! Ida, erst einfrieren!", 2.0); return
 		flug = true; Snd.sfx("punch"); Snd.sfx("whoosh")
 	func tick(d: float) -> bool:   # true = fertig
 		t += d; kalt -= d

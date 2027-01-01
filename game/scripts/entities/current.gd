@@ -1,7 +1,7 @@
 @tool
 class_name Current extends Entity
 ## Strömung (Wasser) oder Wind (Luft): schiebt Figuren im Rechteck. off_flag schaltet ab, on_flag schaltet erst ein, boe = Windstöße im Takt.
-## Mika ist schwer und spürt seitlichen Schub weniger. Im Windschatten (direkt hinter Mika) ist Luma geschützt.
+## Theo ist schwer und spürt seitlichen Schub weniger. Im Windschatten (direkt hinter Theo) ist Ida geschützt.
 @export var size := Vector2(8, 4)
 @export var schub := Vector2(8, 0)
 @export var off_flag := ""

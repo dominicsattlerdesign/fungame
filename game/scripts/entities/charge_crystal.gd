@@ -6,7 +6,7 @@ var snd := 0.0
 func build(): Mat.inst("emitter", self, Vector3(0, 0, -0.5), 0.85); o = Mat.inst("orb", self, Vector3(0, 1.5, -0.5), 1.2); bar = label("", 60, Vector3(0, 2.5, 0), Color("7affea"))
 func start(): add_to_group("magic"); add_to_group("interact"); light(Color("7affea"), 1.0, 4.0, Vector3(0, 1.5, 0.8))
 func can_use(p, g) -> bool: return g == "magic" and p.hero == 1 and not cn.done()
-func refuse(p): if p.hero == 0 and not cn.done(): lvl.hud.hint("Hier lädt Luma die Energie. Mika zielt an der Kanone!", 3.0)
+func refuse(p): if p.hero == 0 and not cn.done(): lvl.hud.hint("Hier lädt Ida die Energie. Theo zielt an der Kanone!", 3.0)
 func prompt(_g) -> String: return "Halten: Energie laden"
 func magic(_p): pass
 func begin(_p): snd = 0

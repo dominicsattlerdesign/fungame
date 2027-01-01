@@ -1,6 +1,6 @@
 @tool
 class_name Plate extends Entity
-## Druckplatte. heavy = nur Mika (oder ein Steinblock) ist schwer genug.
+## Druckplatte. heavy = nur Theo (oder ein Steinblock) ist schwer genug.
 @export var flag := "tor"
 @export var heavy := true
 var m: MeshInstance3D
@@ -15,5 +15,5 @@ func _physics_process(_d):
 			else: light_ = true
 	for s in get_tree().get_nodes_in_group("pushstone"): if absf(s.global_position.x - global_position.x) < 1.2 and absf(s.global_position.y - global_position.y) < 0.8: n = true
 	m.position.y = move_toward(m.position.y, -0.13 if n else (-0.03 if light_ else 0.02), 0.02)
-	if light_ and not n: lvl.hud.hint("Luma ist zu leicht für diese Platte. Mika ist schwer genug!", 1.0)
+	if light_ and not n: lvl.hud.hint("Ida ist zu leicht für diese Platte. Theo ist schwer genug!", 1.0)
 	if n != on: on = n; Snd.sfx("plate"); m.set_instance_shader_parameter("energy", 2.4 if n else 1.0); lvl.set_flag(flag, n)

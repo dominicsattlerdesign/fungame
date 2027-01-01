@@ -9,7 +9,7 @@ class_name Mover extends Entity
 @export var bounce := 0.0
 @export var need_flag := ""
 @export var drop := false       ## sinkt beim Draufstehen
-@export var hidden := false     ## erst nach Lumas Zauberlicht sichtbar
+@export var hidden := false     ## erst nach Idas Zauberlicht sichtbar
 var b: AnimatableBody3D
 var m: MeshInstance3D
 var t := 0.0

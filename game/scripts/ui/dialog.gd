@@ -25,7 +25,7 @@ func run(lines: Array):
 		var l: Array = lines[i]; name_l.text = l[1]; text_l.text = l[2]; text_l.visible_characters = 0; hint_l.text = "[%s]  weiter" % Inp.glyph(0, "jump"); hint_l.modulate.a = 0
 		for c in picbox.get_children(): c.queue_free()
 		picbox.add_child(Ui.portrait(l[0], 190)); Ui.pop(panel); Snd.sfx(l[3] if l.size() > 3 else "talk_hero", -4); Game.speak(l[2]); await get_tree().physics_frame
-		for p in Level.me.players: p.pup.state = "talk" if (l[1] == "Mika" and p.hero == 0) or (l[1] == "Luma" and p.hero == 1) else "idle"
+		for p in Level.me.players: p.pup.state = "talk" if (l[1] == "Theo" and p.hero == 0) or (l[1] == "Ida" and p.hero == 1) else "idle"
 		var k := 0.0
 		while k < l[2].length():
 			await get_tree().physics_frame; k += 0.85; text_l.visible_characters = int(k)

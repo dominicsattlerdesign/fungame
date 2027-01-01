@@ -17,8 +17,8 @@ func start(): add_to_group("smash" if kind == 0 else "magic"); add_to_group("int
 func can_use(p, g) -> bool: return kind == 1 and g == "magic" and p.hero == 1 and not lvl.flag(pz.flag)
 func refuse(p):
 	if lvl.flag(pz.flag): return
-	elif kind == 0: lvl.hud.hint("Eine Trommel! Mika kann sie schlagen (%s)." % Inp.glyph(Game.player_of(0), "attack"), 3.0)
-	elif p.hero == 0: lvl.hud.hint("Diese Kristallglocke klingt nur bei Luma.", 3.0)
+	elif kind == 0: lvl.hud.hint("Eine Trommel! Theo kann sie schlagen (%s)." % Inp.glyph(Game.player_of(0), "attack"), 3.0)
+	elif p.hero == 0: lvl.hud.hint("Diese Kristallglocke klingt nur bei Ida.", 3.0)
 func prompt(_g) -> String: return "Glocke klingen lassen"
 func magic(_p): _go()
 func smash(_p): if kind == 0: _go()

@@ -34,7 +34,7 @@
    "kategorie": "Mathematik",
    "alter": "7-9",
    "schwierigkeit": 2,
-   "frage": "Mika hat 3 Beutel mit je 4 Nüssen. Wie viele Nüsse sind das?",
+   "frage": "Theo hat 3 Beutel mit je 4 Nüssen. Wie viele Nüsse sind das?",
    "antworten": [
     "7",
     "10",
@@ -629,7 +629,7 @@
     "Wasser"
    ],
    "richtig": 1,
-   "erklaerung": "Die Batterie liefert den Strom. Bei Luma geht es auch mit Magie."
+   "erklaerung": "Die Batterie liefert den Strom. Bei Ida geht es auch mit Magie."
   },
   {
    "kategorie": "Technik",
@@ -729,14 +729,14 @@
    "kategorie": "Logik",
    "alter": "8-10",
    "schwierigkeit": 3,
-   "frage": "Luma ist älter als Mika. Mika ist älter als Tim. Wer ist am jüngsten?",
+   "frage": "Anna ist älter als Paul. Paul ist älter als Tim. Wer ist am jüngsten?",
    "antworten": [
     "Tim",
-    "Mika",
-    "Luma"
+    "Paul",
+    "Anna"
    ],
    "richtig": 0,
-   "erklaerung": "Luma, Mika, Tim. Tim ist der Jüngste!",
+   "erklaerung": "Anna, Paul, Tim. Tim ist der Jüngste!",
    "tipp": "Stellt euch alle drei in einer Reihe vor."
   },
   {
@@ -963,7 +963,7 @@
     "Rot und Gelb"
    ],
    "richtig": 2,
-   "erklaerung": "Rot und Gelb. Mikas Jacke hat davon eine Menge!"
+   "erklaerung": "Rot und Gelb. Theos Jacke hat davon eine Menge!"
   },
   {
    "kategorie": "Farben",

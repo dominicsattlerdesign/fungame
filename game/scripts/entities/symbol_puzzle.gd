@@ -1,7 +1,7 @@
 @tool
 class_name SymbolPuzzle extends Entity
-## Teamrätsel: Steintrommeln (nur Mika) und Kristallglocken (nur Luma) in der richtigen Reihenfolge.
-## Das Wandbild zeigt die Reihenfolge nur kurz, wenn Luma ihr Zauberlicht benutzt.
+## Teamrätsel: Steintrommeln (nur Theo) und Kristallglocken (nur Ida) in der richtigen Reihenfolge.
+## Das Wandbild zeigt die Reihenfolge nur kurz, wenn Ida ihr Zauberlicht benutzt.
 @export var order := PackedInt32Array([0, 3, 1, 2])
 @export var kinds := PackedInt32Array([0, 1, 0, 1])   ## 0 = Trommel, 1 = Glocke
 @export var symbols: PackedStringArray = ["sonne", "mond", "blatt", "stern"]
@@ -29,4 +29,4 @@ func played(i: int):
 		if step >= order.size(): show_t = 1e9; lvl.set_flag(flag, true, true); Snd.sfx("star"); Fx.confetti(self, global_position + Vector3(0, 3, 0)); for p in lvl.players: p.pup.play("cheer", 1.4)
 	else:
 		step = 0; Snd.sfx("wrong"); for n in nodes: n.lit = false
-		lvl.hud.hint("Ups, andere Reihenfolge! Lumas Zauberlicht (%s) zeigt das Wandbild." % Inp.glyph(Game.player_of(1), "bumper"), 4.0); for p in lvl.players: p.pup.play("shock", 0.7)
+		lvl.hud.hint("Ups, andere Reihenfolge! Idas Zauberlicht (%s) zeigt das Wandbild." % Inp.glyph(Game.player_of(1), "bumper"), 4.0); for p in lvl.players: p.pup.play("shock", 0.7)

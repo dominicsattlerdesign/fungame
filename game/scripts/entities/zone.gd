@@ -1,6 +1,6 @@
 @tool
 class_name Zone extends Entity
-## Unsichtbare Auslöser-Zone: Hinweistext, Musik, Stimmung, Kamera. {0:jump} im Text = Taste von Mika, {1:ability} = Taste von Luma.
+## Unsichtbare Auslöser-Zone: Hinweistext, Musik, Stimmung, Kamera. {0:jump} im Text = Taste von Theo, {1:ability} = Taste von Ida.
 @export var width := 6.0
 @export var height := 12.0
 @export_multiline var hint := ""

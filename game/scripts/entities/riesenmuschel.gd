@@ -1,6 +1,6 @@
 @tool
 class_name Riesenmuschel extends Entity
-## Schläfrige Riesenmuschel: Luma singt (Taste halten), die Muschel öffnet sich, Mika schnappt sich die Perle.
+## Schläfrige Riesenmuschel: Ida singt (Taste halten), die Muschel öffnet sich, Theo schnappt sich die Perle.
 @export var flag := "perle"
 var m: MeshInstance3D
 var perle: MeshInstance3D
@@ -12,7 +12,7 @@ class Griff extends Entity:
 	var mu: Riesenmuschel
 	func start(): add_to_group("interact"); radius = 1.7
 	func can_use(p, _g) -> bool: return p.hero == 0 and not lvl.flag(mu.flag) and mu.k > 0.6
-	func refuse(p): if not lvl.flag(mu.flag): lvl.hud.hint("Die Muschel ist fest zu. Luma singt sie mit %s auf (halten)!" % Inp.glyph(Game.player_of(1), "ability"), 3.0) if p.hero == 0 else null
+	func refuse(p): if not lvl.flag(mu.flag): lvl.hud.hint("Die Muschel ist fest zu. Ida singt sie mit %s auf (halten)!" % Inp.glyph(Game.player_of(1), "ability"), 3.0) if p.hero == 0 else null
 	func prompt(_g) -> String: return "Perle schnappen"
 	func use(p): mu.nimm(p)
 func build():

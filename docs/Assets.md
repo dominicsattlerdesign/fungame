@@ -4,7 +4,7 @@ Alle Inhalte sind für dieses Projekt entstanden oder frei lizenziert. Es wurden
 
 | Bereich | Herkunft | Quelle / Werkzeug |
 |---|---|---|
-| Mika und Luma (Gliedmaßen, 4 Gesichter + Blinzeln) | KI-generierter Figurenbogen (Higgsfield), danach zerlegt und mit Gelenken versehen | `art_src/mika_bogen.png`, `luma_bogen.png` → `tools/make_heroes.py` |
+| Theo und Ida (Gliedmaßen, 4 Gesichter + Blinzeln) | KI-generierter Figurenbogen (Higgsfield), danach zerlegt und mit Gelenken versehen | `art_src/theo_bogen.png`, `ida_bogen.png` → `tools/make_heroes.py` |
 | 9 Kreaturen, König Grummelpilz | KI-generiert (Higgsfield), freigestellt | `art_src/kreaturen_bogen.png`, `koenig.png` → `tools/make_creatures.py` |
 | Kreaturen und Bosse der Welten 2–6 | KI-generiert (Higgsfield), freigestellt | `art_src/welten_bogen.png`, `bosse_bogen.png` → `tools/make_creatures_welten.py` |
 | 3D-Modelle (Bäume, Pilze, Tore, Mechanik …) | selbst per Skript in Blender gebaut | `tools/make_models.py`, `make_models_welten.py` |

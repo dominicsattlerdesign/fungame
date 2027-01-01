@@ -1,5 +1,5 @@
 class_name Player extends CharacterBody3D
-## Spielfigur. hero 0 = Mika (Kraft), hero 1 = Luma (Magie). idx = Eingabe-Spieler (0/1).
+## Spielfigur. hero 0 = Theo (Kraft), hero 1 = Ida (Magie). idx = Eingabe-Spieler (0/1).
 const GRAV := 34.0
 const COYOTE := 0.12
 const BUFFER := 0.14
@@ -82,7 +82,13 @@ func _physics_process(d):
 		"bubble": _bubble(d)
 		"locked", "carried": pass
 	global_position.z = 0.0; _anim(); _prompt()
-	if mode in ["normal", "climb"] and (global_position.y < lvl.water_y - 0.2 or (global_position.y > lvl.max_y and not swim)): Fx.splash(lvl, Vector3(global_position.x, lvl.water_y + 0.2, 0.4)); fell()
+	_grube()
+	if mode in ["normal", "climb"] and (global_position.y < lvl.water_y - 0.2 or (global_position.y > lvl.decke(global_position.x) and not swim)): Fx.splash(lvl, Vector3(global_position.x, lvl.water_y + 0.2, 0.4)); fell()
+
+## Abgrund hoch oben: wer weit gefallen ist und nichts mehr unter sich hat, kommt sofort in die Blase statt lange zu fallen
+func _grube():
+	if mode != "normal" or swim or gdir < 0 or is_on_floor() or velocity.y > -12.0 or global_position.y > last_safe.y - 7.0 or global_position.y < lvl.water_y + 3.0 or lvl.swim_y > -500: return
+	if get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_position + Vector3(0, 0.5, 0), Vector3(global_position.x, lvl.water_y - 1.0, 0), 1 | 4)).is_empty(): fell()
 
 func _oneway():
 	for q in get_tree().get_nodes_in_group("oneway"):
@@ -110,7 +116,7 @@ func _normal(d):
 		gliding = hero == 1 and held("jump") and velocity.y < -2.4 and jumps >= 1
 		if gliding: velocity.y = maxf(velocity.y, -2.6)
 	var tgt := a.x * run
-	# Mikas Weitsprung: in der Luft schneller
+	# Theos Weitsprung: in der Luft schneller
 	if hero == 0 and not fl and absf(a.x) > 0.8: tgt *= 1.16
 	if push and is_instance_valid(push): tgt = clampf(tgt, -2.6, 2.6)
 	if knock <= 0: velocity.x = move_toward(velocity.x, tgt, d * (75.0 if fl else 48.0))
@@ -131,13 +137,14 @@ func _water(w: bool):
 	swim = w; Fx.splash(lvl, Vector3(global_position.x, lvl.swim_y, 0.4)); coyote = 0; jumps = 1; gliding = false
 	if w: velocity *= 0.45; Snd.sfx("blub", -4)
 	elif mode == "normal" and velocity.y > 0: velocity.y = maxf(velocity.y, 9.5)
-## Atemluft: reicht 45 s, auffüllen an Blasenquellen, in Lumas Luftblase oder an der Oberfläche
+## Atemluft: reicht 45 s, auffüllen an Blasenquellen, in Idas Luftblase oder an der Oberfläche
 func _breathe(d):
 	var ok: bool = global_position.y > lvl.swim_y - 1.7 or Game.settings.easy or mode in ["bubble", "locked"] or lvl.cut
 	for q in get_tree().get_nodes_in_group("luft"): ok = ok or q.global_position.distance_to(global_position + Vector3(0, 0.6, 0)) < q.get_meta("r", 2.2)
+	ok = ok or lvl.hud.sign_of != null   # beim Rätseln geht die Luft nicht aus
 	var o := air; air = clampf(air + (d * 0.9 if ok else -d / 45.0), 0, 1)
 	if ok and o < 0.6 and air >= 0.6: Snd.sfx("blub", -6)
-	if air < 0.3 and o >= 0.3: lvl.hud.hint("%s braucht Luft! Schwimmt zu Blasen oder Luma zaubert eine Luftblase (%s)." % [Game.HEROES[hero], Inp.glyph(Game.player_of(1), "ability")], 5.0); Snd.sfx("stun")
+	if air < 0.3 and o >= 0.3: lvl.hud.hint("%s braucht Luft! Schwimmt zu Blasen oder Ida zaubert eine Luftblase (%s)." % [Game.HEROES[hero], Inp.glyph(Game.player_of(1), "ability")], 5.0); Snd.sfx("stun")
 	if air <= 0: air = 1.0; to_bubble()
 	if randf() < d * 1.3: Fx.burst(lvl, global_position + Vector3(0.3 * facing, 1.3, 0.3), "p_bubble", Color(0.85, 0.98, 1), 2, 1.6, {"add": false, "size": 0.2, "v0": 0.4, "v1": 1.0, "dir": Vector3.UP, "spread": 25.0, "grav": Vector3(0, 1.2, 0)})
 func _swim(d):
@@ -149,7 +156,7 @@ func _swim(d):
 	velocity = velocity.lerp(t + pusht, 1.0 - exp(-d * 4.2)) if knock <= 0 else velocity * exp(-d * 2.0)
 	# an der Oberfläche treiben statt herauszufallen
 	if global_position.y > lvl.swim_y - 1.15 and velocity.y > 0: velocity.y = minf(velocity.y, (lvl.swim_y - 1.0 - global_position.y) * 5.0)
-	if global_position.y > lvl.max_y - 2.5: velocity.y = minf(velocity.y, 0.0)
+	if global_position.y > lvl.decke(global_position.x) - 2.5: velocity.y = minf(velocity.y, 0.0)
 	if a.x != 0: facing = signf(a.x)
 	pup.facing = facing; velocity.x = lvl.cam.clamp_vx(self, velocity.x); velocity.z = 0; air_t = 0; jumps = 1; cloud_ok = true; move_and_slide()
 	if is_on_floor(): last_safe = global_position
@@ -215,7 +222,7 @@ func _ability():
 		cloud = CloudPlatform.new(); lvl.add_child(cloud); var fl := is_on_floor()
 		cloud.global_position = global_position + (Vector3(facing * 2.7, 1.75, 0) if fl else Vector3(facing * 0.5, -0.35, 0)) if gdir > 0 else global_position + Vector3(facing * 2.7, -2.0, 0); cloud.reset_physics_interpolation(); velocity.y = maxf(velocity.y, 0) if not fl else velocity.y
 	elif swim:
-		# Wirbelschlag: Mika schießt mit einer Drehung vorwärts
+		# Wirbelschlag: Theo schießt mit einer Drehung vorwärts
 		cd_ability = 0.9; pup.state = "double"; pup.t = 0; pup.play("double", 0.42); var q := Vector3(ax().x, ax().y, 0); velocity = (q.normalized() if q.length() > 0.3 else Vector3(facing, 0, 0)) * 15.0; inv = maxf(inv, 0.35); Snd.sfx("schwimm"); Snd.sfx("whoosh", -6); Fx.burst(self, global_position + Vector3(0, 0.8, 0.2), "p_bubble", Color(0.85, 0.98, 1), 18, 0.7, {"add": false, "size": 0.35, "v0": 2.0, "v1": 5.0, "damp": 4.0})
 		for i in 3: _smash(2.0, 0); await get_tree().create_timer(0.09, false).timeout
 	else:
@@ -239,7 +246,7 @@ func _bumper():
 	if hero == 1:
 		pup.play("ability", 0.6); Snd.sfx("magic"); lvl.light_pulse(global_position + Vector3(0, 1, 0))
 	else:
-		# Räuberleiter: Luma hochwerfen
+		# Räuberleiter: Ida hochwerfen
 		var o := partner(); if swim: pup.play("interact", 0.3)
 		elif o.mode == "normal" and is_on_floor() and o.gdir == gdir and o.global_position.distance_to(global_position) < 1.9: pup.play("cheer", 0.35); o.boost(19.5); Snd.sfx("jump2"); Fx.dust(self, o.global_position, 10); Game.data.boosts += 1; if Game.data.boosts >= 5: Game.erfolg("team")
 
@@ -271,7 +278,7 @@ func hurt(from: Vector3, dmg := 1):
 func fell():
 	if ride: ride.crash(); return
 	if not Game.settings.easy: hearts = maxi(0, hearts - 1)
-	lvl.hud.refresh(); to_bubble(); global_position = Vector3(global_position.x, clampf(global_position.y, lvl.water_y + 2.0, lvl.max_y - 2.0), 0); reset_physics_interpolation()
+	lvl.hud.refresh(); to_bubble(); global_position = Vector3(global_position.x, clampf(global_position.y, lvl.water_y + 2.0, lvl.decke(global_position.x) - 2.0), 0); reset_physics_interpolation()
 func to_bubble():
 	if op: release()
 	if ride: ride.off(false)

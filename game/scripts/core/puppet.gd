@@ -73,7 +73,7 @@ func _process(d):
 	var p := pose(s); var k := 1.0 - exp(-d * (22.0 if s in ["punch", "land", "hurt", "jump"] else 13.0))
 	for q in KEYS: cur[q] = lerpf(cur[q], p.get(q, 1.0 if q in ["sx", "sy"] else 0.0), k)
 	for q in ["torso", "head", "uaF", "laF", "uaB", "laB", "thF", "shF", "thB", "shB", "prop"]: if joint.has(q): joint[q].rotation_degrees.z = cur[q]
-	# Lumas Stab bleibt aufrecht in der Hand, egal wie der Arm steht ("prop" = Neigung)
+	# Idas Stab bleibt aufrecht in der Hand, egal wie der Arm steht ("prop" = Neigung)
 	if hero == 1: joint.prop.rotation_degrees.z = cur.prop - cur.torso - cur.uaF - cur.laF
 	var J: Array = info.joints.hip; joint.root.position.y = J[1] + cur.y; joint.root.rotation_degrees.z = cur.rot
 	var fx := move_toward(scale.x / maxf(absf(cur.sx), 0.01) if scale.x != 0 else facing, facing, d * 11.0); if absf(fx) < 0.08: fx = 0.08 * signf(facing)

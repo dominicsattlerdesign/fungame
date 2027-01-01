@@ -4,12 +4,12 @@ import numpy as np, json, os
 from PIL import ImageDraw
 from scipy import ndimage as ni
 R=os.path.join(os.path.dirname(__file__),'..'); O=R+'/game/art/sprites/'; U=2048/1200; Q=.78   # Koordinaten unten in 1200er-Einheiten
-H=[dict(src='mika_bogen',flip=False,total=1.86,
+H=[dict(src='theo_bogen',flip=False,total=1.86,
   box=dict(head0=(5,215,302,540),head1=(303,215,597,540),head2=(598,215,893,540),head3=(894,215,1195,540),torso=(5,585,305,985),uarm=(465,620,595,793),larm=(465,620,595,980),thigh=(625,605,765,868),shin=(785,630,985,980),prop=(940,625,1195,905)),
   piv=dict(head0=(145,522),head1=(441,522),head2=(735,522),head3=(1032,522),torso=(163,905),uarm=(518,655),larm=(517,655),thigh=(695,650),shin=(858,672),prop=(1060,700)),
   sc=dict(head=1.1,torso=.92,uarm=1.0,larm=.72,thigh=.74,shin=.74,prop=.8),
   ends=dict(uarm=(528,772),thigh=(693,842),shin=965),shF=(84,712),shB=(243,705),neck=(165,640),legF=(128,925),legB=(208,925),back=(70,730),recolor=[.065,.13],cloth=['torso','uarm','larm'],hat=[.0,.52,.5]),
- dict(src='luma_bogen',flip=True,total=1.78,
+ dict(src='ida_bogen',flip=True,total=1.78,
   box=dict(head0=(5,295,300,548),head1=(303,285,597,548),head2=(600,295,892,548),head3=(896,295,1195,548),torso=(55,620,290,905),uarm=(330,655,445,872),larm=(495,650,615,898),thigh=(685,650,770,888),shin=(840,648,975,900),prop=(1005,575,1125,915)),
   piv=dict(head0=(150,532),head1=(447,530),head2=(738,530),head3=(1033,532),torso=(174,835),uarm=(392,690),larm=(557,685),thigh=(728,675),shin=(882,675),prop=(1062,800)),
   sc=dict(head=1.22,torso=1.0,uarm=.72,larm=.72,thigh=.70,shin=.70,prop=1.05),
@@ -28,7 +28,7 @@ AUGEN=[dict(marke=(180,190,340,300),augen=[(197,276,48,40),(325,276,25,36)]),dic
 def blinzeln(h,crops,parts):
     """head4 = ruhiges Gesicht (head0) mit geschlossenen Augen aus head1; der Mund bleibt unverändert"""
     a=crops['head0']; b=crops['head1']; d=AUGEN[h]; e,dx,dy=passung(a,b,d['marke'],30); print('passung',h,e,dx,dy)
-    if h==1:   # Kerbe in Lumas Hutkrempe schließen
+    if h==1:   # Kerbe in Idas Hutkrempe schließen
         big=a.resize((a.width*4,a.height*4),Image.LANCZOS); g=ImageDraw.Draw(big); q=lambda *p:[(x*4,y*4) for x,y in p]
         g.polygon(q((398,99),(411,106),(424,118),(434,132),(428,146),(405,150),(380,136),(384,112)),fill=(25,52,108,255)); g.line(q((396,97),(411,106),(424,118),(434,132),(438,142)),fill=(14,22,52,255),width=14,joint='curve')
         a=big.resize(a.size,Image.LANCZOS); crops['head0']=a

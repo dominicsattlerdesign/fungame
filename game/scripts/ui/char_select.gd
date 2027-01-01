@@ -2,7 +2,7 @@ class_name CharSelect extends WindowBase
 ## Wer spielt wen? Beide Spieler sehen ihre Figur, Gerät und Fähigkeiten.
 var go := false
 var row := Ui.hbox(36)
-const INFO := ["Entdecker mit Riesenkraft\n· schiebt und zieht Felsen\n· zerschlägt Risssteine\n· springt besonders weit\n· wirft Luma hoch", "Magierin mit Sternenstab\n· zaubert Wolkenplattformen\n· weckt Kristalle und Pflanzen\n· findet Verstecktes\n· schwebt sanft nach unten"]
+const INFO := ["Entdecker mit Riesenkraft\n· schiebt und zieht Felsen\n· zerschlägt Risssteine\n· springt besonders weit\n· wirft Ida hoch", "Magierin mit Sternenstab\n· zaubert Wolkenplattformen\n· weckt Kristalle und Pflanzen\n· findet Verstecktes\n· schwebt sanft nach unten"]
 func build():
 	title("Wer springt mit?"); box.add_child(row); fill(); var h := Ui.hbox(24); h.alignment = BoxContainer.ALIGNMENT_CENTER; box.add_child(h)
 	first = Ui.button("Los geht's!" if go else "Fertig", _ok, 340)

@@ -14,6 +14,8 @@ signal flag_changed(n: String, v: bool)
 @export var min_x := 0.0
 @export var max_x := 200.0
 @export var water_y := -5.0
+@export var versatz := PackedVector3Array()   ## eingefügte Kletterabschnitte: ab x (alt) verschoben um (y, z)
+@export var steige: Array = []                 ## Kletterwege für den automatischen Spieltest
 var players: Array[Player] = []
 var cam := CamRig.new()
 var hud: Hud
@@ -32,7 +34,7 @@ func _ready():
 	grounds = find_children("*", "Ground", true, false).filter(func(g): return g.solid); mood = find_children("*", "Mood", true, false)[0]
 	Laubdach.bauen(self); hud = Hud.new(); add_child(hud); dialog = Dialog.new(); add_child(dialog); cam.lvl = self; add_child(cam)
 	for i in 2: var p := Player.new(); add_child(p); players.append(p); p.setup(i, self)
-	cp = Game.data.checkpoint; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()
+	cp = Game.data.checkpoint if Game.data.checkpoint == 0 or Game.data.checkpoint >= 10 else Game.data.checkpoint * 10; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()
 	Game.toast.connect(hud.toast); Inp.devices_changed.connect(_devices)
 func _devices():
 	if not is_instance_valid(hud): return
@@ -44,6 +46,11 @@ func set_flag(n: String, v := true, keep := false):
 	flags[n] = v
 	if keep: Game.data.flags[level_id + "/" + n] = v
 	flag_changed.emit(n, v)
+## Obergrenze (Wasserdecke, Weltraum) wandert mit den eingefügten Höhenabschnitten mit
+func decke(x: float) -> float:
+	var q := max_y; var dx := 0.0
+	for v in versatz: if x >= v.x + dx: q += v.z; dx += v.y
+	return q
 func ground_y(x: float) -> float:
 	for g in grounds: var lx: float = x - g.global_position.x; if lx >= g.points[0].x and lx <= g.points[-1].x: return g.h(lx) + g.global_position.y
 	return -999.0
@@ -64,9 +71,17 @@ func light_pulse(pos: Vector3):
 	Fx.burst(self, pos, "p_ring", Color("8affe8"), 3, 0.7, {"size": 15.0, "v0": 0.0, "v1": 0.0, "grav": Vector3.ZERO, "s0": 0.05}); Fx.burst(self, pos, "p_spark", Color("c8fff4"), 40, 1.4, {"size": 0.3, "v0": 3.0, "v1": 9.0, "damp": 4.0, "grav": Vector3.ZERO})
 	for e in get_tree().get_nodes_in_group("reveal"): if e.global_position.distance_to(pos) < 9.5: e.reveal()
 var slow := 0.0
+var weg_t := 0.0
+## Klettert ein Kind weit voraus, holt eine Blase das andere nach oben (ohne Herzverlust)
+func _hoehe(d: float):
+	if players.size() < 2 or cut: return
+	var a := players[0]; var b := players[1]; var u := a if a.global_position.y < b.global_position.y else b; var o := u.partner()
+	var weit := a.alive() and b.alive() and absf(a.global_position.y - b.global_position.y) > 15.0 and o.is_on_floor() and u.mode == "normal" and not u.swim and not o.swim
+	weg_t = weg_t + d if weit else 0.0
+	if weg_t > 4.0: weg_t = 0.0; u.to_bubble()
 func _process(d):
 	if mood_low != "" and cam.cam: mood.blend_to(mood_low if cam.cam.global_position.y < swim_y + 0.6 else mood_top, 0.7)
-	stats.time += d; Game.data.time += d
+	stats.time += d; Game.data.time += d; _hoehe(d)
 	# Läuft das Spiel auf diesem PC dauerhaft unter 40 Bildern/s, wird die Grafikstufe einmal gesenkt (bis der Spieler sie selbst wählt)
 	if Game.settings.auto and stats.time > 6.0 and Game.settings.quality > 0 and not OS.get_cmdline_user_args().has("--fenster") and DisplayServer.get_name() != "headless":
 		slow = slow + d if Engine.get_frames_per_second() < 40 else maxf(0.0, slow - d * 2)

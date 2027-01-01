@@ -1,6 +1,6 @@
 @tool
 class_name TeamCannon extends Entity
-## Teamkanone: Luma lädt Energie (halten), Mika zielt (halten + Stick) und feuert mit Angriff, sobald sie geladen ist.
+## Teamkanone: Ida lädt Energie (halten), Theo zielt (halten + Stick) und feuert mit Angriff, sobald sie geladen ist.
 @export var targets := PackedVector2Array([Vector2(18, 4), Vector2(22, 8), Vector2(26, 2)])
 @export var flag := "kanone"
 const V := 23.0
@@ -24,7 +24,7 @@ func build():
 func start(): add_to_group("interact"); radius = 1.8; crystal = ChargeCrystal.new(); crystal.cn = self; crystal.position = Vector3(-4.2, 0, 0); add_child(crystal); if lvl.flag(flag): for t in tn: t.visible = false
 func done() -> bool: return lvl.flag(flag)
 func can_use(p, _g) -> bool: return p.hero == 0 and not done()
-func refuse(p): if p.hero == 1 and not done(): lvl.hud.hint("Luma lädt die Kanone am Kristall links. Mika zielt!", 3.0)
+func refuse(p): if p.hero == 1 and not done(): lvl.hud.hint("Ida lädt die Kanone am Kristall links. Theo zielt!", 3.0)
 func prompt(_g) -> String: return "Halten: Kanone zielen"
 func begin(_p): lvl.cam.zone = {"pos": global_position + Vector3(11, 4.5, 0), "dist": 25.0, "w": 0.8}
 func end(_p): lvl.cam.zone = {}; for d in dots: d.visible = false
@@ -32,7 +32,7 @@ func anim(_p) -> String: return "crank"
 func hold(p, d) -> bool:
 	var a := Inp.axis(p.idx); var x := a.y if absf(a.y) > absf(a.x) else -a.x; snd -= d
 	if x != 0: ang = clampf(ang + x * d * 24.0, 2.0, 78.0); if snd < 0: snd = 0.25; Snd.sfx("wheel", -14)
-	if charge < 1.0: lvl.hud.hint("Luma muss die Kanone am Kristall aufladen!", 0.6)
+	if charge < 1.0: lvl.hud.hint("Ida muss die Kanone am Kristall aufladen!", 0.6)
 	else: lvl.hud.hint("Geladen! Feuer mit %s!" % Inp.glyph(p.idx, "attack"), 0.6)
 	if Inp.just(p.idx, "attack") and charge >= 1.0 and ball == null: fire()
 	return not done()

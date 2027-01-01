@@ -1,6 +1,6 @@
 @tool
 class_name Lavaplatte extends Entity
-## Glühender Stein in der Lava: Lumas Funke kühlt ihn ab, dann kann man einige Sekunden darauf stehen.
+## Glühender Stein in der Lava: Idas Funke kühlt ihn ab, dann kann man einige Sekunden darauf stehen.
 @export var width := 2.8
 @export var zeit := 9.0
 var hit_r := 1.2
@@ -19,4 +19,4 @@ func spark(_p):
 func _physics_process(d):
 	if ed(): return
 	t -= d; var k := t > 0; b.collision_layer = 4 if k else 0; g.visible = not k or (t < 2.0 and fmod(t, 0.3) < 0.15); m.set_instance_shader_parameter("icol", Color(0.7, 0.9, 1.15) if k else Color(1.4, 0.6, 0.4))
-	if not k: for p in lvl.players: if p.alive() and not p.ride and absf(p.global_position.x - global_position.x) < width / 2 and absf(p.global_position.y - global_position.y) < 0.35: p.hurt(global_position); p.velocity.y = 11.0; lvl.hud.hint("Heiß! Luma, kühl den Stein mit einem Funken (%s) ab!" % Inp.glyph(Game.player_of(1), "attack"), 3.0)
+	if not k: for p in lvl.players: if p.alive() and not p.ride and absf(p.global_position.x - global_position.x) < width / 2 and absf(p.global_position.y - global_position.y) < 0.35: p.hurt(global_position); p.velocity.y = 11.0; lvl.hud.hint("Heiß! Ida, kühl den Stein mit einem Funken (%s) ab!" % Inp.glyph(Game.player_of(1), "attack"), 3.0)

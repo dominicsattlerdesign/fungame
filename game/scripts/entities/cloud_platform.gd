@@ -1,5 +1,5 @@
 class_name CloudPlatform extends Node3D
-## Lumas Zauberwolke: trägt beide Spieler einige Sekunden.
+## Idas Zauberwolke: trägt beide Spieler einige Sekunden.
 const LIFE := 7.0
 var t := 0.0
 var m: MeshInstance3D

@@ -1,6 +1,6 @@
 @tool
 class_name PushStone extends Entity
-## Schwerer Steinblock: Mika schiebt (dagegenlaufen) oder zieht (Interagieren halten).
+## Schwerer Steinblock: Theo schiebt (dagegenlaufen) oder zieht (Interagieren halten).
 var b: CharacterBody3D
 var v := 0.0
 var home := Vector3.ZERO
@@ -9,7 +9,7 @@ func build(): Mat.inst("pushstone", self);
 func start():
 	add_to_group("pushstone"); home = global_position; b = CharacterBody3D.new(); b.collision_layer = 1; b.collision_mask = 1; var c := CollisionShape3D.new(); var s := BoxShape3D.new(); s.size = Vector3(1.6, 1.58, 1.6); c.shape = s; c.position.y = 0.8; b.add_child(c); add_child(b); b.top_level = true; b.global_position = global_position
 func move(x: float): v = x
-func too_heavy(p): if p.emote_t <= 0: p.emote_t = 1.5; lvl.hud.hint("Uff, viel zu schwer für Luma! Mika kann schieben.", 2.0)
+func too_heavy(p): if p.emote_t <= 0: p.emote_t = 1.5; lvl.hud.hint("Uff, viel zu schwer für Ida! Theo kann schieben.", 2.0)
 func on_respawn(): if b: b.global_position = home; global_position = home
 func _physics_process(d):
 	if ed(): return

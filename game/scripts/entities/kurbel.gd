@@ -1,6 +1,6 @@
 @tool
 class_name Kurbel extends Entity
-## Schweres Rad: Mika hält die Taste. Solange es gedreht wird (und kurz danach), ist "flag" gesetzt. dauer > 0: bleibt nach so vielen Sekunden für immer an.
+## Schweres Rad: Theo hält die Taste. Solange es gedreht wird (und kurz danach), ist "flag" gesetzt. dauer > 0: bleibt nach so vielen Sekunden für immer an.
 @export var flag := "ventil"
 @export var dauer := 0.0
 @export var nach := 1.2
@@ -14,7 +14,7 @@ func build(): Mat.inst("wheel_stand", self, Vector3(0, 0, -0.9)); w = Mat.inst("
 func start(): add_to_group("interact")
 func fertig() -> bool: return dauer > 0 and lvl.flag(flag + "_fest")
 func can_use(p, _g) -> bool: return p.hero == 0 and not fertig()
-func refuse(p): if p.hero == 1 and not fertig(): lvl.hud.hint("Das Rad ist schwer. Mika kann es drehen!", 2.5)
+func refuse(p): if p.hero == 1 and not fertig(): lvl.hud.hint("Das Rad ist schwer. Theo kann es drehen!", 2.5)
 func prompt(_g) -> String: return text
 func begin(_p): on = true
 func hold(_p, _d) -> bool: return not fertig()

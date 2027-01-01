@@ -1,15 +1,15 @@
 # Gesamtkonzept
 
 ## Idee
-Ein zerbrochenes Portal wirft Mika und Luma von Welt zu Welt. In jeder Welt steckt ein Sternsplitter. Nur wer zusammenhält, kann weiterspringen.
+Ein zerbrochenes Portal wirft Theo und Ida von Welt zu Welt. In jeder Welt steckt ein Sternsplitter. Nur wer zusammenhält, kann weiterspringen.
 
 ## Figuren
-| | Mika (Entdecker) | Luma (Magierin) |
+| | Theo (Entdecker) | Ida (Magierin) |
 |---|---|---|
 | Besonders | schwer und stark, weiter Sprung | leicht, schwebt mit gehaltener Sprungtaste |
 | Fähigkeit | Bodenschlag, zerbricht Risssteine | Zauberwolke, weckt Kristalle und Pflanzen |
 | Angriff | Faustschlag, betäubt | Zauberfunken, friert ein, zerplatzt Schilde |
-| Schultertaste | Räuberleiter: wirft Luma hoch | Zauberlicht: zeigt Verstecktes |
+| Schultertaste | Räuberleiter: wirft Ida hoch | Zauberlicht: zeigt Verstecktes |
 
 Beide Spieler können jede Figur wählen. Alle Rätsel brauchen beide.
 
@@ -27,7 +27,7 @@ Beide Spieler können jede Figur wählen. Alle Rätsel brauchen beide.
 | Süßigkeitenland | Die klebrige Allee · Das Tortenschloss | Karamell härten, Wackelpudding, Superhüpfer | Pudding + Bodenschlag, Kirschkanone | Kaiserin Karies-Schreck |
 | Weltraumstation | Oben ist unten · Der einsame Putzroboter | Schwerkraft umdrehen, wenig Gewicht, Laser | Deckenplatte, Schwerefeld mit Strom versorgen | Wischbert 3000, ganz allein |
 
-Bosse laufen nach einem Muster: ausweichen, Luma öffnet den Schutz, Mika ist dran. Drei Runden, danach werden alle Freunde. Zum Schluss feiern alle im Abspann.
+Bosse laufen nach einem Muster: ausweichen, Ida öffnet den Schutz, Theo ist dran. Drei Runden, danach werden alle Freunde. Zum Schluss feiern alle im Abspann.
 
 ## Leitplanken für Kinder
 Keine Gewalt gegen Lebewesen: Kreaturen werden zu Schmetterlingen, der König war nur kitzelig. Wer scheitert, schwebt in einer Blase zum Partner zurück. Falsche Quizantworten führen zu einem Witz und einem Tipp. Der leichte Modus schaltet den Herzverlust ab, „Texte vorlesen“ nutzt die Windows-Stimme.

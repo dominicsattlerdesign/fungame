@@ -1,6 +1,6 @@
 @tool
 class_name Sprout extends Entity
-## Zauberpflanze: wächst, solange Luma sie verzaubert (Fähigkeit halten). Mika klettert an der Ranke. Mit flag bleibt sie für immer.
+## Zauberpflanze: wächst, solange Ida sie verzaubert (Fähigkeit halten). Theo klettert an der Ranke. Mit flag bleibt sie für immer.
 @export var height := 7.0
 @export var flag := ""
 var k := 0.0
@@ -13,11 +13,11 @@ func build():
 func start(): add_to_group("magic"); add_to_group("vine"); add_to_group("interact"); light(Color("9aff6a"), 1.2, 5.0, Vector3(0, 0.8, 0.8)); radius = 2.6
 func fixed() -> bool: return flag != "" and lvl.flag(flag)
 func can_use(p, g) -> bool: return g == "magic" and p.hero == 1 and not fixed()
-func refuse(p): if p.hero == 0 and k < 0.2: lvl.hud.hint("Eine Zauberpflanze! Luma kann sie wachsen lassen.", 2.5)
+func refuse(p): if p.hero == 0 and k < 0.2: lvl.hud.hint("Eine Zauberpflanze! Ida kann sie wachsen lassen.", 2.5)
 func prompt(_g) -> String: return "Halten: Pflanze wachsen lassen"
 func begin(p): holder = p
 func hold(p, _d) -> bool:
-	if lvl.partner_of(p).mode != "climb": lvl.hud.hint("Weiter halten! Mika kann jetzt an der Ranke hochklettern (nach oben drücken).", 1.0)
+	if lvl.partner_of(p).mode != "climb": lvl.hud.hint("Weiter halten! Theo kann jetzt an der Ranke hochklettern (nach oben drücken).", 1.0)
 	return not fixed()
 func end(_p): holder = null
 func anim(_p) -> String: return "channel"

@@ -1,5 +1,5 @@
 class_name Spark extends Node3D
-## Lumas Zauberfunke.
+## Idas Zauberfunke.
 var dir := 1.0
 var t := 0.0
 var owner_p: Player

@@ -28,7 +28,7 @@ func parse(t: String) -> Array:
 	for l in t.split("\n"):
 		if l.strip_edges() == "": continue
 		var n := l.get_slice("|", 0) if l.contains("|") else who; var tx := l.get_slice("|", 1) if l.contains("|") else l
-		o.append([sprite if n == who else ("hero0" if n == "Mika" else "hero1"), n, tx, voice if n == who else "talk_hero"])
+		o.append([sprite if n == who else ("hero0" if n == "Theo" else "hero1"), n, tx, voice if n == who else "talk_hero"])
 	return o
 func use(p):
 	talking = true; s.facing = signf(p.global_position.x - global_position.x) if p.global_position.x != global_position.x else 1.0; bub.visible = false; s.hit(-0.15)
@@ -42,5 +42,5 @@ func use(p):
 func _igel():
 	var need := ["glockenblume", "sonnenauge", "funkelfarn"]; var have := need.filter(func(n): return Game.data.pflanzen.has(n)).size()
 	if lvl.flag("igel_fertig"): await lvl.say(parse("Danke noch mal! Mein Stachelgarten blüht wie nie zuvor!"))
-	elif have < 3: await lvl.say(parse("Hallo ihr zwei! Ich bin Igelina. Auf meinem Rücken wächst ein Garten.\nMir fehlen noch drei Pflanzen: Mondglocke, Sonnenauge und Funkelfarn. Sie wachsen hier im Dorf.\n%s" % ("Eine versteckt sich gern. Lumas Zauberlicht findet sie bestimmt!" if have == 0 else "Ihr habt schon %d von 3. Toll!" % have)))
+	elif have < 3: await lvl.say(parse("Hallo ihr zwei! Ich bin Igelina. Auf meinem Rücken wächst ein Garten.\nMir fehlen noch drei Pflanzen: Mondglocke, Sonnenauge und Funkelfarn. Sie wachsen hier im Dorf.\n%s" % ("Eine versteckt sich gern. Idas Zauberlicht findet sie bestimmt!" if have == 0 else "Ihr habt schon %d von 3. Toll!" % have)))
 	else: await lvl.say(parse("Oh! Alle drei! Ihr seid die Allerbesten!\nHier, nehmt dieses Kostüm. Das habe ich selbst bestickt. Mit meinen eigenen Stacheln!")); lvl.set_flag("igel_fertig", true, true); Game.unlock_costume("m3"); Game.unlock_costume("l3"); Game.erfolg("blumen"); Game.add_coin(20); Fx.confetti(self, global_position + Vector3(0, 1.5, 0))

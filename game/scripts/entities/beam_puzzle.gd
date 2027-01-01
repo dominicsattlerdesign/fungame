@@ -1,6 +1,6 @@
 @tool
 class_name BeamPuzzle extends Entity
-## Lichtbrücke: Luma weckt den Strahler, Mika dreht die Spiegel, bis der Strahl den Kristall trifft -> Brücke aus Licht.
+## Lichtbrücke: Ida weckt den Strahler, Theo dreht die Spiegel, bis der Strahl den Kristall trifft -> Brücke aus Licht.
 @export var mirrors := PackedVector2Array([Vector2(8, 0)])       ## relativ, Fusspunkt
 @export var mirror_start := PackedFloat32Array([20.0])
 @export var receiver := Vector2(8, 7)
@@ -34,9 +34,9 @@ func start():
 	for i in mirrors.size(): var h := MirrorHandle.new(); h.pz = self; h.i = i; h.position = Vector3(mirrors[i].x, mirrors[i].y, 0); add_child(h); handles.append(h)
 	if lvl.flag(flag): _bridge(false)
 func can_use(p, g) -> bool: return g == "magic" and p.hero == 1 and not lvl.flag(flag) and on_t < duration - 3
-func refuse(p): if p.hero == 0 and on_t <= 0 and not lvl.flag(flag): lvl.hud.hint("Luma kann den Lichtkristall wecken. Dann drehst du die Spiegel!", 3.0)
+func refuse(p): if p.hero == 0 and on_t <= 0 and not lvl.flag(flag): lvl.hud.hint("Ida kann den Lichtkristall wecken. Dann drehst du die Spiegel!", 3.0)
 func prompt(_g) -> String: return "Lichtstrahl wecken"
-func magic(_p): on_t = duration; Snd.sfx("laser"); lvl.hud.hint("Der Strahl leuchtet! Mika, dreh jetzt den Spiegel zum goldenen Kristall!", 4.0)
+func magic(_p): on_t = duration; Snd.sfx("laser"); lvl.hud.hint("Der Strahl leuchtet! Theo, dreh jetzt den Spiegel zum goldenen Kristall!", 4.0)
 func _physics_process(d):
 	if ed(): return
 	var solved: bool = lvl.flag(flag); on_t -= d; var on := on_t > 0 or solved; orb.set_instance_shader_parameter("icol", Color("6affe8") if on else Color("8a6aff")); orb.set_instance_shader_parameter("energy", 2.5 if on else 1.0)

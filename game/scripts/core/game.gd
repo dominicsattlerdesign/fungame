@@ -20,7 +20,7 @@ const LEVELS := [
  {"id": "weltall1", "name": "Oben ist unten", "scene": "res://levels/weltall1.tscn"},
  {"id": "weltall2", "name": "Der einsame Putzroboter", "scene": "res://levels/weltall2.tscn"}]
 const WORLDS := [["wald", "Zauberwald", 0, 3], ["meer", "Unterwasserreich", 3, 2], ["dino", "Dino-Tal", 5, 2], ["wolken", "Wolkenstadt", 7, 2], ["zucker", "Süßigkeitenland", 9, 2], ["weltall", "Weltraumstation", 11, 2]]
-const HEROES := ["Mika", "Luma"]
+const HEROES := ["Theo", "Ida"]
 const COLORS := [Color("ff8a2a"), Color("9a6bff")]
 ## Kostüme: hue = Farbverschiebung, sat/val = Sättigung/Helligkeit, hut = Sprite-Name, spur = Partikelspur
 const COSTUMES := {

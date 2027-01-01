@@ -1,5 +1,5 @@
 class_name Luftblase extends Node3D
-## Lumas Zauberblase unter Wasser: füllt die Atemluft beider Figuren und steigt langsam auf.
+## Idas Zauberblase unter Wasser: füllt die Atemluft beider Figuren und steigt langsam auf.
 var t := 0.0
 var m: MeshInstance3D
 func _ready():

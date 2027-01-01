@@ -1,6 +1,6 @@
 @tool
 class_name Pudding extends Entity
-## Wackelpudding-Trampolin: federt jeden. Haut Mika mit dem Bodenschlag drauf, während Luma darauf steht, fliegt sie besonders hoch.
+## Wackelpudding-Trampolin: federt jeden. Haut Theo mit dem Bodenschlag drauf, während Ida darauf steht, fliegt sie besonders hoch.
 @export var width := 3.4
 @export var bounce := 13.5
 @export var super_ := 26.5

@@ -54,6 +54,7 @@ static func get_mat(n: String) -> Material:
 		"wolkenmeer": m = make("wolkenmeer", {"noise_t": nz})
 		"unterseite": m = make("unterseite", {"caus": tex("caustics")})
 		"schnitt": m = make("schnitt", {})
+		"schleier": m = make("schleier", {"noise_t": nz})
 		"stroemung": m = make("stroemung", {"noise_t": nz})
 		"beam": m = make("beam", {"noise_t": nz})
 		"bubble": m = make("bubble")

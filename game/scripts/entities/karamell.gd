@@ -1,6 +1,6 @@
 @tool
 class_name Karamell extends Entity
-## Klebriger Karamellboden: bremst und verhindert hohe Sprünge. Lumas Zauberlicht macht ihn für einige Sekunden hart.
+## Klebriger Karamellboden: bremst und verhindert hohe Sprünge. Idas Zauberlicht macht ihn für einige Sekunden hart.
 @export var width := 6.0
 @export var zeit := 9.0
 var m: MeshInstance3D
@@ -14,5 +14,5 @@ func _physics_process(d):
 	if t > 0: return
 	for p in lvl.players:
 		if p.alive() and p.is_on_floor() and absf(p.global_position.x - global_position.x) < width / 2 + 0.2 and absf(p.global_position.y - global_position.y) < 0.4:
-			if p.slow <= 0: Snd.sfx("schmatz", -8); lvl.hud.hint("Iiih, klebrig! Lumas Zauberlicht (%s) macht das Karamell hart." % Inp.glyph(Game.player_of(1), "bumper"), 3.0)
+			if p.slow <= 0: Snd.sfx("schmatz", -8); lvl.hud.hint("Iiih, klebrig! Idas Zauberlicht (%s) macht das Karamell hart." % Inp.glyph(Game.player_of(1), "bumper"), 3.0)
 			p.slow = 0.12

@@ -41,7 +41,7 @@ func _ready():
 	env.adjustment_enabled = true; env.adjustment_saturation = 1.12; env.adjustment_contrast = 1.08
 	linse.dof_blur_far_enabled = true; linse.dof_blur_far_distance = 34.0; linse.dof_blur_far_transition = 45.0; linse.dof_blur_amount = 0.05
 	we.environment = env; add_child(we)
-	sun.shadow_enabled = true; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; sun.directional_shadow_max_distance = 75; sun.directional_shadow_split_1 = 0.18; sun.directional_shadow_split_2 = 0.36; sun.directional_shadow_split_3 = 0.6; sun.light_angular_distance = 1.0; sun.shadow_blur = 1.0; sun.shadow_opacity = 1.0; sun.shadow_normal_bias = 1.0; sun.light_volumetric_fog_energy = 1.6; add_child(sun)
+	sun.shadow_enabled = true; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; sun.directional_shadow_max_distance = 88; sun.directional_shadow_split_1 = 0.18; sun.directional_shadow_split_2 = 0.36; sun.directional_shadow_split_3 = 0.6; sun.light_angular_distance = 1.0; sun.shadow_blur = 1.0; sun.shadow_opacity = 1.0; sun.shadow_normal_bias = 1.0; sun.light_volumetric_fog_energy = 1.6; add_child(sun)
 	fill.light_energy = 0.14; fill.light_specular = 0.0; fill.light_volumetric_fog_energy = 0.0; fill.light_color = Color("9fc4ff"); fill.rotation_degrees = Vector3(-20, 28, 0); fill.shadow_enabled = false; fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY; add_child(fill)
 	var hm := _himmel(preset); sky.set_shader_parameter("hdr_a", hm); sky.set_shader_parameter("hdr_an", 1.0 if hm else 0.0); env.adjustment_color_correction = lut(preset)
 	apply(M[preset]); if not Engine.is_editor_hint(): Game.quality_changed.connect(_q); _q()

@@ -68,19 +68,19 @@ func _ready():
 
 ## Neue Welten: jeden Stern vom Boden (oder von der Decke) darunter wirklich erreichen, erst Doppelsprung, dann Räuberleiter
 func sterne(L: Level, i: int):
-	L.cut = false; L.dialog.active = false; get_tree().call_group("reveal", "reveal"); L.set_flag("kanone", true); await fr(60); var luma := L.players[1]; var mika := L.players[0]; var sp := L.get_world_3d().direct_space_state
+	L.cut = false; L.dialog.active = false; get_tree().call_group("reveal", "reveal"); L.set_flag("kanone", true); await fr(60); var ida := L.players[1]; var theo := L.players[0]; var sp := L.get_world_3d().direct_space_state
 	for n in get_tree().get_nodes_in_group("entity").filter(func(q): return q is Collectible and q.kind == "star"):
 		var id: String = n.uid(); var z: Vector3 = n.global_position; var wie := ""
 		for v in 6:
 			if Game.taken(id): break
 			for q in get_tree().get_nodes_in_group("zone"): q.queue_free()
 			L.cut = false; L.dialog.active = false; var r := sp.intersect_ray(PhysicsRayQueryParameters3D.create(z + Vector3(0, 0.3, 0), z + Vector3(0, -9, 0), 5)); var g := 1.0
-			if z.y < L.swim_y - 1.0: luma.warp(z + Vector3(-1.5, 0, 0)); mika.warp(z + Vector3(-4, 0, 0)); await fr(3); ax(1, JOY_AXIS_LEFT_X, 0.8); await fr(40); ax(1, JOY_AXIS_LEFT_X, 0.0); wie = "schwimmend"; continue
+			if z.y < L.swim_y - 1.0: ida.warp(z + Vector3(-1.5, 0, 0)); theo.warp(z + Vector3(-4, 0, 0)); await fr(3); ax(1, JOY_AXIS_LEFT_X, 0.8); await fr(40); ax(1, JOY_AXIS_LEFT_X, 0.0); wie = "schwimmend"; continue
 			if r.is_empty(): r = sp.intersect_ray(PhysicsRayQueryParameters3D.create(z, z + Vector3(0, 9, 0), 5)); g = -1.0
 			if r.is_empty(): await fr(47); continue
-			if r.collider.get_parent() is Pudding: luma.warp(r.position + Vector3(0, 0.3, 0)); wie = "Pudding"; await _flug(luma); continue
-			var boden: Vector3 = r.position; mika.warp(boden + Vector3(-0.7, 0.05, 0)); luma.warp(boden + Vector3(0, 0.05, 0)); luma.inv = 9; mika.inv = 9
-			if g < 0: for q in [mika, luma]: q.flip(); q.global_position = boden + Vector3(0 if q == luma else -0.7, -0.05, 0)
+			if r.collider.get_parent() is Pudding: ida.warp(r.position + Vector3(0, 0.3, 0)); wie = "Pudding"; await _flug(ida); continue
+			var boden: Vector3 = r.position; theo.warp(boden + Vector3(-0.7, 0.05, 0)); ida.warp(boden + Vector3(0, 0.05, 0)); ida.inv = 9; theo.inv = 9
+			if g < 0: for q in [theo, ida]: q.flip(); q.global_position = boden + Vector3(0 if q == ida else -0.7, -0.05, 0)
 			await fr(14); wie = "Doppelsprung" if v % 2 == 0 else "Räuberleiter"
 			if v % 2 == 0: joy(1, JOY_BUTTON_A, true); await fr(22); joy(1, JOY_BUTTON_A, false); await fr(2)
 			else: joy(0, JOY_BUTTON_LEFT_SHOULDER, true); await fr(4); joy(0, JOY_BUTTON_LEFT_SHOULDER, false); await fr(28)

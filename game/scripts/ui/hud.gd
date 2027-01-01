@@ -11,6 +11,7 @@ var qz: PanelContainer
 var qz_q: Label
 var qz_n: Label
 var qz_bar: ProgressBar
+var qz_info: Label
 var qz_pic := CenterContainer.new()
 var qz_who: Label
 var boss_b: Control
@@ -33,7 +34,7 @@ func _ready():
 	Game.changed.connect(refresh)
 func _quiz_ui():
 	qz = Ui.panel(Color("fff6e2"), 40, 22); qz.visible = false; qz.position = Vector2(360, 128); qz.custom_minimum_size = Vector2(1200, 0); root.add_child(qz); var h := Ui.hbox(26); qz.add_child(h); qz_pic.custom_minimum_size = Vector2(170, 170); h.add_child(qz_pic); var v := Ui.vbox(8); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(v); var t := Ui.hbox(20); v.add_child(t); qz_who = Ui.label("", 30, Color("c4502a")); t.add_child(qz_who); qz_n = Ui.label("", 30, Color("7a6aa0")); t.add_child(qz_n)
-	qz_q = Ui.label("", 42); qz_q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; qz_q.custom_minimum_size = Vector2(920, 0); v.add_child(qz_q); qz_bar = ProgressBar.new(); qz_bar.show_percentage = false; qz_bar.custom_minimum_size = Vector2(0, 26); qz_bar.max_value = 1; qz_bar.add_theme_stylebox_override("background", Ui.box(Color("d8cdee"), 13, 4, Ui.INK, 0, 0)); qz_bar.add_theme_stylebox_override("fill", Ui.box(Color("7ae85a"), 13, 4, Ui.INK, 0, 0)); v.add_child(qz_bar)
+	qz_q = Ui.label("", 42); qz_q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; qz_q.custom_minimum_size = Vector2(920, 0); v.add_child(qz_q); qz_bar = ProgressBar.new(); qz_bar.show_percentage = false; qz_bar.custom_minimum_size = Vector2(0, 26); qz_bar.max_value = 1; qz_bar.add_theme_stylebox_override("background", Ui.box(Color("d8cdee"), 13, 4, Ui.INK, 0, 0)); qz_bar.add_theme_stylebox_override("fill", Ui.box(Color("7ae85a"), 13, 4, Ui.INK, 0, 0)); v.add_child(qz_bar); qz_info = Ui.label("", 28, Color("5a4a9a")); qz_info.custom_minimum_size = Vector2(920, 0); v.add_child(qz_info)
 	for i in 3: var sp := Ui.panel(QuizGate.COL[i].lightened(0.62), 26, 10); sp.visible = false; root.add_child(sp); var sl := Ui.label("", 36); sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; sp.add_child(sl); signs.append(sp)
 var signs: Array = []
 var sign_of: QuizGate = null
@@ -87,8 +88,12 @@ func quiz_show(q: Dictionary, who: String, n: int, m: int):
 	qz.visible = true; qz_who.text = who + " fragt:"; qz_n.text = "Frage %d von %d  ·  %s" % [n, m, q.kategorie]; qz_q.text = q.frage; qz_q.add_theme_color_override("font_color", Ui.INK); qz_bar.visible = true
 	for c in qz_pic.get_children(): c.queue_free()
 	qz_pic.add_child(Ui.tex(q.bild if q.has("bild") else ("ui_ton" if q.has("ton") else "eule"), 165)); qz.reset_size(); Ui.pop(qz)
+## Lesezeit: blauer Balken läuft ab, Knopf zum früheren Start
+func quiz_lesen(t: float, ges: float, ok: Array):
+	qz_bar.value = t / ges; qz_bar.modulate = Color(0.55, 0.85, 1.6); qz_info.visible = true; qz_info.text = "Erst lesen! Noch %d Sekunden.   Fertig gelesen?  %d: [%s]%s   %d: [%s]%s" % [ceili(t), 1, Inp.glyph(0, "interact"), " ok" if ok[0] else "", 2, Inp.glyph(1, "interact"), " ok" if ok[1] else ""]
+func quiz_los(): qz_bar.value = 0; qz_bar.modulate = Color.WHITE; qz_info.text = "Jetzt wählen! Stellt euch beide 3 Sekunden zu eurer Antwort."; Ui.pop(qz_info)
 func quiz_progress(sel: int, k: float, at: Array): qz_bar.value = k; if qz.visible and sel < 0 and (at[0] >= 0) != (at[1] >= 0) or (at[0] != at[1] and at[0] >= 0 and at[1] >= 0): hint("Entscheidet gemeinsam: Stellt euch beide zur selben Antwort!", 0.6)
-func quiz_result(ok: bool, t: String): qz_q.text = ("Richtig! " if ok else "") + t; qz_q.add_theme_color_override("font_color", Color("2a8a3a") if ok else Color("b8452a")); qz_bar.visible = false; qz_who.text = ""; qz_n.text = ""; qz.reset_size(); Ui.pop(qz)
+func quiz_result(ok: bool, t: String): qz_q.text = ("Richtig! " if ok else "") + t; qz_q.add_theme_color_override("font_color", Color("2a8a3a") if ok else Color("b8452a")); qz_bar.visible = false; qz_info.visible = false; qz_who.text = ""; qz_n.text = ""; qz.reset_size(); Ui.pop(qz)
 func quiz_hide(): qz.visible = false
 func boss(hp: int, name_ := "", bild := ""):
 	if name_ != "": boss_n.text = name_; boss_i.texture = load("res://art/sprites/%s.png" % bild); boss_b.reset_size(); boss_b.position.x = 960 - boss_b.size.x / 2

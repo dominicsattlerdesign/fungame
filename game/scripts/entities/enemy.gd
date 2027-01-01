@@ -1,6 +1,6 @@
 @tool
 class_name Enemy extends Entity
-## Freche Kreaturen: pilz (läuft), schleim (hüpft), flatter (fliegt), gross (Koop: erst Lumas Funke, dann Mikas Schlag).
+## Freche Kreaturen: pilz (läuft), schleim (hüpft), flatter (fliegt), gross (Koop: erst Idas Funke, dann Theos Schlag).
 const ART := {"pilz": ["geh", 1.25, 1.7], "schleim": ["hopp", 1.0, 2.2], "flatter": ["flieg", 1.15, 1.8], "gross": ["hopp", 2.9, 1.6], "krabbe": ["geh", 1.15, 2.4], "kugelfisch": ["flieg", 1.3, 1.5], "qualle": ["schweb", 1.7, 1.4], "raptor": ["geh", 1.7, 3.4], "ptero": ["flieg", 1.6, 2.8], "schaf": ["hopp", 1.35, 1.8], "uhrvogel": ["flieg", 1.4, 2.4], "gummi": ["hopp", 1.35, 2.0], "muffin": ["geh", 1.3, 2.1], "drohne": ["flieg", 1.35, 2.2]}
 @export_enum("pilz", "schleim", "flatter", "gross", "krabbe", "kugelfisch", "qualle", "raptor", "ptero", "schaf", "uhrvogel", "gummi", "muffin", "drohne") var kind := "pilz"
 @export var range_ := 3.0
@@ -60,7 +60,7 @@ func stomped(p):
 func smash(p):
 	if dead: return
 	if kind == "gross":
-		if not frozen: Snd.sfx("bubble"); s.hit(0.3); lvl.hud.hint("Boing! Der Riesenkerl federt alles ab. Luma muss ihn erst einfrieren!", 3.0); return
+		if not frozen: Snd.sfx("bubble"); s.hit(0.3); lvl.hud.hint("Boing! Der Riesenkerl federt alles ab. Ida muss ihn erst einfrieren!", 3.0); return
 		hp -= 1; Snd.sfx("punch"); s.flash(Color.WHITE); s.hit(0.4); lvl.cam.shake(0.3); frozen = false; ice.visible = false; stun = 0.4; Fx.burst(self, global_position + Vector3(0, 1.4, 0.8), "p_spark", Color("a0f0ff"), 24, 0.7, {"size": 0.5, "v0": 2.0, "v1": 7.0})
 		if hp <= 0: defeat()
 		else: s.create_tween().tween_property(s, "scale:y", 0.55 + 0.15 * hp, 0.2); lvl.hud.hint("Super Teamwork! Noch %d-mal." % hp, 2.0)

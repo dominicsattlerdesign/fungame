@@ -1,5 +1,5 @@
 class_name Uhrgriff extends Entity
-## Griff der Uhr: Mika stellt den kurzen Zeiger (Stunden), Luma den langen (Minuten).
+## Griff der Uhr: Theo stellt den kurzen Zeiger (Stunden), Ida den langen (Minuten).
 var uhr: Uhrraetsel
 var hero := 0
 func build():

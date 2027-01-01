@@ -1,6 +1,6 @@
 @tool
 class_name Uhrraetsel extends Entity
-## Turmuhr stellen: drei Uhrzeiten nacheinander. Kurzer Zeiger = Mika, langer Zeiger = Luma.
+## Turmuhr stellen: drei Uhrzeiten nacheinander. Kurzer Zeiger = Theo, langer Zeiger = Ida.
 @export var flag := "uhr"
 @export var zeiten: PackedStringArray = ["3:00", "7:30", "10:15"]
 const TEXT := {0: "%d Uhr", 30: "halb %d", 15: "Viertel nach %d", 45: "Viertel vor %d"}

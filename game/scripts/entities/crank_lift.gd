@@ -1,6 +1,6 @@
 @tool
 class_name CrankLift extends Entity
-## Kurbelaufzug: Mika kurbelt am Rad (Entity-Position), Luma fährt mit. Sobald "auto_flag" gesetzt ist, pendelt der Lift von allein.
+## Kurbelaufzug: Theo kurbelt am Rad (Entity-Position), Ida fährt mit. Sobald "auto_flag" gesetzt ist, pendelt der Lift von allein.
 @export var lift_offset := Vector3(5, 0, 0)
 @export var rise := 8.0
 @export var auto_flag := "lift_auto"
@@ -15,7 +15,7 @@ func build():
 	for x in [-1.75, 1.75]: var p := MeshInstance3D.new(); var cy := CylinderMesh.new(); cy.top_radius = 0.07; cy.bottom_radius = 0.07; cy.height = rise + 3.0; p.mesh = cy; p.material_override = Mat.get_mat("wood"); p.position = lift_offset + Vector3(x, (rise + 3.0) / 2 - 0.5, -1.3); add_child(p)
 func start(): add_to_group("interact"); if lvl.flag(auto_flag): k = 0.0
 func can_use(p, _g) -> bool: return p.hero == 0 and not lvl.flag(auto_flag)
-func refuse(p): if p.hero == 1 and not lvl.flag(auto_flag): lvl.hud.hint("Mika kurbelt, Luma fährt mit dem Aufzug!", 2.5)
+func refuse(p): if p.hero == 1 and not lvl.flag(auto_flag): lvl.hud.hint("Theo kurbelt, Ida fährt mit dem Aufzug!", 2.5)
 func prompt(_g) -> String: return "Halten: Kurbeln"
 func begin(_p): turning = true
 func hold(_p, _d) -> bool: return not lvl.flag(auto_flag)

@@ -1,11 +1,11 @@
 @tool
 class_name Reittier extends Entity
-## Triceratops zum Reiten: Mika lenkt und springt, Luma sitzt hinten und verschießt Funken. Rammstoß zerschlägt Felsen und Kreaturen.
+## Triceratops zum Reiten: Theo lenkt und springt, Ida sitzt hinten und verschießt Funken. Rammstoß zerschlägt Felsen und Kreaturen.
 @export var strecke := 80.0     ## so weit nach rechts geht der Ritt
 @export var flag := "ritt"
 var s: CreatureSprite
-var p: Player                   ## Mika
-var o: Player                   ## Luma
+var p: Player                   ## Theo
+var o: Player                   ## Ida
 var ziel := 0.0
 var ramm := 0.0
 var cd := 0.0
@@ -24,7 +24,7 @@ func use(q):
 	p = q if q.hero == 0 else q.partner(); o = p.partner(); if o.op: o.release()
 	if p.op: p.release()
 	p.global_position = global_position + Vector3(0, 0.1, 0); p.ride = self; p.velocity = Vector3.ZERO; o.mode = "carried"; o.collision_mask = 0; Snd.sfx("trike"); s.hit(0.3); Fx.dust(self, global_position, 14)
-	lvl.hud.hint(Zone.fill("Mika lenkt! Springen {0:jump}, Rammstoß {0:attack}. Luma schießt Funken {1:attack}."), 7.0); _seat()
+	lvl.hud.hint(Zone.fill("Theo lenkt! Springen {0:jump}, Rammstoß {0:attack}. Ida schießt Funken {1:attack}."), 7.0); _seat()
 func _seat():
 	var f := p.facing; global_position = p.global_position; s.facing = f; p.holder.position = Vector3(0.05 * f, 1.12, -0.05); o.global_position = p.global_position + Vector3(-0.75 * f, 1.02, 0); o.facing = f; o.pup.facing = f; o.pup.state = "ride"; o.pup.speed = absf(p.velocity.x) / 7.0; o.velocity = Vector3.ZERO
 func drive(q: Player, d: float):
