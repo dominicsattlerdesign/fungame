@@ -40,7 +40,6 @@ func _ready():
 				if kk == "pflanze": pl[kn] = 1
 				if kk == "fossil": fo[kn] = 1
 			if n is Npc and n.card != "": cards[n.card] = 1
-			if n is BossKing: cards["koenig"] = 1
 			if n is BossWelt: cards[BossWelt.D[n.kind].karte] = 1
 			if n is Collectible or n is Chest:
 				if names.has(n.uid()): dup = true
@@ -56,7 +55,7 @@ func _ready():
 			var a := L.players[0]; var b := L.players[1]; L.cut = false; L.dialog.active = false; await fr(30); a.mode = "normal"; await fr(10); a.hearts = 3; b.hearts = 3; a.inv = 0; b.inv = 0; a.hurt(a.global_position); print("i  herzen ", a.hearts, " ", b.hearts, " ", a.mode, " cut ", L.cut, " inv ", a.inv); t(a.hearts == 2 and b.hearts == 3, "Herzen getrennt"); a.inv = 0; a.hurt(a.global_position); a.inv = 0; a.hurt(a.global_position); t(a.mode == "bubble", "3 Treffer: Blase"); await fr(500); t(a.alive(), "Partner befreit Blase"); a.to_bubble(); b.to_bubble(); await fr(200); t(a.alive() and b.alive() and a.hearts == 3, "beide in Blase: Neustart am Kontrollpunkt")
 			Game.settings.easy = true; a.inv = 0; a.hurt(a.global_position); t(a.hearts == 3, "leichter Modus"); Game.settings.easy = false
 			var co: Collectible = get_tree().get_nodes_in_group("entity").filter(func(n): return n is Collectible and n.kind == "coin")[0]; var id := co.uid(); co.collect(a); await fr(2); var c0: int = Game.data.coins; L.set_cp(20); L.set_flag("tor1", true, true); Game.data = Game.fresh(); Game.load_game(); t(Game.data.coins == c0 and c0 > 0 and Game.taken(id) and Game.data.checkpoint == 20, "Speichern und Laden"); Game.data.flags["wald1/tor1"] = true; get_tree().change_scene_to_file(Game.LEVELS[0].scene); await fr(6); L = Level.me
-			t(absf(L.players[0].global_position.x - 128) < 2, "Start am Kontrollpunkt"); t(L.flag("tor1"), "gelöstes Rätsel bleibt gelöst"); t(not get_tree().get_nodes_in_group("entity").any(func(n): return n is Collectible and not n.is_queued_for_deletion() and n.uid() == id), "Münze bleibt gesammelt")
+			t(L.checkpoints().any(func(c): return c.index == L.cp and absf(c.global_position.x - L.players[0].global_position.x) < 2.0), "Start am Kontrollpunkt"); t(L.flag("tor1"), "gelöstes Rätsel bleibt gelöst"); t(not get_tree().get_nodes_in_group("entity").any(func(n): return n is Collectible and not n.is_queued_for_deletion() and n.uid() == id), "Münze bleibt gesammelt")
 	t(leicht.size() <= 4, "höchstens 4 Sterne und Schlüssel mit einfachem Doppelsprung: " + str(leicht))
 	t(stars == 39, "39 Sterne (%d)" % stars); t(cards.size() == Game.CARDS.size(), "alle Karten erreichbar (%s)" % str(Game.CARDS.keys().filter(func(k): return not cards.has(k)))); t(pl.size() == 5 and fo.size() == 6, "5 Pflanzen, 6 Fossilien")
 	var f := FileAccess.open(Game.SAVE, FileAccess.WRITE); f.store_string("{kaputt"); f.close(); Game.load_game(); t(Game.data.has("coins"), "defekter Spielstand führt nicht zum Absturz"); DirAccess.remove_absolute(Game.SAVE)

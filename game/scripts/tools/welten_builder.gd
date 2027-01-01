@@ -8,7 +8,6 @@ func _ready():
 func welt(w: String, id: String, title: String, music: String, mood: String, length: float, wy: float, bd := {}, lf := {}, lp := {}):
 	Welt.cur = w; begin(id, title, music, mood, length, wy, bd, lf); for k in lp: L.set(k, lp[k])
 func strom(x: float, y: float, w: float, h: float, sx: float, sy: float, p := {}): p.merge({"size": Vector2(w, h), "schub": Vector2(sx, sy)}); add(Current.new(), "Stroemung", Vector3(x, y, 0), p)
-func luft(x: float, y: float): add(Luftquelle.new(), "Luftquelle", Vector3(x, y, 0))
 func kristall(x: float, y: float, fl: String, t := "", p := {}): p.merge({"flag": fl, "done_text": t}); add(MagicCrystal.new(), "Zauberkristall", Vector3(x, y, 0), p)
 func kurbel(x: float, y: float, fl: String, p := {}): p.merge({"flag": fl}); add(Kurbel.new(), "Rad", Vector3(x, y, 0), p)
 func platte(x: float, y: float, fl: String, p := {}): p.merge({"flag": fl}); add(Plate.new(), "Platte", Vector3(x, y, 0), p)
@@ -18,7 +17,9 @@ func takt(x: float, y: float, g_: int, p := {}): p.merge({"gruppe": g_}); add(Ta
 func rad(x: float, y: float, p := {}): add(Riesenrad.new(), "Riesenrad", Vector3(x, y, 0), p)
 func pudding(x: float, y: float, p := {}): add(Pudding.new(), "Pudding", Vector3(x, y, 0), p)
 func karamell(x: float, y: float, w: float): add(Karamell.new(), "Karamell", Vector3(x, y, 0), {"width": w})
-func deck(x0: float, x1: float, y: float, h := 1.0): add(Deck.new(), "Deck", Vector3((x0 + x1) / 2, y, 0), {"size": Vector2(x1 - x0, h)}, "Boden")
+func deck(x0: float, x1: float, y: float, h := 1.0):
+	var q := _schnitt(x0, x1); if not is_nan(q): deck(x0, q, y, h); deck(q, x1, y, h); return
+	add(Deck.new(), "Deck", Vector3((x0 + x1) / 2, y, 0), {"size": Vector2(x1 - x0, h)}, "Boden")
 func feld(x: float, y: float, oben := false, need := ""): add(Schwerefeld.new(), "Schwerefeld", Vector3(x, y, 0), {"oben": oben, "need_flag": need})
 func laser(x: float, y: float, h: float, p := {}): p.merge({"hoehe": h}); add(Laser.new(), "Laser", Vector3(x, y, 0), p)
 func boss(k: String, x: float, y: float, p := {}): p.merge({"kind": k}); add(BossWelt.new(), "Boss", Vector3(x, y, 0), p)
@@ -30,17 +31,19 @@ const STERN := Color("ffb0f0")
 func meer1():
 	welt("meer", "meer1", "Das bunte Riff", "meer", "strand", 208, -60.0, {"water_y": -13.0}, {"water_y": -60.0, "butterflies": 0, "fish": 0, "birds": 5, "shafts": 22, "petals": false, "schwarm": 16, "tiefe": Vector2(-11, -1.5), "blasen": true}, {"swim_y": 0.0, "mood_top": "strand", "mood_low": "riff"})
 	# Möwenfels: eine Insel versperrt das ganze Wasser – auftauchen, hinaufklettern, oben weiter und drüben hineinspringen
-	steig(132, -10.5, 42, 0, [], {"boden": false, "wand": false}); roh = true; g([132, -10.5, 142.5, -10.5]); g([142, 0.9, 160, 1.3], {"bottom": -12.0}, 0.0)
+	riffsuche(52.0, -8, 0.5); sortieren(112.0, -10.5, 1.6, "wasser", 8)
+	ro = Vector3(_o(131.9).x, 0, 0); var r0 := ro; ro = Vector3.ZERO; steig(132, -10.5, 42, 0, [], {"boden": false, "wand": false}); ro = r0; roh = true; g([132, -10.5, 142.5, -10.5]); g([142, 0.9, 160, 1.3], {"bottom": -12.0}, 0.0)
 	g([159.5, 15.0, 163, 15.4, 169, 15.0], {"bottom": -12.0}, 1.2); g([168.5, -10.5, 174, -10.5]); g([139, 9, 143, 12.5, 150, 17, 160, 17.6, 168, 15.5], {"solid": false, "path": false, "z": -7.4, "back": 5.0, "bottom": -12.0}, 1.0); g([132, -10.5, 174, -10.5], {"solid": false, "z": -7.0}, 0.6); roh = false
 	kletterweg(141.5, 1.0, 18, 14, [["s", 4.6, 3.1], ["s", 9.6, 6.2], ["w", 5.4, 11.5], ["s", 13.0, 13.0]]); roh = true; cp(2.5, 144.0, 1.0); luft(138, -10.5); coins(145, 5.6, 3); foe("krabbe", 164.5, 15.3, 1.8); coins(170.2, 13, 1); coins(170.8, 9, 1); coins(171.0, 5, 1); prop("palme", 165, 15.3, -3.2, 1.0)
-	zone(137.5, -4, 8, "Die Felseninsel versperrt das ganze Wasser! Schwimmt nach oben und springt an der Oberfläche mit {0:jump} heraus.", {"height": 16.0, "hint_time": 9.0}); zone(165.5, 17, 5, "Was für eine Aussicht! Und jetzt: Köpfer ins tiefe Blau!", {"hint_time": 6.0}); roh = false
-	add(Meeresspiegel.new(), "Meeresspiegel", Vector3.ZERO, {"x0": -60.0, "x1": 270.0}, "Umgebung")
+	zone(137.5, -4, 8, "Die Felseninsel versperrt das ganze Wasser! Schwimmt nach oben und springt an der Oberfläche mit {0:jump} heraus.", {"height": 16.0, "hint_time": 9.0}); zone(165.5, 17, 5, "Was für eine Aussicht! Und jetzt: Köpfer ins tiefe Blau!", {"hint_time": 6.0}); roh = false; ro = Vector3.ZERO
+	arena(134.0, -10.5, 2.7, ["krabbe,krabbe", "kugelfisch,qualle", "kugelfisch,krabbe,qualle"]); labyrinth(191.5, -13.25, 3.5)
+	add(Meeresspiegel.new(), "Meeresspiegel", Vector3.ZERO, {"x0": -60.0, "x1": 460.0}, "Umgebung")
 	g([-16, 4, -4, 2, 6, 1.0, 13, 0.6, 18, -1.2, 27, -7, 40, -8, 52, -8], {"grass": 0.6}, 0.8); portal(4, 1.2, false); prop("palme", -2, 1.6, -3.6, 1.0); prop("palme", 9.5, 0.9, -4.0, 0.9); prop("amphore", 12, 0.6, -2.2, 0.8)
 	zone(9, 2, 7, "Das Meer! Springt einfach hinein."); npc("seepferd", "Kapitänin Schaumkrönchen", 25.5, -5.2, 2.0, "Ahoi, ihr Landratten! Willkommen im Unterwasserreich!\nTheo|Wir können ja unter Wasser sprechen!\nNatürlich! Aber atmen müsst ihr trotzdem. Seht ihr den blauen Balken? Das ist eure Luft.\nHolt an den Blasenquellen Luft. Oder Ida zaubert eine Luftblase.\nIda|Und wo finden wir den Sternsplitter?\nKrakovius hat ihn. Der sitzt ganz unten in der Tiefe und singt. Seit WOCHEN. Bitte, bitte macht, dass es aufhört!", {"flag": "intro", "card": "seepferd", "voice": "talk_seepferd", "auto_": true, "faces_left": true, "lines_after": "Immer der Strömung nach, ihr Leichtmatrosen!"})
 	zone(20, -2, 7, "Schwimmt in alle Richtungen! {0:jump} gibt einen kräftigen Schwimmstoß.", {"height": 14.0}); coins(15.5, 1.8, 3, 0.8); coins(18, -1.6, 3); coins(29, -5.4, 5, 1.2); foe("krabbe", 35, -8, 3.0); foe("kugelfisch", 43, -4.6, 3.0); item("karte:krabbe", 39.5, -5.4); luft(47, -8); coins(43, -2.4, 4, 0.6)
 	zone(47, -6, 6, "Eine Blasenquelle! Hier holt ihr Luft. Theo kann sich mit {0:ability} wirbelnd durchs Wasser schießen.", {"height": 10.0})
 	# Rätsel 1: Strömung unter der Insel
-	g([52, -8, 78, -8]); g([51, 1.6, 57, 2.4, 70, 2.4, 77, 1.2], {"bottom": -3.6, "path": false}, 0.0); prop("palme", 58, 2.6, -3.0, 1.0); prop("palme", 68, 2.6, -3.4, 0.8); item("star", 63.5, 9.7); coins(60, 3.4, 3); chest(66.5, 2.4, "coins:15,gem:2")
+	g([52, -8, 78, -8]); g([52, 1.6, 57, 2.4, 70, 2.4, 77, 1.2], {"bottom": -3.6, "path": false}, 0.0); prop("palme", 58, 2.6, -3.0, 1.0); prop("palme", 68, 2.6, -3.4, 0.8); item("star", 63.5, 9.7); coins(60, 3.4, 3); chest(66.5, 2.4, "coins:15,gem:2")
 	cp(1, 53, -8); kurbel(57, -8, "ventil", {"text": "Halten: Schleuse zudrehen"}); strom(66.5, -5.8, 12, 4.6, -17, 0, {"off_flag": "ventil,strom_aus"}); kristall(75, -8, "strom_aus", "Die Strömung ist aus. Theo, komm nach!"); zone(59, -6, 9, "Puh, starke Strömung! Theo hält das Rad fest ({0:interact} halten). Ida schwimmt durch und weckt den Kristall ({1:ability}).", {"until_flag": "strom_aus", "height": 6.0, "cam_dist": 18.0, "cam_pos": Vector3(5, 0, 0), "hint_time": 9.0})
 	# Muschelgarten
 	g([78, -8, 88, -10, 112, -10.5]); prop("wrack", 93, -9.4, -7.0, 1.15, {"turn": 12.0}); prop("anker", 85, -9.4, -2.4, 0.9); prop("amphore", 97, -10.2, -1.8, 0.8); foe("krabbe", 87, -10, 3.0); foe("kugelfisch", 92, -6, 3.5); luft(83, -8.8); coins(80, -5, 6, -1.5); chest(90, -10.1, "coins:20", {"hidden": true}); foe("qualle", 97, -5, 2.0)
@@ -54,9 +57,11 @@ func meer1():
 func meer2():
 	welt("meer", "meer2", "Liebeslied der Tiefe", "tief", "tiefsee", 216, -60.0, {"water_y": -3.0}, {"water_y": -60.0, "butterflies": 0, "fish": 0, "birds": 0, "shafts": 10, "petals": false, "schwarm": 12, "tiefe": Vector2(1, 11), "blasen": true, "fireflies": true}, {"swim_y": 90.0, "max_y": 15.0})
 	# Tiefseeschacht: ein Schlund führt senkrecht nach oben, Strömungen schieben mal mit und mal dagegen
-	steig(104, 0, 20, 18, [], {"boden": false, "wand": false}); roh = true; g([104, 0, 124.4, 0]); g([100, 12, 106, 19, 116, 23, 127, 22], {"solid": false, "path": false, "z": -7.4, "back": 5.0}, 0.9)
+	labyrinth(30.0, 0, 0.5); arena(64.0, 0, 1.5, ["qualle,kugelfisch", "krabbe,krabbe,qualle", "kugelfisch,kugelfisch,krabbe"])
+	var r0 := Vector3(_o(103.9).x, 0, 0); steig(104, 0, 20, 18, [], {"boden": false, "wand": false}); roh = true; ro = r0; g([104, 0, 124.4, 0]); g([100, 12, 106, 19, 116, 23, 127, 22], {"solid": false, "path": false, "z": -7.4, "back": 5.0}, 0.9)
 	g([103.5, 6.4, 109, 7.0, 114.5, 6.2], {"bottom": 4.0, "path": false}, 0.3); g([112, 13.0, 118, 13.6, 124.5, 13.0], {"bottom": 10.6, "path": false}, 0.3); strom(119.5, 5.5, 5, 9, 0, 9); strom(107, 11.5, 5, 7, 0, 9); strom(113.3, 9.0, 6, 2.6, 2.5, 0); luft(121.5, 0); luft(106.5, 6.7); foe("qualle", 113, 9.3, 1.8); foe("kugelfisch", 114, 17, 2.5); coins(119.5, 3, 1); coins(119.5, 5, 1); coins(119.5, 7, 1); coins(107, 9.6, 1); coins(107, 11.6, 1); coins(107, 13.6, 1)
-	zone(106, 3, 4, "Ein Schacht nach oben! Die Strömung hilft euch hinauf.", {"hint_time": 6.0}); L.steige.append({"x": 104.0, "ende": 124.0, "oben": 18.0, "weg": [["sw", 110.0, 2.0], ["sw", 119.5, 2.5], ["sw", 119.0, 8.6], ["sw", 110.8, 9.2], ["sw", 107.5, 10.0], ["sw", 107.5, 15.5], ["sw", 118.0, 17.0], ["sw", 124.5, 20.0]]}); roh = false
+	zone(106, 3, 4, "Ein Schacht nach oben! Die Strömung hilft euch hinauf.", {"hint_time": 6.0}); var wg := [["sw", 110.0, 2.0], ["sw", 116.0, 2.5], ["sw", 119.0, 8.6], ["sw", 110.8, 9.2], ["sw", 107.5, 10.0], ["sw", 107.5, 15.5], ["sw", 118.0, 17.0], ["sw", 124.5, 20.0]]; for q in wg: q[1] += r0.x
+	L.steige.append({"x": 104.0 + r0.x, "ende": 124.0 + r0.x, "oben": 18.0, "weg": wg}); roh = false; ro = Vector3.ZERO; riffsuche(130.0, 0, 3.3); zweiwege(160.2, 0, 3.7, "krabbe", "qualle")
 	g([-16, 3, 0, 0.3, 30, 0]); portal(4, 0.2, false); luft(9, 0)
 	npc("qualle", "Quirina Qualle", 14, 0.8, 2.2, "Oh! Besuch! Hier unten kommt sonst nie jemand vorbei.\nIda|Du leuchtest ja wunderschön!\nDanke! Hört ihr ihn singen? Das ist Krakovius. Jeden Abend singt er für die Mondfee.\nTheo|Und wer ist die Mondfee?\nEin Leuchtturm. Aber pssst, das weiß er nicht. Ich winke ihm ja immer zu, aber er schaut nie her …", {"flag": "intro", "card": "qualle", "voice": "talk_seepferd", "auto_": true, "faces_left": true, "lines_after": "Wenn ihr Krakovius seht: Sagt ihm, dass ich auch leuchte!"})
 	foe("kugelfisch", 22, 4, 3.0); coins(19, 2, 5, 1.6); foe("krabbe", 25, 0); for x in [8.0, 18.0, 27.0]: prop("anemone_c", x, 0.1, -1.9, 1.5, {"glow_color": Color("5af0ff"), "glow_range": 5.0})
@@ -75,7 +80,9 @@ func meer2():
 # ================================================================== Welt 3: Dino-Tal
 func dino1():
 	welt("dino", "dino1", "Ritt durchs Dino-Tal", "dino", "urzeit", 236, -5.0, {"vulkan": 150.0}, {"fish": 0, "birds": 4, "butterflies": 6, "petal_a": Color("d8e87a"), "petal_b": Color("ffc07a")})
-	steig(108.5, 1, 19, 15, [["s", 4.6, 3.2], ["d", 4.0, 3.2, 7.0], ["s", 9.6, 8.6], ["s", 6.0, 11.8], ["s", 13.2, 13.6]]); zone(105, 3, 4, "Eine Felswand aus der Urzeit! Der weiße Dampf pustet euch nach oben.", {"hint_time": 8.0})
+	arena(36.5, 0.3, 0.5, ["raptor,raptor", "ptero,raptor", "raptor,raptor,ptero"]); sammeltor(75.0, 1, 2.3, ["dampf", "takt", "fels"], {"foes": [["raptor", 20.0, 0]]})
+	steig(108.5, 1, 19, 15, [["s", 4.6, 3.2], ["d", 4.0, 3.2, 7.0], ["s", 9.6, 8.6], ["s", 6.0, 11.8], ["s", 13.2, 13.6]]); zone(105, 3, 4, "Eine Felswand aus der Urzeit! Der weiße Dampf pustet euch nach oben.", {"hint_time": 8.0}); sortieren(127.4, 1, 3.5, "dino")
+	parcours(215.5, 1.22, 4.5, 50, [["t", 10.0, 1.0, 0], ["t", 14.2, 2.2, 1], ["s", 19.0, 3.0], ["d", 18.4, 3.0, 6.5], ["s", 24.2, 7.4], ["m", 30.2, 6.4, Vector3(3.2, 0, 0), 5.0], ["t", 38.0, 4.6, 0], ["t", 42.0, 2.4, 1]], "Takt, Dampf und schwebende Steine! Hüpft im Rhythmus über die Schlucht.")
 	g([-16, 4, 0, 1, 12, 0.3, 30, 0.3]); portal(4, 0.8, false); prop("rippen", 24, 0.4, -4.6, 1.0, {"turn": 10.0}); prop("dino_ei", 10, 0.5, -2.2, 1.0); prop("dino_ei", 11.2, 0.4, -2.6, 0.8)
 	npc("langhals", "Oma Brontina", 18, 0.3, 5.6, "Langsam, langsam, ihr Winzlinge! Beinahe hätte ich euch für Blumen gehalten.\nTheo|Ein echter Langhals! Boah!\nBei uns rumpelt der Vulkan. Und noch lauter rumpelt der kleine Rexi. Er brüllt seit Tagen, und niemand weiß, warum.\nIda|Vielleicht hat er unseren Sternsplitter?\nBis zu ihm ist es weit. Fragt Trixi, die trägt euch. Aber passt auf die Lava auf: Sie blubbert im Takt!", {"flag": "intro", "card": "langhals", "voice": "talk_langhals", "auto_": true, "lines_after": "Hört auf den Rhythmus des Vulkans, ihr zwei!"})
 	foe("raptor", 26, 0.3, 2.6); coins(28.5, 1.8, 5, 1.3); g([34, 0.3, 40, 0.3, 52, 1]); foe("raptor", 42, 0.4, 3.0); item("karte:raptor", 38, 3.6); item("fossil:trilobit", 48.5, 1.9)
@@ -92,7 +99,8 @@ func dino1():
 	finish()
 func dino2():
 	welt("dino", "dino2", "Der Vulkan hat Rhythmus", "dino", "vulkan", 250, -5.0, {"vulkan": 95.0}, {"fish": 0, "birds": 0, "butterflies": 2, "petals": false, "funken": true, "shafts": 6})
-	steig(80, 3, 19, 16, [["t", 4.6, 3.0, 0], ["t", 9.6, 6.0, 1], ["s", 14.2, 9.0], ["t", 9.4, 12.0, 0], ["s", 13.9, 14.6]]); zone(77, 5, 4, "Der Takt geht senkrecht weiter! Hüpft im Rhythmus nach oben.", {"hint_time": 7.0}); cp(1.5, 78.5, 3)
+	zweiwege(42.0, 7, 0.5, "raptor", "ptero")
+	steig(80, 3, 19, 16, [["t", 4.6, 3.0, 0], ["t", 9.6, 6.0, 1], ["s", 14.2, 9.0], ["t", 9.4, 12.0, 0], ["s", 13.9, 14.6]]); zone(77, 5, 4, "Der Takt geht senkrecht weiter! Hüpft im Rhythmus nach oben.", {"hint_time": 7.0}); cp(1.5, 78.5, 3); waage(82.4, 3, 2.3, "raptor"); sortieren(112.3, 3, 3.3, "zahlen", 8); sammeltor(202.6, 0, 4.3, ["ranke", "takt", "licht", "dampf"], {"foes": [["raptor", 24.0, 0]]})
 	g([-16, 3, 0, 0.5, 20.5, 0]); portal(4, 0.3, false); npc("ptero", "Gleitfix", 12, 0, 1.9, "Krah! Vorsicht, hier dampft's!\nDie weißen Geysire sind nett, die pusten euch nach oben. Die roten … eher nicht so nett.\nIda|Weiß ist gut, Rot ist autsch. Verstanden!", {"flag": "intro", "card": "ptero", "voice": "talk_squirrel", "auto_": true, "faces_left": true})
 	add(Geysir.new(), "Dampf", Vector3(18.5, 0, 0), {"lava": false, "hoehe": 8.6, "periode": 4.0, "dauer": 2.4}); zone(17, 2, 5, "Stellt euch auf den weißen Geysir und lasst euch hochpusten!"); g([21, 7, 45, 7]); foe("raptor", 28, 7, 3.0); foe("raptor", 36, 7, 3.0); coins(18.5, 3, 1); coins(24, 8.2, 5); item("gem", 40, 8.4)
 	cp(1, 47.5, 3); g([45.5, 3, 80, 3]); for i in 5: add(Geysir.new(), "Geysir", Vector3(53.0 + i * 5.2, 3, 0), {"periode": 4.0, "phase": 0.5 * (i % 2), "hoehe": 5.5})
@@ -109,6 +117,7 @@ func dino2():
 
 # ================================================================== Welt 4: Wolkenstadt
 func insel(a: Array, p := {}, trees := 0.7) -> Ground:
+	var qs := _schnitt(a[0], a[-2]); if not is_nan(qs): var z := _teilen(a, qs); insel(z[0], p.duplicate(), trees); return insel(z[1], p.duplicate(), trees)
 	var lo := 1e9; for i in range(1, a.size(), 2): lo = minf(lo, a[i])
 	var d := {"bottom": lo - 4.2, "back": 4.6}; d.merge(p, true); var o := g(a, d, trees); var x: float = a[0] + 1.0
 	while x < a[-2]: prop("wolke", x, lo - 3.6 + r.randf_range(-0.6, 0.4), r.randf_range(-3.0, 1.0), r.randf_range(0.8, 1.35)); x += r.randf_range(2.6, 4.4)
@@ -117,7 +126,9 @@ const WIND := Color(1.0, 0.98, 0.94)
 func auf(x: float, y: float, w: float, h: float, v := 11.0, p := {}): p.merge({"farbe": WIND}); strom(x, y, w, h, 0, v, p)
 func wolken1():
 	welt("wolken", "wolken1", "Straßen aus Wind", "wolken", "himmel", 226, -9.0, {"water_y": -7.0, "hills": false, "wolken": true}, {"fish": 0, "birds": 9, "butterflies": 4, "petal_a": Color("ffffff"), "petal_b": Color("bfe0ff")})
-	steig(47.5, 6, 19, 15, [["s", 4.6, 3.2], ["m", 9.0, 6.2, Vector3(2.4, 0, 0), 5.0], ["w", 5.4, 11.4], ["s", 13.0, 13.4]]); zone(43.5, 8, 5, "Die Wolkentreppe! Immer höher hinauf. Wo es zu hoch ist, zaubert Ida eine Wolke ({1:ability}).", {"hint_time": 8.0})
+	sammeltor(44.6, 6, 0.5, ["fahrt", "wolke", "licht"], {"foes": [["schaf", 20.0, 0]]})
+	steig(47.5, 6, 19, 15, [["s", 4.6, 3.2], ["m", 9.0, 6.2, Vector3(2.4, 0, 0), 5.0], ["w", 5.4, 11.4], ["s", 13.0, 13.4]]); zone(46.0, 8, 3, "Die Wolkentreppe! Immer höher hinauf. Wo es zu hoch ist, zaubert Ida eine Wolke ({1:ability}).", {"hint_time": 8.0}); sortieren(83.0, 6, 2.3, "tag"); zweiwege(112.4, 11, 3.3, "schaf", "uhrvogel")
+	parcours(172.6, 17, 4.5, 52, [["s", 10.6, 1.6], ["m", 16.0, 2.6, Vector3(3.0, 0, 0), 5.0], ["s", 24.4, 4.0], ["m", 30.0, 4.4, Vector3(0, 4.6, 0), 5.5], ["s", 35.6, 9.4], ["w", 41.2, 14.4], ["s", 43.2, 8.6]], "Wolkenhüpfen! Von Insel zu Insel, immer höher. Zum höchsten Punkt braucht ihr Idas Wolke.")
 	insel([-14, 1.5, 0, 0, 18, 0]); portal(3.5, 0, false); npc("hamster", "Turbo Hamsterle", 12.5, 0, 1.3, "Hallo-hallo-hallo! Keine Zeit, keine Zeit! Ich treibe die ganze Stadt an!\nTheo|Du? Ganz allein?\nMit dem Laufrad! Aber Meister Tickotack hat alle Uhren verstellt. Jetzt weiß keiner mehr, wann Pause ist!\nIda|Wir helfen dir. Und wo geht es lang?\nDie Straßen hier sind aus WIND! Reinspringen und hochsausen! Los-los-los!", {"flag": "intro", "card": "hamster", "voice": "talk_hamster", "auto_": true, "faces_left": true, "lines_after": "Keine Pause, keine Pause! Ihr macht das toll!"})
 	zone(16.5, 2, 4, "Ein Aufwind! Springt hinein und lasst euch nach oben tragen."); auf(22, 3.5, 5.5, 13); coins(22, 3, 4, 0.0, 0.0); insel([26, 6, 47.5, 6]); foe("schaf", 32, 6, 2.5); foe("schaf", 41, 6, 2.5); item("karte:schaf", 36, 9.0); coins(28, 7.2, 4)
 	insel([47.5, 6, 78, 6], {}, 0.4); cp(1, 49.5, 6); strom(64, 8.2, 23, 5.5, -11.5, 0, {"boe": 5.4, "schatten": true, "farbe": WIND}); zone(51, 8, 6, "Hui, Gegenwind! Theo ist schwer und stemmt sich dagegen. Ida bleibt dicht HINTER Theo im Windschatten!", {"hint_time": 8.0}); coins(56, 7.2, 8, 0.0, 2.2); item("star", 39, 13.6)
@@ -129,7 +140,8 @@ func wolken1():
 	finish()
 func wolken2():
 	welt("wolken", "wolken2", "Der große Uhrturm", "wolken", "himmelabend", 250, -9.0, {"water_y": -7.0, "hills": false, "wolken": true}, {"fish": 0, "birds": 5, "butterflies": 0, "petal_a": Color("ffe0c0"), "petal_b": Color("ffffff")})
-	steig(80, 13, 20, 19, [["s", 4.6, 3.2], ["m", 9.4, 3.6, Vector3(0, 5.6, 0), 6.0], ["s", 14.4, 10.0], ["w", 8.6, 15.3], ["s", 14.4, 17.4]]); zone(81, 15, 8, "Das Treppenhaus im Uhrturm ist kaputt. Dann eben über Aufzug, Vorsprünge und Wolken!", {"hint_time": 7.0}); cp(1.5, 79.0, 13)
+	arena(53.4, 13, 1.2, ["schaf,schaf", "uhrvogel,uhrvogel", "schaf,uhrvogel,schaf"])
+	steig(80, 13, 20, 19, [["s", 4.6, 3.2], ["m", 9.4, 3.6, Vector3(0, 5.6, 0), 6.0], ["s", 14.4, 10.0], ["w", 8.6, 15.3], ["s", 14.4, 17.4]]); zone(81, 15, 8, "Das Treppenhaus im Uhrturm ist kaputt. Dann eben über Aufzug, Vorsprünge und Wolken!", {"hint_time": 7.0}); cp(1.5, 79.0, 13); waage(83.6, 13, 2.3, "schaf"); sortieren(105.2, 22, 3.3, "himmel", 8); sammeltor(199.4, 10, 4.3, ["wolke", "takt", "leiter"], {"foes": [["uhrvogel", 22.0, 2.4]]})
 	insel([-14, 1.5, 0, 0, 22, 0]); portal(3.5, 0, false); npc("hamster", "Turbo Hamsterle", 12, 0, 1.3, "Da-da-da oben! Im großen Uhrturm wohnt Meister Tickotack!\nEr hat vergessen, welcher Tag ist. Und welche Uhrzeit. Und wo der Turm ist. Dabei WOHNT er darin!\nTheo|Dann nichts wie hoch!", {"flag": "intro", "voice": "talk_hamster", "auto_": true, "faces_left": true}); foe("uhrvogel", 18, 3.6, 2.0)
 	rad(28.6, 3.6, {"tempo": -0.42}); mover("cloudplat", 35.4, 7.4, 3.2); rad(42.6, 10.6, {"tempo": -0.42}); zone(22, 2, 5, "Riesige Zahnräder! Springt auf eine Gondel und oben wieder ab."); coins(34.4, 8.8, 3); insel([49.5, 13, 64, 13]); item("star", 35.4, 14.8)
 	cp(1, 51.5, 13); foe("schaf", 57, 13, 2.5); for i in 4: takt(66.6 + i * 3.6, 13.2, i % 2, {"farbe": Color("6ad8ff")})
@@ -143,7 +155,9 @@ func wolken2():
 # ================================================================== Welt 5: Süßigkeitenland
 func zucker1():
 	welt("zucker", "zucker1", "Die klebrige Allee", "zucker", "zucker", 232, -5.0, {}, {"fish": 0, "birds": 4, "butterflies": 8, "petal_a": Color("ff9ac8"), "petal_b": Color("fff0a0"), "petal_tex": "p_star"})
-	steig(169.5, 3, 19, 15, [["s", 4.6, 3.2], ["p", 9.8, 4.2, 18.0], ["s", 14.4, 9.6], ["s", 9.4, 12.2], ["s", 14.0, 14.0]]); zone(167, 5, 4, "Eine Torte mit vielen Stockwerken! Der Wackelpudding hilft beim Klettern.", {"hint_time": 7.0})
+	sammeltor(30.6, 3.7, 0.5, ["pilz", "fels", "treppe"], {"foes": [["gummi", 20.0, 0]]}); sortieren(78.2, 17.5, 2.3, "zahn", 8)
+	steig(169.5, 3, 19, 15, [["s", 4.6, 3.2], ["p", 9.8, 4.2, 18.0], ["s", 14.4, 9.6], ["s", 9.4, 12.2], ["s", 14.0, 14.0]]); zone(167, 5, 4, "Eine Torte mit vielen Stockwerken! Der Wackelpudding hilft beim Klettern.", {"hint_time": 7.0}); zweiwege(171.9, 3, 3.3, "muffin", "gummi")
+	parcours(201.2, 3, 3.7, 52, [["p", 9.8, 0.4, 17.0], ["s", 14.6, 5.2], ["m", 20.4, 5.4, Vector3(3.2, 0, 0), 5.0], ["s", 28.6, 7.0], ["p", 33.6, 4.6, 18.0], ["s", 38.4, 9.8], ["s", 43.4, 5.2, 3.6]], "Puddingsprünge über die Sahneschlucht! Schwung holen und hoch hinaus!")
 	g([-16, 3, 0, 0.5, 27, 0]); portal(4, 0.3, false); prop("kuchenhaus", 9, 0.2, -5.0, 0.85, {"turn": 0.0}); npc("lebkuchen", "Meister Zimtbart", 13.5, 0, 1.8, "Herzlich willkommen im Süßigkeitenland! Aber bitte nichts anknabbern. Vor allem nicht mich.\nTheo|Alles ist aus Kuchen! Sogar der Boden!\nFrüher war es hier schöner. Aber Kaiserin Karies-Schreck hat Obst verboten. Und Zähneputzen! Jetzt haben alle Bauchweh.\nIda|Das müssen wir ihr ausreden!\nVorsicht: Das Karamell auf dem Weg klebt fürchterlich. Und der Pudding wackelt!", {"flag": "intro", "card": "lebkuchen", "voice": "talk_lebkuchen", "auto_": true, "faces_left": true, "lines_after": "Karamell mag kein Zauberlicht. Dann wird es hart wie Bonbon!"})
 	karamell(23, 0, 8.0); zone(21, 2, 6, "Klebriges Karamell! Hier kommt keiner hoch. Idas Zauberlicht ({1:bumper}) macht es für kurze Zeit hart.", {"hint_time": 7.0}); g([27, 3.7, 46, 3.7]); foe("gummi", 33, 3.7, 2.5); foe("muffin", 41, 3.7, 3.0); item("karte:gummi", 30, 7.0); coins(35, 5, 5); item("star", 38, 11.3)
 	pudding(48.6, 3.4, {"bounce": 18.0}); zone(45, 5, 4, "Wackelpudding federt!"); g([51.2, 8, 71, 8]); coins(48.6, 6, 3, 0.0, 0.0); cp(1, 53.5, 8); foe("muffin", 57, 8, 2.0); pudding(64, 8.5, {"width": 3.0, "farbe": Color("7ae8ff")}); g([71, 17.5, 104, 17.5, 134, 6, 146, 6]); mover("lift", 68.4, 8.3, 3.0, {"travel": Vector3(0, 9.3, 0), "period": 9.0, "need_flag": "aufzug"}); kristall(74, 17.5, "aufzug", "Der Aufzug fährt! Theo, steig ein."); zone(62, 10, 7, "Superhüpfer: Ida hüpft auf dem Pudding. Theo macht daneben einen Bodenschlag ({0:ability}). Schwupp!", {"until_flag": "aufzug", "cam_dist": 21.0, "cam_pos": Vector3(3, 3.4, 0), "hint_time": 9.0})
@@ -154,7 +168,8 @@ func zucker1():
 	finish()
 func zucker2():
 	welt("zucker", "zucker2", "Das Tortenschloss", "zucker", "zuckerabend", 224, -5.0, {}, {"fish": 0, "birds": 0, "butterflies": 4, "petal_a": Color("ff9ac8"), "petal_b": Color("c8a0ff"), "petal_tex": "p_star", "fireflies": true})
-	steig(150, 10.4, 20, 25, [["s", 4.6, 3.2], ["s", 9.8, 6.3], ["b", 4.8, 13.0, 4.2, 14.8], ["s", 9.6, 16.2], ["w", 5.6, 21.5], ["s", 13.5, 23.6]]); zone(147.5, 12, 5, "Das Tortenschloss! Viele Stockwerke bis zur Kaiserin. Nur zusammen kommt ihr hinauf!", {"hint_time": 8.0}); cp(3.5, 148.6, 10.4)
+	arena(50.6, 2, 1.3, ["gummi,muffin", "muffin,muffin,gummi", "gross,gummi"], "gummi"); sammeltor(85.8, 2, 2.3, ["leiter", "fahrt", "licht"], {"foes": [["muffin", 24.0, 0]]}); waage(127.0, 10.4, 3.2, "gummi")
+	steig(150, 10.4, 20, 25, [["s", 4.6, 3.2], ["s", 9.8, 6.3], ["b", 4.8, 13.0, 4.2, 14.8], ["s", 9.6, 16.2], ["w", 5.6, 21.5], ["s", 13.5, 23.6]]); zone(147.5, 12, 5, "Das Tortenschloss! Viele Stockwerke bis zur Kaiserin. Nur zusammen kommt ihr hinauf!", {"hint_time": 8.0}); cp(3.5, 148.6, 10.4); zweiwege(158.4, 10.4, 4.3, "gummi", "gummi")
 	g([-16, 3, 0, 0.5, 30, 0]); portal(4, 0.3, false); for x in [9.5, 22.0]: prop("kuchenhaus", x, 0.2, -5.0, 0.9, {"turn": 0.0})
 	npc("lebkuchen", "Meister Zimtbart", 14, 0, 1.8, "Seht ihr das Schloss dort hinten? Zwölf Stockwerke Torte!\nDie Kaiserin sitzt ganz oben und tut so, als hätte sie kein Bauchweh.\nIda|Dann bringen wir ihr das Zähneputzen bei!", {"flag": "intro", "voice": "talk_lebkuchen", "auto_": true, "faces_left": true}); foe("gummi", 21, 0, 2.5); foe("muffin", 27, 0, 2.0)
 	mover("cloudplat", 33, 0.6, 3.2, {"travel": Vector3(3.6, 0, 0), "period": 6.0}); mover("cloudplat", 43.5, 1.4, 3.2, {"travel": Vector3(-2.4, 0, 0), "period": 5.0}); coins(33, 2.2, 8, 0.6, 1.4); g([47, 2, 66, 2]); cp(1, 49, 2)
@@ -174,7 +189,8 @@ const SPACE_BD := {"water_y": -14.0, "planeten": true}
 const SPACE_LF := {"fish": 0, "birds": 0, "butterflies": 0, "petals": false, "shafts": 0, "fireflies": true, "water_y": -14.0}
 func weltall1():
 	welt("weltall", "weltall1", "Oben ist unten", "weltall", "weltall", 222, -10.0, SPACE_BD.duplicate(), SPACE_LF.duplicate(), {"grav": 0.72, "max_y": 24.0})
-	steig(119, 0, 18, 17, [["s", 4.6, 4.6], ["m", 9.4, 9.0, Vector3(3.0, 0, 0), 5.0], ["w", 4.6, 15.0], ["s", 11.8, 16.2]]); cp(2.5, 117.8, 0); zone(117.2, 2, 3, "Der Schacht nach draußen! Mit wenig Schwerkraft springt ihr riesig hoch.", {"hint_time": 7.0})
+	sortieren(20.8, 0, 0.5, "himmel"); sammeltor(66.0, 0, 1.3, ["fahrt", "leiter", "takt"], {"foes": [["drohne", 24.0, 2.4]]}); arena(97.5, 0, 2.3, ["drohne,drohne", "drohne,drohne,drohne"])
+	steig(119, 0, 18, 17, [["s", 4.6, 4.6], ["m", 9.4, 9.0, Vector3(3.0, 0, 0), 5.0], ["w", 4.6, 15.0], ["s", 11.8, 16.2]]); cp(2.5, 117.8, 0); zone(117.2, 2, 3, "Der Schacht nach draußen! Mit wenig Schwerkraft springt ihr riesig hoch.", {"hint_time": 7.0}); zweiwege(197.5, 0, 3.5, "drohne", "drohne")
 	g([-16, 2, 0, 0, 33, 0]); portal(4, 0, false); npc("alien", "Blubb", 12, 0, 1.8, "Blubb!\nTheo|Äh … hallo?\nBlubb blubb. BLUBB!\nIda|Ich glaube, das heißt: Schön, euch zu sehen!\nBlubb.", {"flag": "intro", "card": "alien", "voice": "talk_alien", "auto_": true, "faces_left": true, "lines_after": "Blubb! (Er winkt mit allen drei Armen.)"})
 	npc("mondmaus", "Astromaus Selene", 19, 0, 1.6, "Er sagt: Vorsicht, in der Station spinnt die Schwerkraft! Tretet auf ein Pfeilfeld, und OBEN ist UNTEN.\nTheo|Wir laufen an der Decke? Wie cool ist das denn!\nUnd ganz hinten putzt ein Roboter. Der ist so allein, dass er mit seinem Eimer redet.", {"card": "mondmaus", "voice": "talk_maus", "faces_left": true, "flag": "maus"}); coins(23, 1.2, 5, 1.4); foe("drohne", 28, 2.4, 2.5); zone(23, 2, 5, "Hier seid ihr federleicht! Eure Sprünge gehen viel höher.")
 	# Flip-Einführung
@@ -189,7 +205,9 @@ func weltall1():
 	finish()
 func weltall2():
 	welt("weltall", "weltall2", "Der einsame Putzroboter", "weltall", "nebel", 206, -10.0, SPACE_BD.duplicate(), SPACE_LF.duplicate(), {"grav": 0.72, "max_y": 24.0})
-	steig(69.4, 0, 18, 18, [["s", 4.6, 4.6], ["s", 10.0, 9.4], ["w", 4.6, 16.4], ["s", 11.2, 17.0]]); zone(68.5, 2, 2, "Hoch hinauf ins Wartungsdeck!", {"hint_time": 5.0})
+	zweiwege(40.8, 0, 1.3, "drohne", "drohne")
+	steig(69.4, 0, 18, 18, [["s", 4.6, 4.6], ["s", 10.0, 9.4], ["w", 4.6, 16.4], ["s", 11.2, 17.0]]); zone(68.5, 2, 2, "Hoch hinauf ins Wartungsdeck!", {"hint_time": 5.0}); sammeltor(75.2, 0, 2.3, ["wolke", "licht", "treppe"], {"foes": [["drohne", 20.0, 2.4]]}); arena(126.0, 0, 3.3, ["drohne,drohne", "drohne,drohne", "drohne,drohne,drohne"])
+	parcours(136.8, 0, 3.7, 52, [["m", 10.0, 1.4, Vector3(3.4, 0, 0), 5.0], ["s", 18.4, 4.0], ["t", 24.0, 6.4, 0], ["t", 29.4, 6.4, 1], ["s", 35.0, 9.6], ["m", 41.0, 5.6, Vector3(3.0, 0, 0), 5.0]], "Ein letzter Spaziergang im All. Weite Sprünge, und kurz warten, wenn Platten blinken!")
 	deck(-14, 42, 0); portal(4, 0, false); all_deko(7, 40); npc("mondmaus", "Astromaus Selene", 12, 0, 1.6, "Psst! Hört ihr das Wischen? Wisch, wisch, wisch. Tag und Nacht.\nDas ist Wischbert 3000. Alle sind weggeflogen, und niemand hat ihm Bescheid gesagt.\nIda|Das ist aber traurig.\nEr hat den letzten Sternsplitter. Seid nett zu ihm, ja?", {"flag": "intro", "voice": "talk_maus", "auto_": true, "faces_left": true}); foe("drohne", 18, 2.4, 2.5)
 	deck(20, 42, 8); kurbel(23.5, 0, "strom", {"text": "Halten: Strom abdrehen"}); for x in [28.0, 31.0]: laser(x, 0, 7, {"periode": 0.0, "off_flag": "strom,strom_aus"})
 	kristall(36, 0, "strom_aus", "Die Laser sind aus. Weiter geht's!"); zone(24, 2, 8, "Theo dreht den Strom ab ({0:interact} halten). Ida läuft durch und weckt den Kristall ({1:ability}).", {"until_flag": "strom_aus", "hint_time": 8.0})

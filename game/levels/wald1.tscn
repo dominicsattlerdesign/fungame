@@ -1,1265 +1,420 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=28 format=3]
 
-[ext_resource type="Script" path="res://scripts/core/level.gd" id="1_jj6hi"]
-[ext_resource type="Script" path="res://scripts/world/mood.gd" id="2_ogtej"]
-[ext_resource type="Script" path="res://scripts/world/backdrop.gd" id="3_2xyfq"]
-[ext_resource type="Script" path="res://scripts/world/life.gd" id="4_ken5m"]
-[ext_resource type="Script" path="res://scripts/world/ground.gd" id="5_idnxj"]
-[ext_resource type="Script" path="res://scripts/entities/prop.gd" id="6_mrdgb"]
-[ext_resource type="Script" path="res://scripts/entities/waterfall.gd" id="7_5svp0"]
-[ext_resource type="Script" path="res://scripts/entities/sims.gd" id="8_qwqis"]
-[ext_resource type="Script" path="res://scripts/entities/ranke.gd" id="9_ueqfw"]
-[ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="10_3ub5o"]
-[ext_resource type="Script" path="res://scripts/entities/zone.gd" id="11_d2poo"]
-[ext_resource type="Script" path="res://scripts/entities/portal.gd" id="12_4qo2c"]
-[ext_resource type="Script" path="res://scripts/entities/npc.gd" id="13_vputs"]
-[ext_resource type="Script" path="res://scripts/entities/enemy.gd" id="14_u0tky"]
-[ext_resource type="Script" path="res://scripts/entities/push_stone.gd" id="15_xeuay"]
-[ext_resource type="Script" path="res://scripts/entities/plate.gd" id="16_48jmq"]
-[ext_resource type="Script" path="res://scripts/entities/gate.gd" id="17_ek24h"]
-[ext_resource type="Script" path="res://scripts/entities/magic_crystal.gd" id="18_asybi"]
-[ext_resource type="Script" path="res://scripts/entities/cracked.gd" id="19_p3tnd"]
-[ext_resource type="Script" path="res://scripts/entities/mover.gd" id="20_pabnv"]
-[ext_resource type="Script" path="res://scripts/entities/chest.gd" id="21_2ywlx"]
-[ext_resource type="Script" path="res://scripts/entities/quiz_gate.gd" id="22_cnwje"]
-[ext_resource type="Script" path="res://scripts/entities/beam_puzzle.gd" id="23_31w4b"]
-[ext_resource type="Script" path="res://scripts/entities/collectible.gd" id="24_gjf2k"]
+[ext_resource type="Script" path="res://scripts/core/level.gd" id="1_ken5m"]
+[ext_resource type="Script" path="res://scripts/world/mood.gd" id="2_idnxj"]
+[ext_resource type="Script" path="res://scripts/world/backdrop.gd" id="3_mrdgb"]
+[ext_resource type="Script" path="res://scripts/world/life.gd" id="4_5svp0"]
+[ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="5_qwqis"]
+[ext_resource type="Script" path="res://scripts/entities/scherbe.gd" id="6_ueqfw"]
+[ext_resource type="Script" path="res://scripts/entities/sims.gd" id="7_3ub5o"]
+[ext_resource type="Script" path="res://scripts/entities/gate.gd" id="8_d2poo"]
+[ext_resource type="Script" path="res://scripts/entities/enemy.gd" id="9_4qo2c"]
+[ext_resource type="Script" path="res://scripts/entities/zone.gd" id="10_vputs"]
+[ext_resource type="Script" path="res://scripts/entities/lever.gd" id="11_u0tky"]
+[ext_resource type="Script" path="res://scripts/entities/magic_crystal.gd" id="12_xeuay"]
+[ext_resource type="Script" path="res://scripts/entities/chest.gd" id="13_48jmq"]
+[ext_resource type="Script" path="res://scripts/entities/arena.gd" id="14_ek24h"]
+[ext_resource type="Script" path="res://scripts/entities/ranke.gd" id="15_asybi"]
+[ext_resource type="Script" path="res://scripts/entities/mover.gd" id="16_p3tnd"]
+[ext_resource type="Script" path="res://scripts/entities/portal.gd" id="17_pabnv"]
+[ext_resource type="Script" path="res://scripts/entities/npc.gd" id="18_2ywlx"]
+[ext_resource type="Script" path="res://scripts/entities/push_stone.gd" id="19_cnwje"]
+[ext_resource type="Script" path="res://scripts/entities/plate.gd" id="20_31w4b"]
+[ext_resource type="Script" path="res://scripts/entities/cracked.gd" id="21_gjf2k"]
+[ext_resource type="Script" path="res://scripts/entities/quiz_gate.gd" id="22_a4kdi"]
+[ext_resource type="Script" path="res://scripts/entities/beam_puzzle.gd" id="23_bun56"]
+[ext_resource type="Script" path="res://scripts/world/ground.gd" id="24_rk56c"]
+[ext_resource type="Script" path="res://scripts/entities/prop.gd" id="25_1nfq3"]
+[ext_resource type="Script" path="res://scripts/entities/waterfall.gd" id="26_xe21b"]
+[ext_resource type="Script" path="res://scripts/entities/collectible.gd" id="27_weqe4"]
 
 [node name="Wald 1" type="Node3D"]
-script = ExtResource("1_jj6hi")
+script = ExtResource("1_ken5m")
 title = "Die Lichtung am Portal"
-max_x = 218.0
-versatz = PackedVector3Array(151.5, 18, 15.5)
+max_x = 396.1
+versatz = PackedVector3Array(51.6, 45.1, 0, 87.2, 48, 0, 135.6, 34, 0, 151.5, 18, 15.5, 186.5, 51, 0)
+strecken = [{
+"art": "sammeln",
+"ende": 96.69999847412109,
+"x": 51.6,
+"y": 0.6,
+"zweige": [{
+"art": "treppe",
+"flag": "scherbe1_0",
+"weg": [["s", 58.699998474121095, 3.800000023841858, null, "Absatz1"], ["s", 64.1, 7.000000023841858, null, "Absatz2"]],
+"x": 64.1,
+"y": 7.000000023841858
+}, {
+"art": "licht",
+"flag": "scherbe1_1",
+"weg": [["s", 72.89999847412109, 3.800000023841858, null, "Absatz3"]],
+"x": 72.89999847412109,
+"y": 3.800000023841858
+}, {
+"art": "leiter",
+"flag": "scherbe1_2",
+"weg": [["l", 82.8999984741211, 7.300000023841858, null, "Absatz4"]],
+"x": 82.8999984741211,
+"y": 7.300000023841858
+}]
+}, {
+"art": "wege",
+"ende": 180.3,
+"n": "wege2_",
+"oben": 11.999999904632569,
+"x": 132.3,
+"y": 5.6
+}, {
+"art": "arena",
+"ende": 262.6999969482422,
+"flag": "arena3",
+"nr_name": "Arena1",
+"x": 228.7,
+"y": 0.4
+}, {
+"art": "lauf",
+"ende": 382.6,
+"weg": [["s", 342.1, 17.299999618530272, null, "Absatz12"], ["p", 346.8000061035156, 16.299999618530272, 17.0, ""], ["s", 351.40000610351564, 21.099999618530273, null, "Absatz13"], ["m", 357.0000061035156, 21.299999618530272, 5.0, "Kletterplattform1"], ["s", 363.8000061035156, 22.099999618530273, null, "Absatz14"], ["w", 369.20000610351565, 27.299999618530272, null, "Absatz15"], ["s", 374.0000061035156, 21.299999618530272, 3.6, "Absatz16"]],
+"x": 331.6,
+"y": 15.9
+}]
 steige = [{
-"ende": 169.5,
+"ende": 296.5999984741211,
 "oben": 15.9,
-"weg": [["s", 156.0, 3.6, null, "Absatz1"], ["s", 161.3, 6.800000000000001, null, "Absatz2"], ["r", 160.8, 6.800000000000001, 5.2, ""], ["s", 157.8, 11.8, null, "Absatz3"], ["s", 164.3, 14.3, null, "Absatz4"]],
-"x": 151.5
+"weg": [["s", 283.0999984741211, 3.6, null, "Absatz8"], ["s", 288.3999984741211, 6.800000000000001, null, "Absatz9"], ["r", 287.8999984741211, 6.800000000000001, 5.2, ""], ["s", 284.8999984741211, 11.8, null, "Absatz10"], ["s", 291.3999984741211, 14.3, null, "Absatz11"]],
+"x": 278.5999984741211
 }]
 
 [node name="Umgebung" type="Node3D" parent="."]
 
 [node name="Stimmung1" type="Node3D" parent="Umgebung"]
-script = ExtResource("2_ogtej")
+script = ExtResource("2_idnxj")
 preset = "morgen"
 
 [node name="Hintergrund1" type="Node3D" parent="Umgebung"]
-script = ExtResource("3_2xyfq")
-length = 218.0
+script = ExtResource("3_mrdgb")
+length = 396.1
 seed_ = 28
 species = PackedStringArray()
 
 [node name="Leben1" type="Node3D" parent="Umgebung"]
-script = ExtResource("4_ken5m")
-length = 218.0
-
-[node name="Boden" type="Node3D" parent="."]
-
-[node name="Boden1" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.5, 0, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 0.4, 18.4, 0.4)
-seed_ = 154
-
-[node name="Boden2" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.5, 0, -7.4)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 8.925, 5, 13.8, 12.1, 18.1, 25, 18.5, 31, 17.4)
-back = 5.0
-solid = false
-path = false
-seed_ = 150
-
-[node name="Boden3" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 3, 10, 2.2, 20, 0.4, 24, 0, 44, 0)
-seed_ = -11
-
-[node name="Boden4" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -8.5)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 9, 18, 8, 26, 7)
-back = 5.0
-solid = false
-path = false
-seed_ = -17
-
-[node name="Boden5" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -9)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 7, 14, 8.5)
-back = 5.0
-solid = false
-path = false
-seed_ = 15
-
-[node name="Boden6" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 0, 9, 0.6, 25, 0.6)
-seed_ = 38
-
-[node name="Boden7" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 5.6, 32, 5.6, 44, -2.6)
-bottom = -11.599999904632568
-seed_ = 63
-
-[node name="Boden8" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -9.5)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 4, 8, 5.5)
-back = 5.0
-solid = false
-path = false
-seed_ = 107
-
-[node name="Boden9" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117, 0, -9.5)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 5.6, 11, 4)
-back = 5.0
-solid = false
-path = false
-seed_ = 120
-
-[node name="Boden10" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 0, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 0, 7, 0.4, 25.5, 0.4)
-seed_ = 129
-
-[node name="Boden11" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.5, 15.5, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 0.4, 14.5, 0.4)
-bottom = -24.5
-seed_ = 154
-
-[node name="Boden12" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 15.5, -8.2)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 3.4, 10.8, 3.4)
-bottom = -24.5
-back = 5.0
-solid = false
-path = false
-seed_ = 163
-
-[node name="Boden13" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.2, 15.5, -8.2)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 3.4, 22.8, 7)
-bottom = -24.5
-back = 5.0
-solid = false
-path = false
-seed_ = 180
-
-[node name="Boden14" type="Node3D" parent="Boden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 15.5, 0)
-script = ExtResource("5_idnxj")
-points = PackedVector2Array(0, 0.4, 10, 0.4, 32, 3)
-bottom = -24.5
-seed_ = 185
-
-[node name="Deko" type="Node3D" parent="."]
-
-[node name="Deko1" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 11.144176, -12.891592)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.72521114
-turn = 109.60034
-
-[node name="Deko2" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.28925, 16.31234, -12.07571)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.72222084
-turn = 232.02039
-
-[node name="Deko3" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.0123, 19.033133, -12.276887)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.8532529
-turn = 108.57265
-
-[node name="Deko4" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.34633, 19.246946, -11.977336)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.9498964
-turn = 80.75612
-
-[node name="Deko5" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.31828, 19.282959, -12.679492)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.84477067
-turn = 184.06125
-
-[node name="Deko6" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.5, 9.786201, -10.558293)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.89307845
-turn = 20.882908
-
-[node name="Deko7" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.3031, 12.844953, -10.37626)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 0.6473201
-turn = 188.79214
-
-[node name="Deko8" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.26479, 14.777456, -10.699932)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.95912355
-turn = 47.080917
-
-[node name="Deko9" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.73375, 17.158043, -9.8115)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.7339336
-turn = 350.14246
-
-[node name="Deko10" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.86295, 18.207024, -9.781649)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.6853235
-turn = 133.85475
-
-[node name="Deko11" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.32573, 18.39621, -10.383709)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.6921931
-turn = 313.77652
-
-[node name="Deko12" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172.71596, 18.522804, -10.445164)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.7267399
-turn = 192.93324
-
-[node name="Wasserfall1" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.5, 17.7, -4.35)
-script = ExtResource("7_5svp0")
-width = 3.4
-height = 17.7
-
-[node name="Deko13" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3.80499, -5.300981)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.7611167
-turn = 104.797554
-
-[node name="Deko14" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5693316, 3.367157, -4.720777)
-script = ExtResource("6_mrdgb")
-size = 0.89398426
-turn = 326.60837
-
-[node name="Deko15" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1581206, 2.8282547, -4.9751687)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.8207587
-turn = 144.24658
-
-[node name="Deko16" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6920018, 1.6552224, -5.1540794)
-script = ExtResource("6_mrdgb")
-size = 0.7480302
-turn = 149.0562
-
-[node name="Deko17" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4978895, 1.042038, -4.532801)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.8021336
-turn = 199.28242
-
-[node name="Deko18" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.864891, 0.9, -4.84114)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 1.0216947
-turn = 257.0712
-
-[node name="Deko19" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.098808, 0.9, -5.318699)
-script = ExtResource("6_mrdgb")
-size = 0.8578005
-turn = 141.01147
-
-[node name="Deko20" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.823692, 0.9, -4.7233505)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.9058029
-turn = 23.367886
-
-[node name="Deko21" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.99016, -3.255505)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.87400794
-turn = 79.44013
-
-[node name="Deko22" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.677696, 2.713529, -3.014153)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.7500352
-turn = 21.22772
-
-[node name="Deko23" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4092326, 2.5027223, -3.063372)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.7275603
-turn = 306.13058
-
-[node name="Deko24" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9469748, 2.3063, -2.5871072)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 1.0078788
-turn = 30.827635
-
-[node name="Deko25" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.859242, 2.0938067, -2.8232853)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.75570554
-turn = 9.626726
-
-[node name="Deko26" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4466, 1.2556564, -2.9823744)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.65692675
-turn = 0.67682594
-
-[node name="Deko27" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8729453, 0.4651679, -2.359183)
-script = ExtResource("6_mrdgb")
-model = "mush_red"
-size = 0.64917433
-turn = 309.87015
-
-[node name="Deko28" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3183155, 0.10512186, -3.153718)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.7677647
-turn = 268.86914
-
-[node name="Deko29" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.388885, 0.05, -3.1943164)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 0.8851687
-turn = 12.44296
-
-[node name="Deko30" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.382181, 0.05, -2.750348)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.76981086
-turn = 79.529686
-
-[node name="Deko31" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.66936, 0.05, -3.1496444)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.6485914
-turn = 342.7195
-
-[node name="Deko32" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.694586, 0.05, -2.596676)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.93263745
-turn = 154.85036
-
-[node name="Deko33" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.44097, 0.05, -2.4776387)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 1.0998981
-turn = 33.807377
-
-[node name="Deko34" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.781715, 0.05, -2.7023969)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.8949462
-turn = 54.890614
-
-[node name="Deko35" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 9.838946, -13.522705)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.8193375
-turn = 5.4968224
-
-[node name="Deko36" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.464448, 9.559077, -12.972929)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.72536814
-turn = 266.01166
-
-[node name="Deko37" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.179023, 9.098746, -13.775978)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 1.001453
-turn = 287.733
-
-[node name="Deko38" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4831439, 8.853811, -13.503964)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.78852797
-turn = 63.87382
-
-[node name="Deko39" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 9.010768, -11.73001)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.6763321
-turn = 236.61662
-
-[node name="Deko40" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.670783, 8.783684, -10.994433)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.613343
-turn = 214.8563
-
-[node name="Deko41" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.205017, 8.563382, -11.464649)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.96424186
-turn = 302.99466
-
-[node name="Deko42" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.446577, 8.385317, -11.523194)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.6202993
-turn = 316.2099
-
-[node name="Deko43" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.418553, 8.154595, -11.07321)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.657889
-turn = 44.397366
-
-[node name="Deko44" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4888625, 8.004366, -10.959823)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.6174928
-turn = 197.05061
-
-[node name="Deko45" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7042613, 7.306454, -11.023991)
-script = ExtResource("6_mrdgb")
-model = "mush_glow"
-size = 0.8334275
-turn = 59.432076
-
-[node name="Wasserfall2" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 7.6, -9.5)
-script = ExtResource("7_5svp0")
-width = 4.5
-height = 12.6
-
-[node name="Deko46" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 8.021254, -13.674488)
-script = ExtResource("6_mrdgb")
-size = 1.0144894
-turn = 163.54335
-
-[node name="Deko47" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.555006, 8.844325, -13.542584)
-script = ExtResource("6_mrdgb")
-model = "tree_oak_b"
-size = 0.9539834
-turn = 222.72191
-
-[node name="Deko48" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 7.127296, -12.177771)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.83788157
-turn = 191.81174
-
-[node name="Deko49" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.060509, 7.439658, -11.57567)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.89900875
-turn = 230.71722
-
-[node name="Deko50" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.852282, 7.7814045, -11.643028)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.73646325
-turn = 132.00253
-
-[node name="Deko51" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.471611, 8.328731, -11.756321)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 1.0548031
-turn = 16.664711
-
-[node name="Deko52" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0.98055553, -5.2910004)
-script = ExtResource("6_mrdgb")
-model = "tree_oak_b"
-size = 0.81325144
-turn = 180.21085
-
-[node name="Deko53" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.301468, 1.262485, -5.2577577)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 0.7653503
-turn = 29.0361
-
-[node name="Deko54" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.160213, 1.5, -4.521953)
-script = ExtResource("6_mrdgb")
-model = "tree_oak_b"
-size = 0.8814238
-turn = 123.14031
-
-[node name="Deko55" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.601788, 1.5, -4.950751)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.8219204
-turn = 240.92897
-
-[node name="Deko56" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.66061, 1.5, -4.695693)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 1.0430411
-turn = 149.44614
-
-[node name="Deko57" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.223568, 1.5, -4.8958383)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.7274374
-turn = 309.8077
-
-[node name="Deko58" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.10053498, -2.9631464)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.63225734
-turn = 262.61603
-
-[node name="Deko59" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.13199, 0.24431403, -2.3661804)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 1.0819789
-turn = 89.803024
-
-[node name="Deko60" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.954178, 0.5337278, -2.723092)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.7457874
-turn = 106.95745
-
-[node name="Deko61" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.434467, 0.65000004, -3.2852912)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.8423459
-turn = 200.00902
-
-[node name="Deko62" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.430786, 0.65000004, -3.025847)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.6119536
-turn = 261.58316
-
-[node name="Deko63" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.46209, 0.65000004, -2.3682556)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 1.0707422
-turn = 22.301168
-
-[node name="Deko64" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.706676, 0.65000004, -2.3458662)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.8508285
-turn = 316.25183
-
-[node name="Deko65" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.5, 6.5, -5.290888)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 1.0015131
-turn = 338.55646
-
-[node name="Deko66" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.25818, 6.5, -5.4690843)
-script = ExtResource("6_mrdgb")
-size = 0.89718825
-turn = 226.47707
-
-[node name="Deko67" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.42939, 6.5, -5.1784225)
-script = ExtResource("6_mrdgb")
-size = 0.8300815
-turn = 126.069374
-
-[node name="Deko68" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.522354, 6.5, -4.8145766)
-script = ExtResource("6_mrdgb")
-size = 1.0193448
-turn = 224.2901
-
-[node name="Deko69" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.13354, 6.5, -5.500565)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 0.89112663
-turn = 98.241516
-
-[node name="Deko70" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.99687, 6.5, -4.8181515)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.96538025
-turn = 93.12464
-
-[node name="Deko71" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.650764, 6.5, -5.1374383)
-script = ExtResource("6_mrdgb")
-size = 1.0090842
-turn = 342.55902
-
-[node name="Deko72" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.48591, 5.077377, -5.3546643)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 0.9532686
-turn = 260.64136
-
-[node name="Deko73" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.298485, 0.5948464, -5.1524944)
-script = ExtResource("6_mrdgb")
-size = 1.0335821
-turn = 180.75485
-
-[node name="Deko74" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 5.65, -3.0495598)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.953092
-turn = 108.05759
-
-[node name="Deko75" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.37234, 5.65, -2.4480143)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.84335995
-turn = 103.3344
-
-[node name="Deko76" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.74917, 5.65, -3.0741417)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 1.0450584
-turn = 70.6833
-
-[node name="Deko77" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.79775, 5.65, -2.4905622)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.87819564
-turn = 315.24237
-
-[node name="Deko78" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.37639, 5.65, -3.242312)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.65848464
-turn = 113.825035
-
-[node name="Deko79" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.62601, 5.65, -2.9573898)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.82076335
-turn = 131.10359
-
-[node name="Deko80" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.988266, 5.65, -2.4249024)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.94419813
-turn = 231.91742
-
-[node name="Deko81" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.000275, 5.65, -2.8171816)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 1.072446
-turn = 171.03876
-
-[node name="Deko82" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.20455, 5.65, -2.9095712)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.65087104
-turn = 349.98392
-
-[node name="Deko83" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.04258, 5.65, -3.118848)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.97879934
-turn = 307.57913
-
-[node name="Deko84" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.272835, 5.65, -2.6229045)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.79778856
-turn = 332.22906
-
-[node name="Deko85" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.275024, 5.5233893, -3.1136384)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.64929557
-turn = 138.15219
-
-[node name="Deko86" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.20624, 3.7207234, -2.435689)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.82060087
-turn = 287.50024
-
-[node name="Deko87" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.06901, 0.6957343, -2.3365464)
-script = ExtResource("6_mrdgb")
-model = "mush_red"
-size = 0.9757203
-turn = 132.55463
-
-[node name="Deko88" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5, 5.6, -3.4)
-script = ExtResource("6_mrdgb")
-model = "arch"
-size = 0.9
-
-[node name="Deko89" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.5, 5.1312623, -14.988193)
-script = ExtResource("6_mrdgb")
-model = "tree_oak_b"
-size = 0.8839063
-turn = 304.32025
-
-[node name="Deko90" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.39725, 6.149891, -15.065683)
-script = ExtResource("6_mrdgb")
-size = 0.74091864
-turn = 144.46175
-
-[node name="Deko91" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 4.1944337, -12.402279)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 0.6002695
-turn = 331.16226
-
-[node name="Deko92" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.62446, 4.937076, -12.197689)
-script = ExtResource("6_mrdgb")
-model = "mush_glow"
-size = 0.7798563
-turn = 134.2334
-
-[node name="Wasserfall3" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.4, 5.2, -10.2)
-script = ExtResource("7_5svp0")
-width = 4.2
-height = 10.2
-
-[node name="Deko93" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.5, 6.329782, -14.419719)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.71523017
-turn = 74.217766
-
-[node name="Deko94" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.40104, 5.3808765, -14.1817)
-script = ExtResource("6_mrdgb")
-model = "tree_oak_b"
-size = 0.88374054
-turn = 248.01532
-
-[node name="Deko95" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118, 5.542412, -12.075286)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.7974362
-turn = 7.44311
-
-[node name="Deko96" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.57747, 5.0070076, -12.652273)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.66711247
-turn = 90.03626
-
-[node name="Deko97" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.91946, 4.299228, -12.671328)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.78658915
-turn = 208.99861
-
-[node name="Deko98" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.5, 0.9722449, -4.7145944)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.92391384
-turn = 192.76987
-
-[node name="Deko99" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.89085, 1.3, -4.8809075)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.9620011
-turn = 175.6072
-
-[node name="Deko100" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.80696, 1.3, -4.77409)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.96068335
-turn = 15.279428
-
-[node name="Deko101" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.4359, 1.3, -5.362275)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.76000655
-turn = 18.29882
-
-[node name="Deko102" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.75127, 1.3, -5.3630347)
-script = ExtResource("6_mrdgb")
-model = "tree_blossom"
-size = 0.763509
-turn = 101.21017
-
-[node name="Deko103" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 0.09489796, -3.0836406)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.8584138
-turn = 350.43335
-
-[node name="Deko104" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.47977, 0.37659246, -2.9723482)
-script = ExtResource("6_mrdgb")
-model = "mush_red"
-size = 0.8938881
-turn = 154.82126
-
-[node name="Deko105" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.29362, 0.45000002, -3.1957564)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.89324737
-turn = 194.71902
-
-[node name="Deko106" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.61772, 0.45000002, -2.5463347)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 1.0714109
-turn = 260.97833
-
-[node name="Deko107" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.75641, 0.45000002, -2.4099073)
-script = ExtResource("6_mrdgb")
-model = "mush_glow"
-size = 0.82337517
-turn = 151.55916
-
-[node name="Deko108" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.14513, 0.45000002, -2.7465181)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.7242598
-turn = 24.83073
-
-[node name="Deko109" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.29355, 0.45000002, -3.2706914)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.7115592
-turn = 255.42638
-
-[node name="Deko110" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.65846, 0.45000002, -2.9335263)
-script = ExtResource("6_mrdgb")
-model = "bush_a"
-size = 0.92885983
-turn = 138.81682
-
-[node name="Deko111" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 16.8, -4.7295427)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 1.0407519
-turn = 187.54126
-
-[node name="Deko112" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.66806, 16.8, -4.8168945)
-script = ExtResource("6_mrdgb")
-size = 0.9910423
-turn = 9.272177
-
-[node name="Deko113" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.67247, 16.8, -4.8851132)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.7509578
-turn = 69.92056
-
-[node name="Deko114" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.5, 15.95, -3.0026853)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.8426551
-turn = 238.1904
-
-[node name="Deko115" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.67084, 15.95, -2.5936058)
-script = ExtResource("6_mrdgb")
-model = "mush_glow"
-size = 0.9781972
-turn = 243.63522
-
-[node name="Deko116" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.41951, 15.95, -3.01524)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.71427464
-turn = 170.73569
-
-[node name="Deko117" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.94952, 15.95, -2.532234)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 1.0906957
-turn = 240.83717
-
-[node name="Wasserfall4" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 18.5, -9)
-script = ExtResource("7_5svp0")
-width = 6.0
-height = 24.0
-
-[node name="Deko118" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.5, 19.8, -12.613392)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.73308
-turn = 297.5945
-
-[node name="Deko119" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.77867, 19.8, -13.747444)
-script = ExtResource("6_mrdgb")
-size = 0.706022
-turn = 109.34375
-
-[node name="Deko120" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 18.95, -10.742042)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.8790468
-turn = 213.76541
-
-[node name="Deko121" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.01749, 18.95, -10.613491)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.8529173
-turn = 158.40814
-
-[node name="Deko122" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.68752, 18.95, -11.084962)
-script = ExtResource("6_mrdgb")
-model = "mush_red"
-size = 1.0873293
-turn = 245.66655
-
-[node name="Deko123" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.7, 19.969591, -12.851887)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.7074775
-turn = 323.91626
-
-[node name="Deko124" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202.72017, 20.892607, -12.86204)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.75671035
-turn = 67.19171
-
-[node name="Deko125" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.00198, 21.674564, -12.753412)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.74598736
-turn = 224.65521
-
-[node name="Deko126" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 212.92494, 22.719645, -13.211252)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 1.0352135
-turn = 118.40722
-
-[node name="Deko127" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.2, 19.05969, -10.63198)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 0.75144273
-turn = 356.01788
-
-[node name="Deko128" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200.92805, 19.736502, -10.743541)
-script = ExtResource("6_mrdgb")
-model = "mush_glow"
-size = 0.9336891
-turn = 240.24554
-
-[node name="Deko129" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.44884, 20.721956, -11.036897)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.80775726
-turn = 253.27141
-
-[node name="Deko130" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.78941, 21.33482, -11.039098)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.9086958
-turn = 199.04385
-
-[node name="Deko131" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 213.43297, 21.949865, -10.980439)
-script = ExtResource("6_mrdgb")
-model = "fern"
-size = 1.0798956
-turn = 342.20328
-
-[node name="Deko132" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.5, 16.8, -5.039306)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 1.0244708
-turn = 56.579884
-
-[node name="Deko133" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.54033, 16.8, -5.5583944)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.92108
-turn = 0.71223277
-
-[node name="Deko134" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211.05524, 16.88714, -4.535396)
-script = ExtResource("6_mrdgb")
-model = "tree_teal"
-size = 0.72197556
-turn = 269.13712
-
-[node name="Deko135" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216.24265, 17.457779, -5.2003565)
-script = ExtResource("6_mrdgb")
-model = "tree_fir"
-size = 0.70420164
-turn = 122.47456
-
-[node name="Deko136" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.71892, 18.060972, -5.1595287)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 1.0182006
-turn = 261.1564
-
-[node name="Deko137" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.41443, 18.567337, -4.6980114)
-script = ExtResource("6_mrdgb")
-model = "mush_violet"
-size = 0.79288715
-turn = 131.0383
-
-[node name="Deko138" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230.20433, 19.244864, -5.5644064)
-script = ExtResource("6_mrdgb")
-size = 1.0073706
-turn = 327.0434
-
-[node name="Deko139" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201, 15.95, -2.4826465)
-script = ExtResource("6_mrdgb")
-model = "rock_a"
-size = 0.9596567
-turn = 265.64792
-
-[node name="Deko140" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204.41748, 15.95, -2.8245218)
-script = ExtResource("6_mrdgb")
-model = "bush_b"
-size = 0.73017764
-turn = 179.12646
-
-[node name="Deko141" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208.54062, 15.95, -2.7103689)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.83293945
-turn = 96.66841
-
-[node name="Deko142" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211.2457, 16.054115, -2.976404)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 1.0576524
-turn = 356.87622
-
-[node name="Deko143" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214.68445, 16.416056, -2.865459)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 0.904843
-turn = 250.32887
-
-[node name="Deko144" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 218.1631, 16.85996, -2.6166801)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 0.92874277
-turn = 256.69153
-
-[node name="Deko145" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.69905, 17.208214, -2.7551193)
-script = ExtResource("6_mrdgb")
-model = "bush_c"
-size = 1.0002613
-turn = 154.55219
-
-[node name="Deko146" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.53166, 17.732891, -2.5644298)
-script = ExtResource("6_mrdgb")
-model = "rock_c"
-size = 0.70642686
-turn = 244.56343
-
-[node name="Deko147" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.07582, 18.17202, -2.501763)
-script = ExtResource("6_mrdgb")
-model = "stump"
-size = 0.7449646
-turn = 187.23083
-
-[node name="Deko148" type="Node3D" parent="Deko"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 218, 16.5, -5.5)
-script = ExtResource("6_mrdgb")
-model = "tree_giant"
-size = 0.8
-turn = 218.56831
+script = ExtResource("4_5svp0")
+length = 396.1
 
 [node name="Objekte" type="Node3D" parent="."]
 
+[node name="Kontrollpunkt1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.2, 0.6, 0)
+script = ExtResource("5_qwqis")
+index = 5
+
+[node name="Scherbe1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.1, 8.45, 0)
+script = ExtResource("6_ueqfw")
+flag = "scherbe1_0"
+satz = PackedStringArray("scherbe1_0", "scherbe1_1", "scherbe1_2")
+
 [node name="Absatz1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156, 3.6, 0)
-script = ExtResource("8_qwqis")
-saat = 157
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.699997, 3.8, 0)
+script = ExtResource("7_3ub5o")
+saat = 59
 
 [node name="Absatz2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.3, 6.8, 0)
-script = ExtResource("8_qwqis")
-saat = 163
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.1, 7, 0)
+script = ExtResource("7_3ub5o")
+saat = 66
 
-[node name="Ranke1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.8, 6.8, 0)
-script = ExtResource("9_ueqfw")
-height = 5.2
+[node name="Scherbe2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.9, 5.25, 0)
+script = ExtResource("6_ueqfw")
+flag = "scherbe1_1"
+satz = PackedStringArray("scherbe1_0", "scherbe1_1", "scherbe1_2")
+farbe = Color(0.47843137, 0.9411765, 1, 1)
+hidden = true
 
 [node name="Absatz3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.8, 11.8, 0)
-script = ExtResource("8_qwqis")
-saat = 161
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.9, 3.8, 0)
+script = ExtResource("7_3ub5o")
+saat = 73
+
+[node name="Scherbe3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.9, 8.75, 0)
+script = ExtResource("6_ueqfw")
+flag = "scherbe1_2"
+satz = PackedStringArray("scherbe1_0", "scherbe1_1", "scherbe1_2")
+farbe = Color(1, 0.5411765, 0.8784314, 1)
 
 [node name="Absatz4" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.3, 14.3, 0)
-script = ExtResource("8_qwqis")
-saat = 169
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.9, 7.3, 0)
+script = ExtResource("7_3ub5o")
+saat = 83
 
-[node name="Kontrollpunkt1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.5, 0.4, 0)
-script = ExtResource("10_3ub5o")
-index = 25
+[node name="Lichttor1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.1, 0.6, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("scherbe1_0", "scherbe1_1", "scherbe1_2")
+need_all = true
+
+[node name="Kreatur1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.6, 0.6, 0)
+script = ExtResource("9_4qo2c")
 
 [node name="Zone1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.5, 2, 0)
-script = ExtResource("11_d2poo")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.6, 2.6, 0)
+script = ExtResource("10_vputs")
+width = 7.0
+hint = "Ein Lichttor! Es braucht drei Lichtscherben. Sucht überall, auch hoch oben! Idas Zauberlicht ({1:bumper}) zeigt Verstecktes."
+hint_time = 7.0
+
+[node name="Kontrollpunkt2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.7, 0.6, 0)
+script = ExtResource("5_qwqis")
+index = 6
+
+[node name="Kontrollpunkt3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.9, 5.6, 0)
+script = ExtResource("5_qwqis")
+index = 15
+
+[node name="Absatz5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.3, 8.8, 0)
+script = ExtResource("7_3ub5o")
+width = 4.0
+saat = 139
+
+[node name="Gangtor1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.3, 5.6, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("wege2_a")
+hoehe = 4.9
+
+[node name="Hebel1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.3, 5.6, 0)
+script = ExtResource("11_u0tky")
+flag = "wege2_b"
+
+[node name="Gangtor2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.3, 5.6, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("wege2_c")
+hoehe = 4.9
+
+[node name="Hebel2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.3, 5.6, 0)
+script = ExtResource("11_u0tky")
+flag = "wege2_d"
+
+[node name="Zauberkristall1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.3, 12, 0)
+script = ExtResource("12_xeuay")
+flag = "wege2_a"
+done_text = "Unten geht ein Tor auf! Theo, lauf weiter."
+
+[node name="Hochtor1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.3, 12, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("wege2_b")
+
+[node name="Zauberkristall2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.3, 12, 0)
+script = ExtResource("12_xeuay")
+flag = "wege2_c"
+done_text = "Und wieder ein Tor für Theo!"
+
+[node name="Hochtor2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.3, 12, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("wege2_d")
+
+[node name="Tor1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.3, 5.6, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("wege2_d")
+
+[node name="Kreatur2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.3, 5.6, 0)
+script = ExtResource("9_4qo2c")
+kind = "schleim"
+range_ = 2.4
+
+[node name="Kreatur3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.3, 13.9, 0)
+script = ExtResource("9_4qo2c")
+kind = "flatter"
+range_ = 1.6
+
+[node name="Kreatur4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.8, 13.9, 0)
+script = ExtResource("9_4qo2c")
+kind = "flatter"
+range_ = 2.2
+
+[node name="Truhe1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.8, 5.6, -0.9)
+script = ExtResource("13_48jmq")
+reward = "coins:10,gem:1"
+hidden = true
+
+[node name="Zone2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.3, 7.6, 0)
+script = ExtResource("10_vputs")
+width = 7.0
+hint = "Zwei Wege! Ida klettert nach oben, Theo bleibt unten. Jeder öffnet dem anderen die Tore."
+until_flag = "wege2_d"
+hint_time = 9.0
+
+[node name="Zone3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.3, 11.6, 0)
+script = ExtResource("10_vputs")
+width = 26.0
+cam_pos = Vector3(0, 0.5, 0)
+cam_dist = 19.0
+until_flag = "wege2_d"
+
+[node name="Kontrollpunkt4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.3, 5.6, 0)
+script = ExtResource("5_qwqis")
+index = 16
+
+[node name="Kontrollpunkt5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230.3, 0.4, 0)
+script = ExtResource("5_qwqis")
+index = 23
+
+[node name="Tor2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 233.2, 0.4, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("arena3", "arena3_offen")
+
+[node name="Tor3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 258.2, 0.4, 0)
+script = ExtResource("8_d2poo")
+open_flags = PackedStringArray("arena3")
+
+[node name="Arena1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.7, 0.4, 0)
+script = ExtResource("14_ek24h")
+breite = 12.0
+wellen = PackedStringArray("pilz,pilz", "schleim,flatter", "pilz,schleim,flatter")
+flag = "arena3"
+
+[node name="Absatz6" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.2, 3.6, 0)
+script = ExtResource("7_3ub5o")
+width = 4.2
+saat = 240
+
+[node name="Absatz7" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.2, 3.6, 0)
+script = ExtResource("7_3ub5o")
+width = 4.2
+saat = 254
+
+[node name="Kontrollpunkt6" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.7, 0.4, 0)
+script = ExtResource("5_qwqis")
+index = 24
+
+[node name="Absatz8" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 283.1, 3.6, 0)
+script = ExtResource("7_3ub5o")
+saat = 284
+
+[node name="Absatz9" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288.4, 6.8, 0)
+script = ExtResource("7_3ub5o")
+saat = 290
+
+[node name="Ranke1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.9, 6.8, 0)
+script = ExtResource("15_asybi")
+height = 5.2
+
+[node name="Absatz10" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284.9, 11.8, 0)
+script = ExtResource("7_3ub5o")
+saat = 288
+
+[node name="Absatz11" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 291.4, 14.3, 0)
+script = ExtResource("7_3ub5o")
+saat = 296
+
+[node name="Kontrollpunkt7" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.6, 0.4, 0)
+script = ExtResource("5_qwqis")
+index = 25
+
+[node name="Zone4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.6, 2, 0)
+script = ExtResource("10_vputs")
 width = 8.0
 hint = "Da geht es steil nach oben! Hüpft von Vorsprung zu Vorsprung. An der Ranke klettert ihr mit dem Stick nach oben."
 hint_time = 8.0
 
+[node name="Kontrollpunkt8" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.2, 15.9, 0)
+script = ExtResource("5_qwqis")
+index = 35
+
+[node name="Absatz12" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.1, 17.3, 0)
+script = ExtResource("7_3ub5o")
+saat = 343
+
+[node name="Kletterpilz1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.80002, 16.3, 0)
+script = ExtResource("16_p3tnd")
+model = "mush_violet"
+width = 2.6
+bounce = 17.0
+
+[node name="Absatz13" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.4, 21.1, 0)
+script = ExtResource("7_3ub5o")
+saat = 354
+
+[node name="Kletterplattform1" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357, 21.3, 0)
+script = ExtResource("16_p3tnd")
+travel = Vector3(3, 0, 0)
+width = 3.2
+
+[node name="Absatz14" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.80002, 22.1, 0)
+script = ExtResource("7_3ub5o")
+saat = 368
+
+[node name="Absatz15" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.2, 27.3, 0)
+script = ExtResource("7_3ub5o")
+saat = 375
+
+[node name="Absatz16" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374, 21.3, 0)
+script = ExtResource("7_3ub5o")
+width = 3.6
+saat = 381
+
+[node name="Zone5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335.6, 17.9, 0)
+script = ExtResource("10_vputs")
+hint = "Ein Hüpfweg über die Schlucht! Der lila Pilz federt. Und für den letzten hohen Felsen hilft Idas Wolke."
+hint_time = 7.0
+
+[node name="Kontrollpunkt9" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.6, 15.9, 0)
+script = ExtResource("5_qwqis")
+index = 36
+
 [node name="Portal1" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.7, 0)
-script = ExtResource("12_4qo2c")
+script = ExtResource("17_pabnv")
 exit = false
 
 [node name="Figur1" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -0.6)
-script = ExtResource("13_vputs")
+script = ExtResource("18_2ywlx")
 height = 2.1
 lines = "Hu-huu! Das Portal hat euch ausgespuckt! Willkommen im Zauberwald!
 Theo|Boah, ist das schön hier! Und wer bist du?
@@ -1273,87 +428,87 @@ card = "eule"
 faces_left = true
 auto_ = true
 
-[node name="Zone2" type="Node3D" parent="Objekte"]
+[node name="Zone6" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0)
-script = ExtResource("11_d2poo")
+script = ExtResource("10_vputs")
 width = 8.0
 hint = "Laufen mit {0:move}, springen mit {0:jump}. In der Luft noch mal drücken: Doppelsprung!"
 
-[node name="Zone3" type="Node3D" parent="Objekte"]
+[node name="Zone7" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2, 0)
-script = ExtResource("11_d2poo")
+script = ExtResource("10_vputs")
 hint = "Über den Fluss! Springt und drückt in der Luft noch einmal. Ida schwebt, wenn sie die Taste hält."
 
-[node name="Kreatur1" type="Node3D" parent="Objekte"]
+[node name="Kreatur5" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.6, 0)
-script = ExtResource("14_u0tky")
+script = ExtResource("9_4qo2c")
 
-[node name="Kreatur2" type="Node3D" parent="Objekte"]
+[node name="Kreatur6" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 0.6, 0)
-script = ExtResource("14_u0tky")
+script = ExtResource("9_4qo2c")
 range_ = 2.5
 
-[node name="Zone4" type="Node3D" parent="Objekte"]
+[node name="Zone8" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2, 0)
-script = ExtResource("11_d2poo")
+script = ExtResource("10_vputs")
 hint = "Freche Pilze! Hüpft drauf. Oder Theo: {0:attack}  Ida: Funken mit {1:attack}"
 
 [node name="Schiebestein1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.5, 0.65, 0)
-script = ExtResource("15_xeuay")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.6, 0.65, 0)
+script = ExtResource("19_cnwje")
 
-[node name="Zone5" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone9" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.1, 2, 0)
+script = ExtResource("10_vputs")
 width = 7.0
 hint = "Die Wand ist zu hoch! Theo kann den Steinblock bis zur Wand schieben. Dann klettert ihr drüber."
 
-[node name="Kontrollpunkt2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 5.6, 0)
-script = ExtResource("10_3ub5o")
+[node name="Kontrollpunkt10" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.1, 5.6, 0)
+script = ExtResource("5_qwqis")
 index = 10
 
 [node name="Platte1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.5, 5.6, 0)
-script = ExtResource("16_48jmq")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.6, 5.6, 0)
+script = ExtResource("20_31w4b")
 flag = "platte1"
 
-[node name="Tor1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.5, 5.6, 0)
-script = ExtResource("17_ek24h")
+[node name="Tor4" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.6, 5.6, 0)
+script = ExtResource("8_d2poo")
 open_flags = PackedStringArray("platte1", "tor1")
 
-[node name="Zauberkristall1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 5.6, 0)
-script = ExtResource("18_asybi")
+[node name="Zauberkristall3" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.1, 5.6, 0)
+script = ExtResource("12_xeuay")
 flag = "tor1"
 done_text = "Das Tor bleibt jetzt offen. Theo kann nachkommen!"
 
-[node name="Zone6" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 7, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone10" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111.1, 7, 0)
+script = ExtResource("10_vputs")
 width = 8.0
 hint = "Ein Zaubertor! Theo stellt sich auf die Platte. Ida läuft durch und weckt den Kristall mit {1:ability}."
 cam_pos = Vector3(3, 0.5, 0)
 cam_dist = 17.0
 until_flag = "tor1"
 
-[node name="Zone7" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 7, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone11" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.1, 7, 0)
+script = ExtResource("10_vputs")
 width = 5.0
 hint = "Ein Stern, ganz oben! Räuberleiter: Theo drückt {0:bumper}, wenn Ida neben ihm steht."
 hint_time = 7.0
 
 [node name="Rissfels1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 5.6, 0)
-script = ExtResource("19_p3tnd")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.1, 5.6, 0)
+script = ExtResource("21_gjf2k")
 height = 4.2
 wall = true
 
 [node name="Figur2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 5.6, 0)
-script = ExtResource("13_vputs")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.1, 5.6, 0)
+script = ExtResource("18_2ywlx")
 sprite = "fuchs"
 height = 1.3
 who = "Blaufuchs"
@@ -1365,93 +520,93 @@ card = "fuchs"
 faces_left = true
 
 [node name="Plattform1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, -4, 0)
-script = ExtResource("20_pabnv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200.1, -4, 0)
+script = ExtResource("16_p3tnd")
 model = "log"
 travel = Vector3(4.5, 0, 0)
 period = 6.5
 width = 3.4
 
 [node name="Plattform2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.5, -1.6, 0)
-script = ExtResource("20_pabnv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.6, -1.6, 0)
+script = ExtResource("16_p3tnd")
 model = "mush_big"
 width = 3.6
 
 [node name="Plattform3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.4, -1.2, 0)
-script = ExtResource("20_pabnv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214.5, -1.2, 0)
+script = ExtResource("16_p3tnd")
 model = "mush_violet"
 width = 2.8
 bounce = 18.0
 
 [node name="Plattform4" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 2, 0)
-script = ExtResource("20_pabnv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.1, 2, 0)
+script = ExtResource("16_p3tnd")
 model = "cloudplat"
 hidden = true
 
 [node name="Plattform5" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 4.8, 0)
-script = ExtResource("20_pabnv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.1, 4.8, 0)
+script = ExtResource("16_p3tnd")
 model = "cloudplat"
 hidden = true
 
-[node name="Zone8" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone12" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.1, 0, 0)
+script = ExtResource("10_vputs")
 width = 7.0
 hint = "Wer hier wohl etwas versteckt hat? Idas Zauberlicht: {1:bumper}"
 
-[node name="Kontrollpunkt3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0.1, 0)
-script = ExtResource("10_3ub5o")
+[node name="Kontrollpunkt11" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 221.1, 0.1, 0)
+script = ExtResource("5_qwqis")
 index = 20
 
-[node name="Kreatur3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 0.4, 0)
-script = ExtResource("14_u0tky")
+[node name="Kreatur7" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 227.1, 0.4, 0)
+script = ExtResource("9_4qo2c")
 kind = "schleim"
 
-[node name="Truhe1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.5, 0.4, -0.9)
-script = ExtResource("21_2ywlx")
+[node name="Truhe2" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 226.6, 0.4, -0.9)
+script = ExtResource("13_48jmq")
 reward = "coins:15,gem:2"
 hidden = true
 
 [node name="Quiztueren1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0.4, 0)
-script = ExtResource("22_cnwje")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270.1, 0.4, 0)
+script = ExtResource("22_a4kdi")
 filters = PackedStringArray("", "bild", "")
 
-[node name="Tor2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.5, 0.4, 0)
-script = ExtResource("17_ek24h")
+[node name="Tor5" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 277.6, 0.4, 0)
+script = ExtResource("8_d2poo")
 open_flags = PackedStringArray("quiz1")
 
 [node name="Figur3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.4, 0.4, -0.6)
-script = ExtResource("13_vputs")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.5, 0.4, -0.6)
+script = ExtResource("18_2ywlx")
 height = 1.9
 lines = "Hu-huu! Meine drei Zaubertüren! Stellt euch gemeinsam vor die richtige Antwort."
 faces_left = true
 
-[node name="Kontrollpunkt4" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 15.9, 0)
-script = ExtResource("10_3ub5o")
+[node name="Kontrollpunkt12" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.1, 15.9, 0)
+script = ExtResource("5_qwqis")
 index = 30
 
 [node name="Lichtbruecke1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 15.9, 0)
-script = ExtResource("23_31w4b")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301.1, 15.9, 0)
+script = ExtResource("23_bun56")
 mirrors = PackedVector2Array(7, 0)
 mirror_start = PackedFloat32Array(15)
 receiver = Vector2(7, 7.2)
 bridge_len = 16.0
 
-[node name="Zone9" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 17.5, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone13" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304.1, 17.5, 0)
+script = ExtResource("10_vputs")
 width = 13.0
 hint = "Eine Lichtbrücke! Ida weckt links den Lichtkristall ({1:ability}). Theo dreht den Spiegel ({0:interact} halten)."
 cam_pos = Vector3(3, 1.6, 0)
@@ -1460,187 +615,2490 @@ until_flag = "bruecke1"
 hint_time = 9.0
 
 [node name="Portal2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211, 15.9, 0)
-script = ExtResource("12_4qo2c")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389.1, 15.9, 0)
+script = ExtResource("17_pabnv")
 
-[node name="Zone10" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 17.5, 0)
-script = ExtResource("11_d2poo")
+[node name="Zone14" type="Node3D" parent="Objekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384.1, 17.5, 0)
+script = ExtResource("10_vputs")
 hint = "Stellt euch gemeinsam ins Portal!"
+
+[node name="Boden" type="Node3D" parent="."]
+
+[node name="Boden1" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.6, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.6, 45.1, 0.6)
+seed_ = 54
+
+[node name="Boden2" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.364998, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 7.6, 6.765, 9.6, 13.53, 8.1)
+back = 5.0
+solid = false
+path = false
+seed_ = 61
+
+[node name="Boden3" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.757996, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 8.1, 5.412, 10.6, 13.53, 7.6)
+back = 5.0
+solid = false
+path = false
+seed_ = 80
+
+[node name="Boden4" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.3, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 5.6, 48, 5.6)
+seed_ = 135
+
+[node name="Boden5" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.5, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 12.6, 7.2, 14.6, 14.4, 13.1)
+back = 5.0
+solid = false
+path = false
+seed_ = 142
+
+[node name="Boden6" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.14, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 13.1, 5.76, 15.6, 14.4, 12.6)
+back = 5.0
+solid = false
+path = false
+seed_ = 163
+
+[node name="Boden7" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.8, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 11.9, 1.5, 12, 29, 12, 30.5, 11.9)
+bottom = 10.499999904632569
+back = 3.4
+path = false
+seed_ = 144
+
+[node name="Boden8" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.7, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 34, 0.4)
+seed_ = 231
+
+[node name="Boden9" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 233.8, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 7.4, 5.1, 9.4, 10.2, 7.9)
+back = 5.0
+solid = false
+path = false
+seed_ = 236
+
+[node name="Boden10" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 248.42, 0, -9.6)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 7.9, 4.08, 10.4, 10.2, 7.4)
+back = 5.0
+solid = false
+path = false
+seed_ = 251
+
+[node name="Boden11" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278.6, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 18.4, 0.4)
+seed_ = 281
+
+[node name="Boden12" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.6, 0, -7.4)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 8.925, 5, 13.8, 12.1, 18.1, 25, 18.5, 31, 17.4)
+back = 5.0
+solid = false
+path = false
+seed_ = 277
+
+[node name="Boden13" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.6, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 15.9, 7, 15.9)
+seed_ = 334
+
+[node name="Boden14" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.6, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 15.9, 6, 15.9)
+seed_ = 379
+
+[node name="Boden15" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339.6, 0, -9.8)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 19.9, 14.95, 21.9)
+back = 5.0
+solid = false
+path = false
+seed_ = 342
+
+[node name="Boden16" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360.67, 0, -9.8)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 21.9, 13.93, 19.9)
+back = 5.0
+solid = false
+path = false
+seed_ = 363
+
+[node name="Boden17" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 3, 10, 2.2, 20, 0.4, 24, 0, 44, 0)
+seed_ = -11
+
+[node name="Boden18" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -8.5)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 9, 18, 8, 26, 7)
+back = 5.0
+solid = false
+path = false
+seed_ = -17
+
+[node name="Boden19" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -9)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 7, 14, 8.5)
+back = 5.0
+solid = false
+path = false
+seed_ = 15
+
+[node name="Boden20" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0, 9, 0.6, 16.599998, 0.6)
+seed_ = 38
+
+[node name="Boden21" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.7, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.6, 8.400002, 0.6)
+seed_ = 54
+
+[node name="Boden22" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.1, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 5.6, 27.199997, 5.6)
+seed_ = 63
+
+[node name="Boden23" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.29999, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 5.6, 4.800003, 5.6, 16.800003, -2.6)
+bottom = -11.599999904632568
+seed_ = 90
+
+[node name="Boden24" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.1, 0, -9.5)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 4, 8, 5.5)
+back = 5.0
+solid = false
+path = false
+seed_ = 107
+
+[node name="Boden25" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.1, 0, -9.5)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 5.6, 11, 4)
+back = 5.0
+solid = false
+path = false
+seed_ = 120
+
+[node name="Boden26" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.1, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0, 7, 0.4, 9.600006, 0.4)
+seed_ = 129
+
+[node name="Boden27" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262.7, 0, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 15.899994, 0.4)
+seed_ = 138
+
+[node name="Boden28" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296.6, 15.5, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 14.5, 0.4)
+bottom = -24.5
+seed_ = 154
+
+[node name="Boden29" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.1, 15.5, -8.2)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 3.4, 10.8, 3.4)
+bottom = -24.5
+back = 5.0
+solid = false
+path = false
+seed_ = 163
+
+[node name="Boden30" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322.3, 15.5, -8.2)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 3.4, 22.8, 7)
+bottom = -24.5
+back = 5.0
+solid = false
+path = false
+seed_ = 180
+
+[node name="Boden31" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.1, 15.5, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 4.5, 0.4)
+bottom = -24.5
+seed_ = 185
+
+[node name="Boden32" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 382.6, 15.5, 0)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 0.4, 5.5, 0.4, 27.5, 3)
+bottom = -24.5
+seed_ = 189
+
+[node name="Deko" type="Node3D" parent="."]
+
+[node name="Deko1" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.1, 1.5, -5.4915924)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.72521114
+turn = 109.60034
+
+[node name="Deko2" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.690445, 1.5, -4.67571)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.72222084
+turn = 232.02039
+
+[node name="Deko3" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.7776, 1.5, -4.876887)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.8532529
+turn = 108.57265
+
+[node name="Deko4" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.40785, 1.5, -4.577336)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.9498964
+turn = 80.75612
+
+[node name="Deko5" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.71625, 1.5, -5.279492)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.84477067
+turn = 184.06125
+
+[node name="Deko6" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.86551, 1.5, -4.8966117)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.7203028
+turn = 34.916786
+
+[node name="Deko7" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.22119, 1.5, -4.9706926)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.7517094
+turn = 180.03973
+
+[node name="Deko8" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.26818, 1.5, -5.22792)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.7248547
+turn = 308.17398
+
+[node name="Deko9" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.6, 0.65000004, -2.7786584)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 1.0980163
+turn = 127.73595
+
+[node name="Deko10" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.38655, 0.65000004, -2.3519075)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.81523097
+turn = 243.3629
+
+[node name="Deko11" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.129173, 0.65000004, -2.375124)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0994337
+turn = 5.5335593
+
+[node name="Deko12" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.145435, 0.65000004, -2.3404121)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.7249629
+turn = 120.00503
+
+[node name="Deko13" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.292465, 0.65000004, -3.0088956)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.8622225
+turn = 195.85338
+
+[node name="Deko14" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.679695, 0.65000004, -2.745759)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0536227
+turn = 241.22305
+
+[node name="Deko15" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.76097, 0.65000004, -2.7793074)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.7725125
+turn = 144.24658
+
+[node name="Deko16" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.213936, 0.65000004, -2.5860376)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.78580034
+turn = 49.402523
+
+[node name="Deko17" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.58628, 0.65000004, -2.3281765)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.93310225
+turn = 320.15964
+
+[node name="Deko18" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.61909, 0.65000004, -3.244523)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.94606256
+turn = 325.00647
+
+[node name="Deko19" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.59793, 0.65000004, -2.90177)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.69419557
+turn = 199.19528
+
+[node name="Deko20" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.39402, 0.65000004, -2.8294632)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 1.0869021
+turn = 262.36063
+
+[node name="Deko21" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.44522, 0.65000004, -2.5694587)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.8940042
+turn = 23.367886
+
+[node name="Deko22" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.864998, 8.876231, -14.542381)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.7772334
+turn = 190.41167
+
+[node name="Deko23" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.795, 10.430646, -14.541876)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.9126874
+turn = 256.60193
+
+[node name="Deko24" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.771095, 9.428858, -14.446556)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.77377814
+turn = 256.6414
+
+[node name="Deko25" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.364998, 7.88353, -12.760952)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.62463355
+turn = 171.61726
+
+[node name="Deko26" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.838158, 9.023003, -12.488633)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.86358786
+turn = 114.34521
+
+[node name="Deko27" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.69395, 9.558384, -12.428116)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.87019765
+turn = 338.69406
+
+[node name="Deko28" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.50129, 8.902921, -12.640667)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.63185465
+turn = 52.661507
+
+[node name="Wasserfall1" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.052, 8.1, -10.2)
+script = ExtResource("26_xe21b")
+width = 5.0
+height = 9.0
+
+[node name="Deko29" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.257996, 9.614778, -14.153622)
+script = ExtResource("25_1nfq3")
+size = 0.73698926
+turn = 205.32144
+
+[node name="Deko30" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.40057, 11.4421215, -14.540419)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.81886756
+turn = 79.529686
+
+[node name="Deko31" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.87442, 9.720802, -15.083382)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 1.0331995
+turn = 291.63275
+
+[node name="Deko32" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.757996, 8.528841, -12.234726)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.81507
+turn = 251.4792
+
+[node name="Deko33" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.82567, 10.4730625, -11.900204)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.6469547
+turn = 193.06743
+
+[node name="Deko34" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.28638, 8.290829, -12.310108)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.676237
+turn = 136.4936
+
+[node name="Deko35" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.582, 1, -6.4)
+script = ExtResource("25_1nfq3")
+model = "tree_giant"
+size = 0.75
+turn = 177.6211
+
+[node name="Deko36" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.228, 0.6, -5.4)
+script = ExtResource("25_1nfq3")
+model = "mush_big"
+size = 0.8
+turn = 346.76007
+
+[node name="Deko37" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.8, 6.5, -5.2987485)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7487237
+turn = 166.0094
+
+[node name="Deko38" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.41309, 6.5, -4.64424)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.99755514
+turn = 97.206375
+
+[node name="Deko39" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.12672, 6.5, -5.3975625)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.7758772
+turn = 166.27872
+
+[node name="Deko40" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.38644, 6.5, -4.7139196)
+script = ExtResource("25_1nfq3")
+size = 0.903119
+turn = 261.81857
+
+[node name="Deko41" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.60245, 6.5, -4.8462844)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.7915903
+turn = 168.788
+
+[node name="Deko42" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.46675, 6.5, -5.34032)
+script = ExtResource("25_1nfq3")
+size = 1.0107559
+turn = 109.34771
+
+[node name="Deko43" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.3373, 6.5, -5.37544)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.9642467
+turn = 141.56413
+
+[node name="Deko44" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176.55775, 6.5, -5.1639123)
+script = ExtResource("25_1nfq3")
+size = 0.9314704
+turn = 302.4639
+
+[node name="Deko45" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133.3, 5.65, -3.2601607)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.73165333
+turn = 279.36325
+
+[node name="Deko46" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136.81905, 5.65, -2.50603)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 1.0338858
+turn = 22.669075
+
+[node name="Deko47" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.18365, 5.65, -2.5307899)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 1.0497427
+turn = 45.554306
+
+[node name="Deko48" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.70155, 5.65, -2.9038608)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.7029951
+turn = 312.33432
+
+[node name="Deko49" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.62817, 5.65, -2.3290365)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.785692
+turn = 251.3833
+
+[node name="Deko50" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.39201, 5.65, -3.1201296)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.6401391
+turn = 204.2588
+
+[node name="Deko51" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.90126, 5.65, -2.52957)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 1.0438261
+turn = 316.60767
+
+[node name="Deko52" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.7861, 5.65, -2.76043)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.7339956
+turn = 75.11442
+
+[node name="Deko53" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.54144, 5.65, -2.5042114)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.60724765
+turn = 356.0755
+
+[node name="Deko54" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.57314, 5.65, -3.0595057)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 1.018445
+turn = 29.682657
+
+[node name="Deko55" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.20459, 5.65, -2.494319)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.6010601
+turn = 309.2835
+
+[node name="Deko56" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.13905, 5.65, -2.9579434)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.636602
+turn = 181.42178
+
+[node name="Deko57" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.10442, 5.65, -2.9516559)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.9346236
+turn = 93.68983
+
+[node name="Deko58" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.58014, 5.65, -2.5464106)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 1.0900588
+turn = 149.44614
+
+[node name="Deko59" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 13.84932, -14.495838)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7274374
+turn = 309.8077
+
+[node name="Deko60" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.45741, 15.183454, -15.122583)
+script = ExtResource("25_1nfq3")
+size = 0.9553211
+turn = 19.006191
+
+[node name="Deko61" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.5, 12.867314, -11.936043)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.72472644
+turn = 262.39532
+
+[node name="Deko62" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.14627, 13.987194, -12.608425)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.748552
+turn = 213.1619
+
+[node name="Deko63" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.25714, 14.376091, -12.415309)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.87779033
+turn = 143.46977
+
+[node name="Wasserfall2" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.26001, 13.1, -10.2)
+script = ExtResource("26_xe21b")
+width = 5.0
+height = 9.0
+
+[node name="Deko64" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.64, 14.570291, -14.328056)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.98438275
+turn = 152.58969
+
+[node name="Deko65" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.84427, 15.925606, -14.6026)
+script = ExtResource("25_1nfq3")
+size = 0.87434155
+turn = 97.55086
+
+[node name="Deko66" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.8504, 14.348931, -14.431753)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.9881419
+turn = 92.73362
+
+[node name="Deko67" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.14, 13.502081, -12.51747)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 1.0478661
+turn = 110.9636
+
+[node name="Deko68" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.98093, 14.88193, -12.365539)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.7219636
+turn = 30.539875
+
+[node name="Deko69" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.87271, 15.065552, -12.674626)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0158371
+turn = 289.48993
+
+[node name="Deko70" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.55615, 14.01298, -12.661667)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.7146134
+turn = 253.62563
+
+[node name="Deko71" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.66, 6, -6.4)
+script = ExtResource("25_1nfq3")
+model = "tree_giant"
+size = 0.75
+turn = 118.828575
+
+[node name="Deko72" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.74, 5.6, -5.4)
+script = ExtResource("25_1nfq3")
+model = "mush_big"
+size = 0.8
+turn = 129.50232
+
+[node name="Deko73" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.3, 12.05, -2.765619)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.9639389
+turn = 19.509516
+
+[node name="Deko74" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.60515, 12.05, -2.8306108)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.6914334
+turn = 150.26137
+
+[node name="Deko75" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.26367, 12.05, -2.8249705)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.91416156
+turn = 108.1018
+
+[node name="Deko76" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.42958, 12.05, -2.5036023)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.7671124
+turn = 32.69218
+
+[node name="Deko77" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.75935, 12.05, -2.320797)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.9166759
+turn = 94.1541
+
+[node name="Deko78" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.25455, 12.05, -2.1375265)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.8008387
+turn = 40.837696
+
+[node name="Deko79" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163.73387, 12.05, -2.335053)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.720064
+turn = 341.6166
+
+[node name="Deko80" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.07083, 12.05, -2.5106242)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.71481603
+turn = 198.26378
+
+[node name="Deko81" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.17065, 12.05, -2.1879065)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.678537
+turn = 294.99582
+
+[node name="Deko82" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.3, 5.6, -1.9)
+script = ExtResource("25_1nfq3")
+model = "lantern"
+size = 0.9
+glow_color = Color(1, 0.7529412, 0.4392157, 1)
+
+[node name="Deko83" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.3, 5.6, -1.9)
+script = ExtResource("25_1nfq3")
+model = "lantern"
+size = 0.9
+glow_color = Color(1, 0.7529412, 0.4392157, 1)
+
+[node name="Deko84" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.3, 5.6, -1.9)
+script = ExtResource("25_1nfq3")
+model = "lantern"
+size = 0.9
+glow_color = Color(1, 0.7529412, 0.4392157, 1)
+
+[node name="Deko85" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230.2, 1.3, -5.2341433)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 1.0397824
+turn = 54.452206
+
+[node name="Deko86" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 236.89012, 1.3, -5.133738)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.76438487
+turn = 11.386937
+
+[node name="Deko87" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243.65437, 1.3, -5.4478683)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.73286796
+turn = 173.81458
+
+[node name="Deko88" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250.67453, 1.3, -5.3593264)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.8366501
+turn = 36.62714
+
+[node name="Deko89" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.79474, 1.3, -5.382618)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.9651595
+turn = 307.57913
+
+[node name="Deko90" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 229.7, 0.45000002, -2.6229045)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.79778856
+turn = 332.22906
+
+[node name="Deko91" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 231.92465, 0.45000002, -3.1136384)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.64929557
+turn = 138.15219
+
+[node name="Deko92" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.18156, 0.45000002, -2.435689)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.82060087
+turn = 287.50024
+
+[node name="Deko93" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.47353, 0.45000002, -2.3365464)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.9757203
+turn = 132.55463
+
+[node name="Deko94" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243.43037, 0.45000002, -2.4172409)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.7083819
+turn = 33.54215
+
+[node name="Deko95" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.11217, 0.45000002, -2.6210527)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.9975792
+turn = 131.69418
+
+[node name="Deko96" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.41382, 0.45000002, -2.4189327)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.7767063
+turn = 198.47679
+
+[node name="Deko97" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.74083, 0.45000002, -2.3735902)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.83830106
+turn = 191.12668
+
+[node name="Deko98" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.63614, 0.45000002, -3.097429)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.6792569
+turn = 303.4715
+
+[node name="Deko99" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260.83783, 0.45000002, -3.2316105)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.67925364
+turn = 306.55112
+
+[node name="Deko100" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.3, 8.828394, -14.2817)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.88374054
+turn = 248.01532
+
+[node name="Deko101" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 242.29755, 9.261917, -14.05421)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.7928704
+turn = 313.59164
+
+[node name="Deko102" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234.8, 7.775086, -12.230663)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 1.0590236
+turn = 0.056490414
+
+[node name="Deko103" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.50018, 8.963927, -12.035126)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 1.0762725
+turn = 36.21592
+
+[node name="Deko104" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 241.78326, 8.58512, -12.162163)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.91987693
+turn = 192.76987
+
+[node name="Wasserfall3" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.37999, 7.9, -10.2)
+script = ExtResource("26_xe21b")
+width = 5.0
+height = 9.0
+
+[node name="Deko105" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.92, 9.665271, -14.480907)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.9620011
+turn = 175.6072
+
+[node name="Deko106" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 254.81514, 10.225241, -14.37409)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.96068335
+turn = 15.279428
+
+[node name="Deko107" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.42, 8.480209, -12.570368)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.7576865
+turn = 200.37308
+
+[node name="Deko108" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 253.33514, 10.130576, -12.511347)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.92505807
+turn = 261.8393
+
+[node name="Deko109" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.58, 0.8, -6.4)
+script = ExtResource("25_1nfq3")
+model = "tree_giant"
+size = 0.75
+turn = 183.3439
+
+[node name="Deko110" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 238.22, 0.4, -5.4)
+script = ExtResource("25_1nfq3")
+model = "mush_big"
+size = 0.8
+turn = 230.33678
+
+[node name="Deko111" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.7, 0.4, -2.4)
+script = ExtResource("25_1nfq3")
+model = "totem_drum"
+size = 1.1
+turn = 77.88937
+
+[node name="Deko112" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 255.7, 0.4, -2.4)
+script = ExtResource("25_1nfq3")
+model = "totem_drum"
+size = 1.1
+turn = 186.0579
+
+[node name="Deko113" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276.1, 11.144176, -11.809715)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 1.0028675
+turn = 350.2321
+
+[node name="Deko114" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 283.46115, 17.071165, -12.643248)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.93977153
+turn = 36.75562
+
+[node name="Deko115" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.63382, 19.020916, -12.373634)
+script = ExtResource("25_1nfq3")
+size = 0.8704714
+turn = 285.56888
+
+[node name="Deko116" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.42975, 19.246353, -12.4639)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.84734917
+turn = 199.97443
+
+[node name="Deko117" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302.21344, 18.933065, -12.917231)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.86078024
+turn = 93.727165
+
+[node name="Deko118" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275.6, 9.786201, -9.990482)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.672982
+turn = 303.2433
+
+[node name="Deko119" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280.0748, 14.056198, -10.314398)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.7675284
+turn = 62.471855
+
+[node name="Deko120" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 283.65695, 16.359667, -9.726423)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.860474
+turn = 160.15163
+
+[node name="Deko121" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.18338, 18.160318, -10.047413)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 1.0157748
+turn = 9.272177
+
+[node name="Deko122" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 291.3921, 18.286661, -10.371527)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.6415738
+turn = 29.654577
+
+[node name="Deko123" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 295.30756, 18.427298, -10.218026)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 1.0648599
+turn = 96.54687
+
+[node name="Deko124" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300.51175, 18.417383, -10.580696)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.7087855
+turn = 261.97995
+
+[node name="Wasserfall4" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.6, 17.7, -4.35)
+script = ExtResource("26_xe21b")
+width = 3.4
+height = 17.7
+
+[node name="Deko125" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.1, 16.8, -5.4982953)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.8457341
+turn = 126.822426
+
+[node name="Deko126" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.6, 15.95, -2.945414)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.9505726
+turn = 280.84256
+
+[node name="Deko127" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.63522, 15.95, -2.8010392)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.7514985
+turn = 309.84683
+
+[node name="Deko128" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.1, 16.8, -4.9260077)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.88298595
+turn = 21.814255
+
+[node name="Deko129" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.6, 15.95, -3.0838952)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.8012759
+turn = 188.02946
+
+[node name="Deko130" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.11743, 15.95, -2.780323)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.8970594
+turn = 2.540322
+
+[node name="Deko131" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.1, 20.950161, -14.728148)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.8797813
+turn = 260.11063
+
+[node name="Deko132" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.08932, 22.113209, -15.374363)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 1.0149186
+turn = 176.30586
+
+[node name="Deko133" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.6, 20.045933, -12.318367)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.6810148
+turn = 67.19171
+
+[node name="Deko134" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.3135, 20.381025, -12.306846)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 1.036078
+turn = 47.301304
+
+[node name="Deko135" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.76364, 21.058107, -12.570122)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.9840575
+turn = 113.12865
+
+[node name="Deko136" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.7804, 21.64599, -12.326658)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.91690516
+turn = 177.18541
+
+[node name="Wasserfall5" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.1, 21.4, -10.2)
+script = ExtResource("26_xe21b")
+width = 6.0
+height = 15.0
+
+[node name="Deko137" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.17, 22.637411, -14.374821)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.79682606
+turn = 183.47801
+
+[node name="Deko138" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.48676, 21.490896, -14.844276)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.84543
+turn = 253.27141
+
+[node name="Deko139" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361.67, 21.84637, -12.639098)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.9086958
+turn = 199.04385
+
+[node name="Deko140" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.31357, 21.335148, -12.58044)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 1.0798956
+turn = 342.20328
+
+[node name="Deko141" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.08237, 20.707401, -12.853251)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.8336224
+turn = 333.7415
+
+[node name="Deko142" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 372.0735, 20.246511, -12.617748)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.61734754
+turn = 12.481707
+
+[node name="Deko143" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 3.80499, -4.8006516)
+script = ExtResource("25_1nfq3")
+size = 0.94930655
+turn = 319.38113
+
+[node name="Deko144" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.092802, 3.508723, -4.530028)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 1.0460405
+turn = 119.89307
+
+[node name="Deko145" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8531866, 3.22165, -5.010633)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.8570524
+turn = 270.7869
+
+[node name="Deko146" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24369359, 2.4606173, -4.54813)
+script = ExtResource("25_1nfq3")
+size = 0.96308005
+turn = 95.541115
+
+[node name="Deko147" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1574907, 1.5718547, -5.4076743)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.8811452
+turn = 163.66455
+
+[node name="Deko148" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.412001, 0.9, -4.8904724)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.9860737
+turn = 258.95282
+
+[node name="Deko149" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.047108, 0.9, -5.029426)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.79112434
+turn = 179.12646
+
+[node name="Deko150" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.049633, 0.9, -5.0409455)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.79398316
+turn = 101.53316
+
+[node name="Deko151" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.399027, 0.9, -4.410413)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.9014251
+turn = 157.51213
+
+[node name="Deko152" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.99016, -2.604642)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.89573056
+turn = 114.92153
+
+[node name="Deko153" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.557307, 2.794272, -2.586968)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.7071883
+turn = 5.0216875
+
+[node name="Deko154" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2947407, 2.4924827, -2.8706884)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.966524
+turn = 283.46204
+
+[node name="Deko155" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8519, 2.3000488, -2.620657)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.9088292
+turn = 282.383
+
+[node name="Deko156" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7429183, 1.9041251, -2.7799144)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 1.0652621
+turn = 218.56831
+
+[node name="Deko157" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2867477, 1.2893826, -3.205706)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.66421247
+turn = 267.9149
+
+[node name="Deko158" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.570286, 0.65222746, -3.2843654)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.63005793
+turn = 278.6929
+
+[node name="Deko159" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.93611, 0.14359602, -2.4430542)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 1.0040371
+turn = 4.3968787
+
+[node name="Deko160" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.724743, 0.05, -3.2664409)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.96769613
+turn = 225.00154
+
+[node name="Deko161" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.441106, 0.05, -3.1195354)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0343643
+turn = 204.48941
+
+[node name="Deko162" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.596746, 0.05, -3.16465)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.6238332
+turn = 355.09363
+
+[node name="Deko163" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.618183, 0.05, -2.3464155)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.97371715
+turn = 258.39313
+
+[node name="Deko164" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.209818, 0.05, -3.1015756)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 1.037124
+turn = 156.12285
+
+[node name="Deko165" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 9.838946, -13.549902)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.954667
+turn = 202.12805
+
+[node name="Deko166" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.963835, 9.397639, -13.493592)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.95946556
+turn = 325.75183
+
+[node name="Deko167" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.725181, 9.020048, -13.406381)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.8234835
+turn = 156.64236
+
+[node name="Deko168" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.701681, 8.297413, -13.996063)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.71744466
+turn = 234.28445
+
+[node name="Deko169" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 9.010768, -11.550922)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.75589406
+turn = 221.12202
+
+[node name="Deko170" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.383693, 8.826047, -11.634409)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.8656113
+turn = 226.83476
+
+[node name="Deko171" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.622066, 8.525335, -10.918687)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.7285837
+turn = 49.678852
+
+[node name="Deko172" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.120867, 8.364922, -10.80911)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 1.0810897
+turn = 359.26236
+
+[node name="Deko173" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8529959, 8.083086, -10.872448)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.7539785
+turn = 54.322014
+
+[node name="Deko174" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4329393, 7.6330376, -10.958389)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.7206613
+turn = 33.457397
+
+[node name="Wasserfall6" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 7.6, -9.5)
+script = ExtResource("26_xe21b")
+width = 4.5
+height = 12.6
+
+[node name="Deko175" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 8.021254, -13.474882)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.9385878
+turn = 282.8346
+
+[node name="Deko176" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.241346, 8.680379, -13.575594)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.97896826
+turn = 54.524857
+
+[node name="Deko177" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 7.127296, -11.662184)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.9125881
+turn = 254.18834
+
+[node name="Deko178" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.579779, 7.6223006, -11.314053)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.7962115
+turn = 355.1905
+
+[node name="Deko179" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.27025, 7.9591312, -11.811064)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.75597674
+turn = 65.823616
+
+[node name="Deko180" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.344425, 8.4144125, -11.313553)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 1.0263752
+turn = 233.5994
+
+[node name="Deko181" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0.98055553, -5.283624)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.7842971
+turn = 73.121956
+
+[node name="Deko182" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.11626, 1.2481389, -5.4766965)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.94980925
+turn = 203.3804
+
+[node name="Deko183" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.40275, 1.5, -5.104469)
+script = ExtResource("25_1nfq3")
+size = 0.76234895
+turn = 153.30305
+
+[node name="Deko184" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0.10053498, -3.0563772)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 1.0586896
+turn = 160.41684
+
+[node name="Deko185" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.545635, 0.2757421, -2.4793215)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.656757
+turn = 275.8501
+
+[node name="Deko186" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.10219, 0.5436863, -3.1725948)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.9408267
+turn = 24.391459
+
+[node name="Deko187" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.456757, 0.65000004, -2.7527795)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.9207139
+turn = 165.60977
+
+[node name="Deko188" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.578518, 0.65000004, -2.8663568)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.665501
+turn = 264.92432
+
+[node name="Deko189" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.2, 1.5, -4.5419054)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 1.0360119
+turn = 266.75034
+
+[node name="Deko190" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.7, 0.65000004, -2.5014966)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.7470443
+turn = 192.81909
+
+[node name="Deko191" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.20998, 0.65000004, -2.9223435)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 1.014689
+turn = 257.9138
+
+[node name="Deko192" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106.6, 6.5, -5.4740496)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.9313905
+turn = 337.5794
+
+[node name="Deko193" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.7602, 6.5, -5.054986)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.8782393
+turn = 300.9814
+
+[node name="Deko194" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.48147, 6.5, -5.0748754)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.9760067
+turn = 94.08379
+
+[node name="Deko195" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.74219, 6.5, -5.5313997)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.7179724
+turn = 219.19394
+
+[node name="Deko196" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.761826, 6.5, -4.546531)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.84057355
+turn = 351.0613
+
+[node name="Deko197" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106.1, 5.65, -2.4731426)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.93148446
+turn = 127.02103
+
+[node name="Deko198" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.15953, 5.65, -2.830077)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 1.0555509
+turn = 72.11676
+
+[node name="Deko199" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.81872, 5.65, -2.930054)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 1.0800058
+turn = 320.80795
+
+[node name="Deko200" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.935295, 5.65, -2.9184895)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.67633045
+turn = 339.93134
+
+[node name="Deko201" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.82117, 5.65, -2.8896546)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.75799406
+turn = 328.5905
+
+[node name="Deko202" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.781715, 5.65, -2.649095)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.9655281
+turn = 188.2146
+
+[node name="Deko203" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.74586, 5.65, -2.7379284)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.724729
+turn = 206.0585
+
+[node name="Deko204" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.79999, 6.5, -4.7359486)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.755095
+turn = 291.31885
+
+[node name="Deko205" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.42749, 5.1841874, -5.5038238)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.917182
+turn = 8.865123
+
+[node name="Deko206" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.30646, 2.2342658, -5.2756386)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.8915744
+turn = 108.993645
+
+[node name="Deko207" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181.29999, 5.65, -3.2102292)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.76966375
+turn = 296.2919
+
+[node name="Deko208" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.4933, 5.65, -2.382156)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 1.0815749
+turn = 21.663416
+
+[node name="Deko209" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.51608, 4.2746716, -2.5672321)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 1.0311337
+turn = 151.05092
+
+[node name="Deko210" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.98276, 2.442424, -2.6322355)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.7411352
+turn = 285.77786
+
+[node name="Deko211" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.54065, -0.36133942, -2.4236815)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 1.0440439
+turn = 197.68413
+
+[node name="Deko212" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.6, 5.6, -3.4)
+script = ExtResource("25_1nfq3")
+model = "arch"
+size = 0.9
+
+[node name="Deko213" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.6, 5.1312623, -14.450548)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7426065
+turn = 131.6914
+
+[node name="Deko214" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.1, 4.1944337, -11.801466)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0569887
+turn = 133.54784
+
+[node name="Deko215" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200.8139, 4.7370176, -12.218964)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.97101235
+turn = 258.34262
+
+[node name="Wasserfall7" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 207.5, 5.2, -10.2)
+script = ExtResource("26_xe21b")
+width = 4.2
+height = 10.2
+
+[node name="Deko216" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211.6, 6.329782, -14.498129)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.9098542
+turn = 231.36299
+
+[node name="Deko217" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 218.2698, 5.2597194, -14.2629)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.82779366
+turn = 251.80807
+
+[node name="Deko218" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211.1, 5.542412, -12.545927)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.76285625
+turn = 268.49652
+
+[node name="Deko219" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 213.69505, 5.1697555, -12.656063)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.9430643
+turn = 271.88858
+
+[node name="Deko220" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217.03952, 4.6064844, -12.008731)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.93541455
+turn = 141.6956
+
+[node name="Deko221" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.6, 0.9722449, -5.052383)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.7910441
+turn = 203.20708
+
+[node name="Deko222" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.80426, 1.2392567, -5.3607254)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.91302866
+turn = 347.69403
+
+[node name="Deko223" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.1, 0.09489796, -2.9609916)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.9844184
+turn = 266.4644
+
+[node name="Deko224" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223.28702, 0.29586467, -3.2190058)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.69591147
+turn = 157.44513
+
+[node name="Deko225" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.2, 1.3, -5.390747)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.89199996
+turn = 194.08171
+
+[node name="Deko226" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 268.74142, 1.3, -5.2057595)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.75213397
+turn = 275.69733
+
+[node name="Deko227" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.39606, 1.3, -4.809843)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 0.8754114
+turn = 331.8741
+
+[node name="Deko228" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263.7, 0.45000002, -2.5859475)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.82023954
+turn = 324.9293
+
+[node name="Deko229" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.92535, 0.45000002, -3.2311404)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.66570747
+turn = 153.58778
+
+[node name="Deko230" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 272.15485, 0.45000002, -3.2278895)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.602523
+turn = 75.27688
+
+[node name="Deko231" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275.7432, 0.45000002, -3.2694168)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.81270397
+turn = 26.722357
+
+[node name="Deko232" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.1, 16.8, -5.570957)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.7103299
+turn = 17.27647
+
+[node name="Deko233" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 303.907, 16.8, -4.792363)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7244505
+turn = 315.57623
+
+[node name="Deko234" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 308.60745, 16.8, -5.3810143)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.7807565
+turn = 230.64081
+
+[node name="Deko235" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 297.6, 15.95, -2.8290575)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.6459334
+turn = 285.04898
+
+[node name="Deko236" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299.9287, 15.95, -2.529964)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.803624
+turn = 280.68176
+
+[node name="Deko237" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 303.74475, 15.95, -2.7972114)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.83774406
+turn = 336.03427
+
+[node name="Deko238" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 306.2063, 15.95, -2.8796258)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.9752954
+turn = 224.73798
+
+[node name="Wasserfall8" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 319.1, 18.5, -9)
+script = ExtResource("26_xe21b")
+width = 6.0
+height = 24.0
+
+[node name="Deko239" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 306.6, 19.8, -12.753766)
+script = ExtResource("25_1nfq3")
+size = 0.90981853
+turn = 175.0101
+
+[node name="Deko240" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 306.1, 18.95, -10.822878)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.90741736
+turn = 212.68149
+
+[node name="Deko241" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 309.50958, 18.95, -10.55538)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 1.0611691
+turn = 265.21185
+
+[node name="Deko242" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.8, 19.969591, -13.761246)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7502882
+turn = 90.272125
+
+[node name="Deko243" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.5052, 20.837446, -12.789293)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.8481587
+turn = 105.20407
+
+[node name="Deko244" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385.73068, 21.790985, -13.232636)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7323541
+turn = 303.487
+
+[node name="Deko245" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 392.40692, 22.932505, -13.135223)
+script = ExtResource("25_1nfq3")
+model = "tree_oak_b"
+size = 0.885409
+turn = 184.32248
+
+[node name="Deko246" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.3, 19.05969, -10.53227)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.98289967
+turn = 87.48317
+
+[node name="Deko247" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.88812, 19.553425, -11.001347)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 0.98132265
+turn = 258.02255
+
+[node name="Deko248" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330.82922, 20.222424, -11.284712)
+script = ExtResource("25_1nfq3")
+model = "mush_glow"
+size = 0.7584735
+turn = 185.41895
+
+[node name="Deko249" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385.4594, 20.890797, -10.792687)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 0.8969928
+turn = 83.6902
+
+[node name="Deko250" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390.6033, 21.801476, -10.952316)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.6704187
+turn = 158.59685
+
+[node name="Deko251" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.6, 16.8, -4.6620502)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.95998037
+turn = 125.76308
+
+[node name="Deko252" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.1, 15.95, -2.6460695)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 1.0844631
+turn = 96.4402
+
+[node name="Deko253" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384.1, 16.8, -5.2961054)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.844791
+turn = 104.69564
+
+[node name="Deko254" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.8451, 16.860298, -5.074431)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.7551111
+turn = 276.88846
+
+[node name="Deko255" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 392.95972, 17.286905, -4.52501)
+script = ExtResource("25_1nfq3")
+model = "mush_violet"
+size = 0.81313425
+turn = 323.07202
+
+[node name="Deko256" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 396.64117, 17.7611, -4.447571)
+script = ExtResource("25_1nfq3")
+model = "tree_blossom"
+size = 0.88194877
+turn = 209.41858
+
+[node name="Deko257" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400.266, 18.26164, -5.0428133)
+script = ExtResource("25_1nfq3")
+model = "tree_teal"
+size = 1.0490515
+turn = 101.815636
+
+[node name="Deko258" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 404.3903, 18.80932, -5.386973)
+script = ExtResource("25_1nfq3")
+model = "tree_fir"
+size = 0.9168415
+turn = 183.48975
+
+[node name="Deko259" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.6, 15.95, -2.6803582)
+script = ExtResource("25_1nfq3")
+model = "rock_c"
+size = 0.79351366
+turn = 334.77618
+
+[node name="Deko260" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 386.03882, 15.95, -3.043386)
+script = ExtResource("25_1nfq3")
+model = "bush_a"
+size = 0.64102834
+turn = 190.06656
+
+[node name="Deko261" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.63385, 15.99259, -2.5989242)
+script = ExtResource("25_1nfq3")
+model = "mush_red"
+size = 0.9232804
+turn = 87.423775
+
+[node name="Deko262" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 392.4198, 16.373318, -2.7418082)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.9640651
+turn = 112.27222
+
+[node name="Deko263" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 394.6361, 16.645329, -2.383733)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 0.64371663
+turn = 334.61612
+
+[node name="Deko264" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 397.18222, 16.984896, -2.440257)
+script = ExtResource("25_1nfq3")
+model = "bush_c"
+size = 1.0031668
+turn = 36.727825
+
+[node name="Deko265" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 399.5229, 17.30871, -2.8215528)
+script = ExtResource("25_1nfq3")
+model = "fern"
+size = 0.60641354
+turn = 275.3404
+
+[node name="Deko266" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 402.26764, 17.684439, -3.0875037)
+script = ExtResource("25_1nfq3")
+model = "rock_a"
+size = 1.0991397
+turn = 286.0867
+
+[node name="Deko267" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 406.1029, 18.163748, -2.3537064)
+script = ExtResource("25_1nfq3")
+model = "stump"
+size = 1.0053416
+turn = 94.74937
+
+[node name="Deko268" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 408.3112, 18.395515, -3.2831426)
+script = ExtResource("25_1nfq3")
+model = "bush_b"
+size = 0.7992948
+turn = 199.09708
+
+[node name="Deko269" type="Node3D" parent="Deko"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 396.1, 16.5, -5.5)
+script = ExtResource("25_1nfq3")
+model = "tree_giant"
+size = 0.8
+turn = 194.42413
 
 [node name="Sammeln" type="Node3D" parent="."]
 
 [node name="Muenze1" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.6, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze2" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 1, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze3" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.399998, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze4" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 1, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.799995, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze5" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 1, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.2, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze6" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 1.6, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.2, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze7" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 2.4228992, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.799995, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze8" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.7, 2.9314792, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.4, 1.8000001, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze9" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 2.9314792, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 1.8000001, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Kristall1" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.9, 1.9, 0)
+script = ExtResource("27_weqe4")
+kind = "gem"
 
 [node name="Muenze10" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.9, 2.4228992, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.3, 6.7, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Muenze11" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144.6, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze12" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.90001, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze13" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.2, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze14" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 166.8, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze15" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.1, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze16" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.40001, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze17" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.7, 6.7, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze18" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.8, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze19" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze20" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.2, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze21" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.3, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze22" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.5, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze23" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.7, 13.1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Kristall2" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.3, 13.4, 0)
+script = ExtResource("27_weqe4")
+kind = "gem"
+
+[node name="Muenze24" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.5, 18.5, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze25" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.7, 18.5, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze26" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.80002, 22.3, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze27" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 22.3, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze28" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.2, 23.3, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze29" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.4, 23.3, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze30" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.4, 22.5, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze31" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.6, 22.5, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze32" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze33" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze34" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze35" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze36" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.4, 1, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze37" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 1.6, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze38" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.6, 2.4228992, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze39" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.7, 2.9314792, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze40" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 2.9314792, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze41" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.9, 2.4228992, 0)
+script = ExtResource("27_weqe4")
+
+[node name="Muenze42" type="Node3D" parent="Sammeln"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.6, 0)
-script = ExtResource("24_gjf2k")
+script = ExtResource("27_weqe4")
 
 [node name="Fund1" type="Node3D" parent="Sammeln"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 3.4, 0)
-script = ExtResource("24_gjf2k")
+script = ExtResource("27_weqe4")
 kind = "karte:pilz"
 
-[node name="Muenze12" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 3.4, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze43" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.1, 3.4, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze13" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.1, 3.4, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze44" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.2, 3.4, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze14" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.2, 3.4, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze45" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.3, 3.4, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze15" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.5, 6.6, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze46" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.6, 6.6, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze16" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.6, 6.6, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze47" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.7, 6.6, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Stern1" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 13.2, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125.1, 13.2, 0)
+script = ExtResource("27_weqe4")
 kind = "star"
 
-[node name="Muenze17" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 5.4, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze48" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.1, 5.4, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze18" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97, 3.4, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze49" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.1, 3.4, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze19" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 1.2, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze50" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.1, 1.2, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze20" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.4, 2.2, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze51" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214.5, 2.2, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze21" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.5, 2.8928204, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze52" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 215.6, 2.8928204, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze22" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.6, 2.8928204, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze53" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216.7, 2.8928204, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze23" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.7, 2.2, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze54" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217.79999, 2.2, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Stern2" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 12, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.1, 12, 0)
+script = ExtResource("27_weqe4")
 kind = "star"
 
 [node name="Fund2" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.5, 3.6, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224.6, 3.6, 0)
+script = ExtResource("27_weqe4")
 kind = "karte:schleim"
 
 [node name="Fund3" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0.95, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223.1, 0.95, 0)
+script = ExtResource("27_weqe4")
 kind = "pflanze:himbeere"
 
 [node name="Stern3" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 23.4, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 319.1, 23.4, 0)
+script = ExtResource("27_weqe4")
 kind = "star"
 
-[node name="Muenze24" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze55" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313.1, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze25" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.15, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze56" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 314.25, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze26" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188.3, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze57" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 315.40002, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze27" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.45, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze58" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 316.55, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze28" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.6, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze59" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.7, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze29" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.75, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze60" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318.85, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze30" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.9, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze61" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze31" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.05, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze62" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321.15002, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze32" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.2, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze63" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322.3, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze33" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.35, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze64" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.45, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze34" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.5, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze65" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.6, 17.1, 0)
+script = ExtResource("27_weqe4")
 
-[node name="Muenze35" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.65, 17.1, 0)
-script = ExtResource("24_gjf2k")
+[node name="Muenze66" type="Node3D" parent="Sammeln"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.75, 17.1, 0)
+script = ExtResource("27_weqe4")
 
 [node name="Fund4" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202.5, 18.9, 0)
-script = ExtResource("24_gjf2k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.6, 18.9, 0)
+script = ExtResource("27_weqe4")
 kind = "fossil:ammonit"

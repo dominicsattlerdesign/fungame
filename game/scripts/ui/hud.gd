@@ -95,10 +95,10 @@ func quiz_los(): qz_bar.value = 0; qz_bar.modulate = Color.WHITE; qz_info.text =
 func quiz_progress(sel: int, k: float, at: Array): qz_bar.value = k; if qz.visible and sel < 0 and (at[0] >= 0) != (at[1] >= 0) or (at[0] != at[1] and at[0] >= 0 and at[1] >= 0): hint("Entscheidet gemeinsam: Stellt euch beide zur selben Antwort!", 0.6)
 func quiz_result(ok: bool, t: String): qz_q.text = ("Richtig! " if ok else "") + t; qz_q.add_theme_color_override("font_color", Color("2a8a3a") if ok else Color("b8452a")); qz_bar.visible = false; qz_info.visible = false; qz_who.text = ""; qz_n.text = ""; qz.reset_size(); Ui.pop(qz)
 func quiz_hide(): qz.visible = false
-func boss(hp: int, name_ := "", bild := ""):
+func boss(hp: int, name_ := "", bild := "", voll := 3):
 	if name_ != "": boss_n.text = name_; boss_i.texture = load("res://art/sprites/%s.png" % bild); boss_b.reset_size(); boss_b.position.x = 960 - boss_b.size.x / 2
 	boss_b.visible = hp >= 0; for c in boss_h.get_children(): c.queue_free()
-	for i in 3: boss_h.add_child(Ui.tex("ui_herz" if i < hp else "ui_herz_leer", 56))
+	for i in voll: boss_h.add_child(Ui.tex("ui_herz" if i < hp else "ui_herz_leer", 56 if voll < 4 else 46))
 # --- Fenster
 func open(c: Control) -> Control: busy = true; get_tree().paused = true; c.process_mode = Node.PROCESS_MODE_ALWAYS; c.add_to_group("modal"); add_child(c); return c
 func close(c: Control): c.queue_free(); await get_tree().physics_frame; await get_tree().physics_frame; get_tree().paused = false; busy = false

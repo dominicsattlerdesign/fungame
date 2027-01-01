@@ -15,6 +15,7 @@ signal flag_changed(n: String, v: bool)
 @export var max_x := 200.0
 @export var water_y := -5.0
 @export var versatz := PackedVector3Array()   ## eingefügte Kletterabschnitte: ab x (alt) verschoben um (y, z)
+@export var strecken: Array = []               ## zusätzliche Spielabschnitte (Sammeltor, Arena, Sortiermaschine …), für den Spieltest
 @export var steige: Array = []                 ## Kletterwege für den automatischen Spieltest
 var players: Array[Player] = []
 var cam := CamRig.new()
@@ -37,7 +38,7 @@ func _ready():
 	mood = find_children("*", "Mood", true, false)[0]
 	Laubdach.bauen(self); hud = Hud.new(); add_child(hud); dialog = Dialog.new(); add_child(dialog); cam.lvl = self; add_child(cam)
 	for i in 2: var p := Player.new(); add_child(p); players.append(p); p.setup(i, self)
-	cp = Game.data.checkpoint if Game.data.checkpoint == 0 or Game.data.checkpoint >= 10 else Game.data.checkpoint * 10; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()
+	cp = Game.data.checkpoint if Game.data.checkpoint == 0 or Game.data.checkpoint >= 5 else Game.data.checkpoint * 10; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()
 	Game.toast.connect(hud.toast); Inp.devices_changed.connect(_devices)
 func _devices():
 	if not is_instance_valid(hud): return

@@ -10,7 +10,7 @@ func _process(d): l.position.y = maxf(l.position.y - d * 62, 1000 - l.size.y)
 var fr: Array = []
 func _freunde(v: Node3D):
 	var x := 6.0
-	for a in [["koenig", 3.2, -3.4], ["krake", 3.4, -3.8], ["eule", 1.5, 0.2], ["trex", 3.8, -3.8], ["igel", 1.0, 1.4], ["frosch", 1.0, 1.0], ["trike", 2.0, -0.6], ["uhrmacher", 3.2, -3.6], ["hamster", 1.1, 1.3], ["lebkuchen", 1.5, 0.4], ["kaiserin", 3.4, -3.2], ["mondmaus", 1.4, 1.2], ["putzbot", 2.8, -2.4], ["alien", 1.5, 0.9]]:
+	for a in [["koenig_froh", 3.2, -3.4], ["krake_froh", 3.4, -3.8], ["eule", 1.5, 0.2], ["trex_froh", 3.8, -3.8], ["igel", 1.0, 1.4], ["frosch", 1.0, 1.0], ["trike", 2.0, -0.6], ["uhrmacher_froh", 3.2, -3.6], ["hamster", 1.1, 1.3], ["lebkuchen", 1.5, 0.4], ["kaiserin_froh", 3.4, -3.2], ["mondmaus", 1.4, 1.2], ["putzbot_froh", 2.8, -2.4], ["alien", 1.5, 0.9]]:
 		var s := CreatureSprite.new(); v.add_child(s); s.setup(a[0], a[1]); s.position = Vector3(x, 0.1, a[2]); s.facing = 1.0 if x < 17 else -1.0; s.breathe = 2.2; fr.append(s); x += 1.45
 var ct := 0.0
 func _physics_process(d):

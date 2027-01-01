@@ -6,7 +6,7 @@ func build():
 	var info := Ui.label("Wähle eine Karte aus!", 30); info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; info.custom_minimum_size = Vector2(1500, 46); info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	section("Kreaturen  %d/%d" % [Game.data.karten.size(), Game.CARDS.size()]); var g := GridContainer.new(); g.columns = 16; g.add_theme_constant_override("h_separation", 8); g.add_theme_constant_override("v_separation", 8); box.add_child(g)
 	for id in Game.CARDS:
-		var has: bool = Game.data.karten.has(id); var b := Button.new(); b.custom_minimum_size = Vector2(98, 92); var t := Ui.tex(id, 72); t.set_anchors_preset(Control.PRESET_FULL_RECT); t.offset_left = 7; t.offset_right = -7; t.offset_top = 6; t.offset_bottom = -6; t.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(t); if not has: t.modulate = Color(0.12, 0.08, 0.25, 0.35)
+		var has: bool = Game.data.karten.has(id); var b := Button.new(); b.custom_minimum_size = Vector2(98, 92); var t := Ui.tex(id + "_froh" if has and ResourceLoader.exists("res://art/sprites/%s_froh.png" % id) else id, 72); t.set_anchors_preset(Control.PRESET_FULL_RECT); t.offset_left = 7; t.offset_right = -7; t.offset_top = 6; t.offset_bottom = -6; t.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(t); if not has: t.modulate = Color(0.12, 0.08, 0.25, 0.35)
 		b.focus_entered.connect(func(): info.text = "%s: %s" % [Game.CARDS[id].name, Game.CARDS[id].text] if has else "Noch nicht entdeckt. Schaut euch gut um!"; Snd.sfx("ui_move", -8)); b.mouse_entered.connect(b.grab_focus); g.add_child(b); if first == null: first = b
 	box.add_child(info); var two := Ui.hbox(60); box.add_child(two)
 	for k in [["Pflanzen", Game.PLANTS, "pflanzen", "ui_blume"], ["Fossilien", Game.FOSSILS, "fossilien", "ui_fossil"]]:
