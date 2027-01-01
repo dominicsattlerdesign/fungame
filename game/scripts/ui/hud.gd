@@ -77,6 +77,8 @@ func _process(d):
 func hint(t: String, dur := 4.0):
 	if Level.me.dialog and Level.me.dialog.active: return
 	if hint_l.text != t: Game.speak(t) if dur > 1.5 else null; hint_p.modulate.a = 0.0 if not hint_p.visible else 0.6
+	var lang := hint_l.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, hint_l.get_theme_font_size("font_size")).x > 1380.0   # lange Hinweise auf zwei Zeilen umbrechen
+	hint_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if lang else TextServer.AUTOWRAP_OFF; hint_l.custom_minimum_size.x = 1180.0 if lang else 0.0
 	hint_l.text = t; hint_t = maxf(dur, 0.5)
 func toast(t: String, ic := "stern"):
 	var p := Ui.panel(Color("fff0b8"), 28, 12); var h := Ui.hbox(12); p.add_child(h); h.add_child(Ui.tex("ui_" + ic, 56)); var l := Ui.label(t, 30); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = 380; h.add_child(l); toasts.add_child(p); p.modulate.a = 0; var tw := p.create_tween(); tw.tween_property(p, "modulate:a", 1.0, 0.25); tw.tween_interval(3.2); tw.tween_property(p, "modulate:a", 0.0, 0.4); tw.tween_callback(p.queue_free)

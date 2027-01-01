@@ -215,6 +215,7 @@ func waage(x: float, y: float, c: float, k1: String):
 ## F Parcours über dem Abgrund: Teile wie beim Klettern, dazu i = Insel zum Verschnaufen (Breite)
 func parcours(x: float, y: float, c: float, w: float, teile: Array, text: String):
 	var P := _anfang(x, y, w, c); var X := P.x; var Y := P.y; _boden(X, X + 7, Y); _boden(X + w - 6, X + w, Y); _kulisse_luft(X, Y, w); var weg := _teile(X, Y, "lauf%d" % _sn, teile)
+	if Welt.cur == "wald": for t in teile: if t[0] == "p": g([X + t[1] - 2.0, Y + t[2] - 3.4, X + t[1], Y + t[2] - 3.0, X + t[1] + 2.0, Y + t[2] - 3.5], {"solid": false, "path": false, "z": -0.9, "back": 1.4, "bottom": Y - 14.0}, 0.0)
 	for t in teile: if t[0] in ["s", "t"]: coins(X + t[1] - 0.6, Y + t[2] + 1.2, 2, 0.0, 1.2)
 	zone(X + 4, Y + 2, 6, text, {"hint_time": 7.0}); _fertig({"art": "lauf", "x": X, "ende": X + w, "y": Y, "weg": weg})
 ## G Riffsuche (nur Meer): Scherben hinter Strömungen, in einer Grotte und über dem Riff

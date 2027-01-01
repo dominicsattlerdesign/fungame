@@ -397,7 +397,7 @@ func k3(cp: int):
 		check(gone.call(), "Riesenschleim besiegt"); await run([go(115.2)], [go(115.8)], "Tor 2", 30); await klettern(0); await run([go(119)], [go(120)], "Pilzberg", 30)
 	if cp < 4:
 		await kanone(); await run([["frames", 90], go(158.5)], [["frames", 90], go(157.5)], "Zugbrücken", 40)
-	await run([go(177)], [go(176)], "Arena", 60)
+	await run([go(175)], [go(174)], "Arena", 60)
 	await kampf()
 	check(Game.data.costumes.has("m4"), "Belohnung"); await run([go(212.6)], [go(213.4)], "Endportal", 60); await run([["wait", func(): return Game.data.done.has("wald3")]], [], "Kapitelende", 10)
 

@@ -752,12 +752,22 @@ path = false
 seed_ = 363
 
 [node name="Boden17" type="Node3D" parent="Boden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.80002, 0, -0.9)
+script = ExtResource("24_rk56c")
+points = PackedVector2Array(0, 12.9, 2, 13.299999, 4, 12.799999)
+bottom = 1.8999996
+back = 1.4
+solid = false
+path = false
+seed_ = 347
+
+[node name="Boden18" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 3, 10, 2.2, 20, 0.4, 24, 0, 44, 0)
 seed_ = -11
 
-[node name="Boden18" type="Node3D" parent="Boden"]
+[node name="Boden19" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -8.5)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 9, 18, 8, 26, 7)
@@ -766,7 +776,7 @@ solid = false
 path = false
 seed_ = -17
 
-[node name="Boden19" type="Node3D" parent="Boden"]
+[node name="Boden20" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -9)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 7, 14, 8.5)
@@ -775,32 +785,32 @@ solid = false
 path = false
 seed_ = 15
 
-[node name="Boden20" type="Node3D" parent="Boden"]
+[node name="Boden21" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0, 9, 0.6, 16.599998, 0.6)
 seed_ = 38
 
-[node name="Boden21" type="Node3D" parent="Boden"]
+[node name="Boden22" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.7, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0.6, 8.400002, 0.6)
 seed_ = 54
 
-[node name="Boden22" type="Node3D" parent="Boden"]
+[node name="Boden23" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.1, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 5.6, 27.199997, 5.6)
 seed_ = 63
 
-[node name="Boden23" type="Node3D" parent="Boden"]
+[node name="Boden24" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.29999, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 5.6, 4.800003, 5.6, 16.800003, -2.6)
 bottom = -11.599999904632568
 seed_ = 90
 
-[node name="Boden24" type="Node3D" parent="Boden"]
+[node name="Boden25" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.1, 0, -9.5)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 4, 8, 5.5)
@@ -809,7 +819,7 @@ solid = false
 path = false
 seed_ = 107
 
-[node name="Boden25" type="Node3D" parent="Boden"]
+[node name="Boden26" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.1, 0, -9.5)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 5.6, 11, 4)
@@ -818,26 +828,26 @@ solid = false
 path = false
 seed_ = 120
 
-[node name="Boden26" type="Node3D" parent="Boden"]
+[node name="Boden27" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.1, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0, 7, 0.4, 9.600006, 0.4)
 seed_ = 129
 
-[node name="Boden27" type="Node3D" parent="Boden"]
+[node name="Boden28" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262.7, 0, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0.4, 15.899994, 0.4)
 seed_ = 138
 
-[node name="Boden28" type="Node3D" parent="Boden"]
+[node name="Boden29" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296.6, 15.5, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0.4, 14.5, 0.4)
 bottom = -24.5
 seed_ = 154
 
-[node name="Boden29" type="Node3D" parent="Boden"]
+[node name="Boden30" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.1, 15.5, -8.2)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 3.4, 10.8, 3.4)
@@ -847,7 +857,7 @@ solid = false
 path = false
 seed_ = 163
 
-[node name="Boden30" type="Node3D" parent="Boden"]
+[node name="Boden31" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322.3, 15.5, -8.2)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 3.4, 22.8, 7)
@@ -857,14 +867,14 @@ solid = false
 path = false
 seed_ = 180
 
-[node name="Boden31" type="Node3D" parent="Boden"]
+[node name="Boden32" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.1, 15.5, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0.4, 4.5, 0.4)
 bottom = -24.5
 seed_ = 185
 
-[node name="Boden32" type="Node3D" parent="Boden"]
+[node name="Boden33" type="Node3D" parent="Boden"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 382.6, 15.5, 0)
 script = ExtResource("24_rk56c")
 points = PackedVector2Array(0, 0.4, 5.5, 0.4, 27.5, 3)

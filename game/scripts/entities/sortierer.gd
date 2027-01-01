@@ -22,15 +22,16 @@ var reihe: Array = []
 var phase := "aus"       ## aus | kommt | liegt | fliegt | zu
 var t := 0.0
 var ziel := 0
-var hit_r := 1.0
-var mid := 1.3
+var hit_r := 1.15
+var mid := 1.45
 var lampen: Array = []
 var kette := 0
 func build():
 	for i in 2:
-		var s := -1.0 if i == 0 else 1.0; var k := Node3D.new(); k.position = Vector3(s * KORB, 0, -0.9); add_child(k)
+		var s := -1.0 if i == 0 else 1.0; var k := Node3D.new(); k.position = Vector3(s * KORB, 0, -2.0); add_child(k)
 		for q in [[Vector3(3.0, 1.0, 0.18), Vector3(0, 0.5, 0.9)], [Vector3(3.0, 1.5, 0.18), Vector3(0, 0.75, -0.9)], [Vector3(0.18, 1.2, 1.8), Vector3(-1.5, 0.6, 0)], [Vector3(0.18, 1.2, 1.8), Vector3(1.5, 0.6, 0)]]: var m := MeshInstance3D.new(); var b := BoxMesh.new(); b.size = q[0]; m.mesh = b; m.material_override = Mat.get_mat("wood"); m.position = q[1]; k.add_child(m)
-		var la := label(T[thema][i], 92, Vector3(s * KORB, 2.55, -0.9), Color("fff3c8")); la.width = 620; la.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; la.outline_size = 26
+		var br := MeshInstance3D.new(); var bb := BoxMesh.new(); bb.size = Vector3(4.3, 1.5, 0.2); br.mesh = bb; br.material_override = Mat.get_mat("wood"); br.position = Vector3(s * KORB, 3.35, -2.95); add_child(br); for px in [-1.5, 1.5]: var pf := MeshInstance3D.new(); var pb := BoxMesh.new(); pb.size = Vector3(0.2, 3.0, 0.2); pf.mesh = pb; pf.material_override = br.material_override; pf.position = Vector3(s * KORB + px, 1.5, -3.1); add_child(pf)
+		_text(self, T[thema][i], 104, Vector3(s * KORB, 3.35, -2.8), Color("3a1c0c"), Color("fff3d0"), 680)
 	Mat.inst("emitter", self, Vector3(0, 0, -0.1), 0.8); Mat.inst("arch", self, Vector3(0, 0, -2.6), 1.2); var r := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = 1.25; c.bottom_radius = 0.95; c.height = 2.6; r.mesh = c; r.material_override = Mat.get_mat("wood"); r.position = Vector3(0, 7.6, -0.3); add_child(r)
 	for i in anzahl: var l := Mat.inst("orb", self, Vector3((i - (anzahl - 1) / 2.0) * 0.75, 5.7, -1.0), 0.42); l.set_instance_shader_parameter("icol", Color(0.25, 0.22, 0.35)); lampen.append(l)
 func start():
@@ -41,11 +42,15 @@ func start():
 func on_respawn(): if phase == "fliegt": phase = "kommt"; t = 0
 func _neu():
 	d = reihe.pop_front(); reihe.append(d); phase = "kommt"; t = 0; if ding: ding.queue_free()
-	ding = Node3D.new(); add_child(ding); ding.position = Vector3(0, 7, 0.2); var c: Color = Game.COLORS[d[3]].lightened(0.15)
+	ding = Node3D.new(); add_child(ding); ding.position = Vector3(0, 7, 0.2); var c: Color = [Color("ff7a14"), Color("8a55ff")][d[3]]
 	var k := MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 1.05; sm.height = 2.1; k.mesh = sm; k.material_override = Mat.get_mat("bubble"); k.set_instance_shader_parameter("icol", c); ding.add_child(k)
 	if d[1] != "": var s := Sprite3D.new(); s.texture = load("res://art/sprites/%s.png" % d[1]); s.shaded = false; s.position = Vector3(0, -0.1, 0.1); s.pixel_size = 1.5 / maxf(s.texture.get_width(), s.texture.get_height()); s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED; s.render_priority = 2; ding.add_child(s)
-	var l := Label3D.new(); l.text = d[0]; l.font = load("res://art/fonts/Fredoka-Bold.ttf"); l.font_size = 110 if d[1] == "" else 84; l.pixel_size = 0.006; l.outline_size = 34; l.outline_modulate = c.darkened(0.55); l.position = Vector3(0, -0.02 if d[1] == "" else 1.5, 1.1); l.render_priority = 3; l.outline_render_priority = 2; ding.add_child(l)
-	var w := Label3D.new(); w.text = ["Theo", "Ida"][d[3]]; w.font = l.font; w.font_size = 64; w.pixel_size = 0.006; w.outline_size = 26; w.modulate = c.lightened(0.5); w.outline_modulate = c.darkened(0.5); w.position = Vector3(0, -1.35, 1.0); ding.add_child(w)
+	var ring := MeshInstance3D.new(); var to := TorusMesh.new(); to.inner_radius = 1.02; to.outer_radius = 1.22; ring.mesh = to; ring.rotation.x = PI / 2; var rm := StandardMaterial3D.new(); rm.albedo_color = c; rm.emission_enabled = true; rm.emission = c; rm.emission_energy_multiplier = 0.9; ring.material_override = rm; ding.add_child(ring)
+	_text(ding, d[0], 150 if d[1] == "" else 120, Vector3(0, 0.0 if d[1] == "" else 2.25, 1.25), Color.WHITE, Color("2a1f4a"), 400 if d[1] == "" else 0); _text(ding, "für " + ["Theo", "Ida"][d[3]], 92, Vector3(0, 1.62, 1.25), c.lightened(0.35), Color("2a1f4a"))
+func _text(wo: Node3D, t_: String, gr: int, pos: Vector3, f: Color, rand: Color, br := 0):
+	var l := Label3D.new(); l.text = t_; l.font = load("res://art/fonts/Fredoka-Bold.ttf"); l.font_size = gr; l.pixel_size = 0.0058; l.outline_size = 36; l.modulate = f; l.outline_modulate = rand; l.position = pos; l.render_priority = 6; l.outline_render_priority = 5; l.line_spacing = -22
+	if br > 0: l.width = br; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	wo.add_child(l)
 func _physics_process(dt):
 	if ed() or phase == "zu": return
 	t += dt
@@ -55,7 +60,7 @@ func _physics_process(dt):
 			ding.position.y = lerpf(7.0, mid, minf(1.0, ease(t / 0.9, 2.0))); if t > 0.9: phase = "liegt"; Snd.sfx("bubble", -6)
 		"liegt": ding.position.y = mid + sin(t * 2.5) * 0.1
 		"fliegt":
-			var k := t / 0.75; ding.position = Vector3(ziel * KORB * k, mid + sin(k * PI) * 3.4 - 0.5 * k, lerpf(0.2, -0.9, k)); ding.rotation.z -= ziel * dt * 5; if k >= 1.0: _da()
+			var k := t / 0.75; ding.position = Vector3(ziel * KORB * k, mid + sin(k * PI) * 3.4 - 0.5 * k, lerpf(0.2, -2.0, k)); ding.rotation.z -= ziel * dt * 5; if k >= 1.0: _da()
 func _da():
 	var ok: bool = (ziel > 0) == (d[2] == 1); var wo := global_position + Vector3(ziel * KORB, 1.2, 0); ding.queue_free(); ding = null; t = 0; phase = "aus"
 	if ok:

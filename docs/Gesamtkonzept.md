@@ -27,7 +27,20 @@ Beide Spieler können jede Figur wählen. Alle Rätsel brauchen beide.
 | Süßigkeitenland | Die klebrige Allee · Das Tortenschloss | Karamell härten, Wackelpudding, Superhüpfer | Pudding + Bodenschlag, Kirschkanone | Kaiserin Karies-Schreck |
 | Weltraumstation | Oben ist unten · Der einsame Putzroboter | Schwerkraft umdrehen, wenig Gewicht, Laser | Deckenplatte, Schwerefeld mit Strom versorgen | Wischbert 3000, ganz allein |
 
-Bosse laufen nach einem Muster: ausweichen, Ida öffnet den Schutz, Theo ist dran. Drei Runden, danach werden alle Freunde. Zum Schluss feiern alle im Abspann.
+Bosse laufen nach einem Muster: ausweichen, Ida öffnet den Schutz, Theo ist dran. Fünf Treffer in drei Phasen, jede schneller und mit neuen Angriffen (Warnkreise mit Lücken, Sprungketten, Wellen, kleine Helfer). Nach jedem Treffer schützt kurz ein goldener Schild. Im leichten Modus sind es drei Treffer. Danach verwandelt sich der Boss sichtbar und wird ein Freund. Zum Schluss feiern alle im Abspann.
+
+## Zusatzabschnitte
+Jedes Kapitel enthält drei bis vier größere Aufgaben, in jedem Kapitel anders gemischt:
+
+| Abschnitt | Zusammenspiel |
+|---|---|
+| Sammeltor | Lichtscherben auf verschiedenen Wegen suchen: Wolke, Räuberleiter, Zauberlicht, Fels, Takt, Ranke |
+| Getrennte Wege | Ida oben, Theo unten, jeder öffnet dem anderen das nächste Tor |
+| Sortiermaschine | Dinge in den richtigen Korb stoßen: Tiere, Tag und Nacht, Zahlen, Anlaute, Zähne, Himmel |
+| Kreaturen-Arena | mehrere Wellen gemeinsam überstehen |
+| Seilwaage | Theos Gewicht hebt Ida, Idas Kristall holt Theo nach |
+| Hüpfweg | Parcours über dem Abgrund mit der Mechanik der Welt |
+| Riffsuche, Felsenlabyrinth | nur im Meer: Strömungen, Grotte, unsichtbare Scherbe |
 
 ## Gestaltungsregeln
 - **Quiz:** erst lesen, dann wählen. Wer schon auf einem Feld steht, bekommt zusätzlich Zeit.

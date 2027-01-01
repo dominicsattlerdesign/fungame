@@ -21,7 +21,7 @@ Welt 1 wurde mit `scenes/level_builder.tscn` erzeugt, Welt 2–6 mit `scenes/wel
 ## Neue Welt
 1. `scripts/world/welt.gd`: Eintrag mit Texturen, Bäumen, Kleinkram und Farben. `mood.gd`: Lichtstimmung.
 2. `Game.LEVELS` und `Game.WORLDS` ergänzen, Farbe und Bild in `ui/chapters.gd`, Schlusstext in `ui/hud.gd` (`SPL`), Umgebungsgeräusch in `level.gd` (`_umgebung`).
-3. Boss: Eintrag in `BossWelt.D` (Dialoge, Tipps, Belohnungen) und seine Angriffe in `_attack()`.
+3. Boss: Eintrag in `BossWelt.D` (Dialoge, Tipps, Belohnungen) und seine Angriffe in `_attack()`. Dazu ein Bild `<name>_froh.png` für die Zeit nach der Rettung.
 4. Karten, Kostüme, Erfolge in `game.gd`; Bild `art/sprites/<name>.png`.
 
 ## Vor dem Export

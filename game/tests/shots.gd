@@ -4,6 +4,7 @@ func arg(n: String, d := "") -> String:
 	for a in OS.get_cmdline_user_args(): if a.begins_with(n + "="): return a.get_slice("=", 1)
 	return d
 func snap(n: String, frames := 6):
+	if arg("nur") != "" and not n.ends_with(arg("nur")): return
 	if DisplayServer.get_name() == "headless": print("Bild (ohne) ", n); return
 	RenderingServer.render_loop_enabled = true
 	for i in frames: await get_tree().process_frame
@@ -21,16 +22,16 @@ func _ready():
 		if m == "album": mm._win(Album.new())
 		if m == "garderobe": var s := Shop.new(); s.free = true; mm._win(s)
 		await idle(60 if m != "credits" else 600); await snap("menu_" + m, 5); get_tree().quit(); return
-	get_viewport().msaa_3d = Viewport.MSAA_DISABLED; var li := int(arg("level", "0")); Game.data.level = li; ch.call(Game.LEVELS[li].scene); await idle(4); while Level.me == null or Level.me.players.size() < 2: await get_tree().process_frame
+	RenderingServer.render_loop_enabled = false; get_viewport().msaa_3d = Viewport.MSAA_DISABLED; var li := int(arg("level", "0")); Game.data.level = li; ch.call(Game.LEVELS[li].scene); await idle(4); while Level.me == null or Level.me.players.size() < 2: await get_tree().process_frame
 	var L := Level.me; for f in ["intro", "maus", "boss_intro"]: L.set_flag(f, true)
 	await idle(20)
 	if m == "boss": await _boss(L, li); get_tree().quit(); return
 	var xs := arg("xs", "8")
-	if m == "strecken": xs = ",".join(L.strecken.map(func(S): return "%.1f:%.1f,%.1f:%.1f" % [lerpf(S.x, S.ende, 0.28), S.y, lerpf(S.x, S.ende, 0.68), S.y]))
+	if m == "strecken": xs = ",".join(L.strecken.filter(func(S): return arg("art") == "" or S.art == arg("art")).map(_stellen))
 	for q in xs.split(","):
 		var x := float(q.get_slice(":", 0)); var y := L.ground_y(x) if not ":" in q else float(q.get_slice(":", 1)); if y < -900: y = 3.0
 		for i in 2: L.players[i].warp(Vector3(x - 1.2 + i * 2.4, y + 0.1, 0)); L.players[i].inv = 0
-		RenderingServer.render_loop_enabled = m != "strecken"; L.cam.snap(); await idle(int(arg("n", "50"))); RenderingServer.render_loop_enabled = true; if arg("nohint") != "": L.hud.hint_t = 0
+		RenderingServer.render_loop_enabled = false; L.cam.snap(); await idle(int(arg("n", "50"))); if arg("nohint") != "": L.hud.hint_t = 0
 		L.cam.snap()
 		if m == "pause": L.hud.pause(); await idle(30)
 		if m == "summary": L.hud.summary(li); await idle(40)
@@ -40,14 +41,25 @@ func _ready():
 
 ## Bosskampf und Verwandlung fotografieren: menu=boss level=2
 func _boss(L: Level, li: int):
+	print("Bosslevel bereit ", Time.get_ticks_msec(), " ", Engine.get_process_frames())
 	var b: BossWelt = get_tree().get_nodes_in_group("entity").filter(func(n): return n is BossWelt)[0]; L.set_flag(b.flag + "_intro", true)
+	if arg("nur") == "froh":   # direkt den geheilten Zustand zeigen, wie nach dem Neuladen
+		L.set_flag(b.flag, true); b._freund(); for i in 2: L.players[i].warp(b.home + Vector3(0.5 - i * 1.6, 0.4, 0))
+		await idle(25); L.cam.snap(); await idle(2); L.cam.snap(); L.hud.hint_t = 0; await snap("b%d_froh" % li, 3); return
 	for i in 2: L.players[i].warp(b.home + Vector3(-5.0 - i * 2.0, 0.4, 0))
+	RenderingServer.render_loop_enabled = false   # nur für die Bilder zeichnen; braucht --fixed-fps
 	while b.state in ["wait", "intro"]: await idle(1)
 	for p in L.players: p.inv = 999.0
-	await idle(40); L.cam.snap(); await snap("b%d_gold" % li, 3); b.hp = 2; b.n_att = 2; b._reihe({"koenig": "mush_red", "krake": "tentakel", "trex": "brocken", "uhrmacher": "wecker", "kaiserin": "donut", "putzbot": "orb"}[b.kind]); b._helfer(2); await idle(66); await snap("b%d_reihe" % li, 3)
+	await idle(40); L.cam.snap(); await snap("b%d_gold" % li, 3); RenderingServer.render_loop_enabled = false; b.hp = 2; b.n_att = 2; b._reihe({"koenig": "mush_red", "krake": "tentakel", "trex": "brocken", "uhrmacher": "wecker", "kaiserin": "donut", "putzbot": "orb"}[b.kind]); b._helfer(2); await idle(66); await snap("b%d_reihe" % li, 3)
 	while b.state == "jump": await idle(1)
 	RenderingServer.render_loop_enabled = false   # beim Warten nicht zeichnen (spart Zeit, braucht --fixed-fps)
 	b.hp = 1; b.hit_boss()
 	while not L.flag(b.flag):
+		if Engine.get_process_frames() % 240 == 0: print("warte ", b.state, " ", Time.get_ticks_msec(), " dialog ", L.dialog.active, " gd:1")
 		await idle(1); for i in 2: Inp.virt[i] = {"x": 0.0, "y": 0.0, "jump": Engine.get_process_frames() % 6 < 3}
-	await idle(60); L.cam.snap(); RenderingServer.render_loop_enabled = true; await idle(12); await snap("b%d_froh" % li, 3)
+	await idle(60); L.cam.snap(); await snap("b%d_froh" % li, 3)
+
+## zwei gute Fotostellen je Abschnitt; beim Parcours auf festen Steinen statt über dem Abgrund
+func _stellen(S: Dictionary) -> String:
+	if S.art == "lauf": var f: Array = S.weg.filter(func(t): return t[0] == "s"); return "%.1f:%.1f,%.1f:%.1f" % [f[0][1], f[0][2] + 0.1, f[-1][1], f[-1][2] + 0.1]
+	return "%.1f:%.1f,%.1f:%.1f" % [lerpf(S.x, S.ende, 0.28), S.y, lerpf(S.x, S.ende, 0.68), S.y]
