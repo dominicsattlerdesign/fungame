@@ -26,6 +26,8 @@ func _ready():
 				var q := b.get_pixel(i, j); var q2 := b2.get_pixel(i, j); if q.r > 0.6 and q.g < 0.4 and q2.g > 0.6 and q2.r < 0.4: c += 1; fund = Vector2(i, j)   # wechselt die Farbe mit: wirklich Innenseite
 		if arg("alle") != "" or c > 12: n += int(c > 12); b.save_jpg("user://loch_%d_%d.jpg" % [li + 1, int(x)], 0.9); print("Kapitel ", li + 1, " x=", int(x), " offene Punkte ", c, " bei ", fund)
 		x += 12.0
+		if arg("naht") != "":   # nur die Übergänge der Zusatzabschnitte
+			while x < L.max_x and not L.strecken.any(func(S): return absf(S.x - x) < 6.0 or absf(S.ende - x) < 6.0): x += 12.0
 	print("ERGEBNIS Löcher Kapitel ", li + 1, ": ", "OK" if n == 0 else "%d Stellen" % n); get_tree().quit()
 func _bild(k: float) -> Image:
 	Ground.terrain_mat().set_shader_parameter("probe", k); await get_tree().process_frame; await RenderingServer.frame_post_draw; return get_viewport().get_texture().get_image()
