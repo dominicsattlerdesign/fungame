@@ -1,4 +1,4 @@
-shader_type spatial;
+shader_type spatial; render_mode cull_disabled;
 #include "common.gdshaderinc"
 uniform float glow=0.9; uniform vec3 tint:source_color=vec3(1.0); uniform sampler2D noise_t:repeat_enable; uniform sampler2D screen:hint_screen_texture,filter_linear_mipmap; varying vec3 op;
 void vertex(){ op=VERTEX; }

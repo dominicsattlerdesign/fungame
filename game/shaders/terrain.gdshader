@@ -1,4 +1,4 @@
-shader_type spatial;
+shader_type spatial; render_mode cull_disabled;
 #include "common.gdshaderinc"
 // Gelände: Gras, Weg und Fels mit triplanarer Projektion. COLOR.r = Tiefe unter der Oberkante (m/2), COLOR.g = Wegmaske
 uniform sampler2D grass_t:source_color,repeat_enable,filter_linear_mipmap_anisotropic; uniform sampler2D rock_t:source_color,repeat_enable,filter_linear_mipmap_anisotropic; uniform sampler2D dirt_t:source_color,repeat_enable,filter_linear_mipmap_anisotropic;
@@ -10,7 +10,7 @@ varying vec3 wp; varying vec3 wn;
 void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wn=normalize(MODEL_NORMAL_MATRIX*NORMAL); }
 vec3 tri(sampler2D t,vec3 p,vec3 w){ return texture(t,p.zy).rgb*w.x+texture(t,p.xz).rgb*w.y+texture(t,vec2(p.x,-p.y)).rgb*w.z; }
 void fragment(){
-	vec3 n=normalize(wn); vec3 w=tri_w(n); vec4 nz=texture(noise_t,wp.xz*0.037+wp.y*0.02); vec4 nz2=texture(noise_t,vec2(wp.x+wp.z*0.7,wp.y*0.6)*0.13);
+	vec3 n=normalize(wn)*(FRONT_FACING?1.0:-1.0); vec3 w=tri_w(n); vec4 nz=texture(noise_t,wp.xz*0.037+wp.y*0.02); vec4 nz2=texture(noise_t,vec2(wp.x+wp.z*0.7,wp.y*0.6)*0.13);
 	vec3 g=mix(tri(grass_t,wp*0.21,w)*0.6+tri(grass_t,wp*0.083+0.3,w)*0.4,tri(grass_t,wp*0.19,w),flat_top); g*=grass_tint*mix(ga,gb,nz.g);
 	vec3 r=mix(tri(rock_t,wp*0.27,w),tri(rock_t,wp*0.085+0.4,w),0.4)*rock_tint*rock_mul*mix(0.75,1.2,nz.r); if(flat_top>0.5) r=tri(rock_t,wp*0.2,w)*rock_mul*mix(0.85,1.12,nz.r); 
 	vec3 d=texture(dirt_t,wp.xz*0.26).rgb*mix(0.95,1.35,nz.r);

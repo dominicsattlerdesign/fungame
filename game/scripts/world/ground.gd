@@ -30,10 +30,17 @@ func _surf(x: float, z: float) -> float:
 	if z > 1.5: y -= smoothstep(1.5, front, z) * (0.18 + 0.2 * absf(_noise.get_noise_2d(wx * 9.0, 7.0)))
 	return y
 
-func _disp(p: Vector3, n: Vector3, d: float) -> Vector3:
-	var w := p + global_position; var k := smoothstep(0.05, 1.2, d)
+## Raue Wand: verschiebt einen Punkt entlang ALLER Wände, auf denen er liegt. So treffen sich Kanten exakt und es entstehen keine Schlitze.
+## Seitenwände wachsen nur nach außen, damit zum Nachbarblock keine Lücke bleibt.
+func _wand(p: Vector3, d: float) -> Vector3:
+	var w := p + global_position; var k := smoothstep(0.05, 1.2, d); var o := Vector3.ZERO
 	var a := _noise.get_noise_3d(w.x * 7.0, w.y * 9.0, w.z * 7.0) * 0.75 + _noise.get_noise_3d(w.x * 20.0, w.y * 26.0, w.z * 20.0) * 0.3
-	return p + n * (a * k + 0.16 * smoothstep(0.0, 0.25, d) * (1.0 - smoothstep(0.25, 0.8, d)) * -1.0 - overhang * smoothstep(0.3, 6.0, d))
+	var rand := overhang * smoothstep(0.3, 6.0, d)
+	if is_equal_approx(p.z, front): o.z += a * k - 0.16 * smoothstep(0.0, 0.25, d) * (1.0 - smoothstep(0.25, 0.8, d)) - rand
+	if is_equal_approx(p.z, -back): o.z -= absf(a) * k - rand
+	if is_equal_approx(p.x, points[0].x): o.x -= absf(a) * k * 0.8 + 0.04 * k - rand
+	if is_equal_approx(p.x, points[-1].x): o.x += absf(a) * k * 0.8 + 0.04 * k - rand
+	return p + o
 
 func _build():
 	_built = true
@@ -58,11 +65,16 @@ func _build():
 		st.set_color(Color(0, pm, 0)); st.add_vertex(Vector3(x, y, z)))
 	var ny := int(clampf((h((x0 + x1) / 2) - bottom) / 0.6, 4, 26)); var dep := func(v: float, top: float) -> float: return pow(v, 1.5) * (top - bottom)
 	panel.call(nx, ny, true, func(u, v):
-		var x := lerpf(x0, x1, u); var t := _surf(x, front); var d: float = dep.call(v, t); st.set_color(Color(clampf(d * 0.5, 0, 1), 0, 0)); st.add_vertex(_disp(Vector3(x, t - d, front), Vector3(0, 0, 1), d)))
+		var x := lerpf(x0, x1, u); var t := _surf(x, front); var d: float = dep.call(v, t); st.set_color(Color(clampf(d * 0.5, 0, 1), 0, 0)); st.add_vertex(_wand(Vector3(x, t - d, front), d)))
+	# Rückwand und Unterseite: der Block ist rundum geschlossen
+	panel.call(nx, ny, false, func(u, v):
+		var x := lerpf(x0, x1, u); var t := _surf(x, -back); var d: float = dep.call(v, t); st.set_color(Color(clampf(d * 0.5, 0, 1), 0, 0)); st.add_vertex(_wand(Vector3(x, t - d, -back), d)))
+	panel.call(nx, nz, false, func(u, v):
+		var x := lerpf(x0, x1, u); var z := lerpf(-back, front, v); st.set_color(Color(1, 0, 0)); st.add_vertex(_wand(Vector3(x, bottom, z), _surf(x, z) - bottom)))
 	for s in 2:
 		panel.call(ny if s == 0 else nz, nz if s == 0 else ny, false, func(u, v):
 			var q: float = u if s == 0 else v; var w: float = v if s == 0 else u
-			var x := x0 if s == 0 else x1; var z := lerpf(-back, front, w); var t := _surf(x, z); var d: float = dep.call(q, t); st.set_color(Color(clampf(d * 0.5, 0, 1), 0, 0)); st.add_vertex(_disp(Vector3(x, t - d, z), Vector3(-1 if s == 0 else 1, 0, 0), d)))
+			var x := x0 if s == 0 else x1; var z := lerpf(-back, front, w); var t := _surf(x, z); var d: float = dep.call(q, t); st.set_color(Color(clampf(d * 0.5, 0, 1), 0, 0)); st.add_vertex(_wand(Vector3(x, t - d, z), d)))
 	st.generate_normals()
 	var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = terrain_mat(); _add(mi)
 	if solid:

@@ -11,6 +11,8 @@ Alle Befehle im Ordner `game` ausführen. Die Tests benutzen den Spielstand des 
 | Bildschirmfotos | `godot res://tests/shots.tscn -- level=0 xs=8,47` (`x:y` für eine Höhe) | Ansicht einzelner Stellen, Bilder im Benutzerordner |
 | Posen | `godot res://tests/puppen.tscn` | alle Animationszustände beider Figuren |
 
+**Durchsichtige Stellen:** `godot --path game --fixed-fps 60 res://tests/loecher.tscn -- --fenster level=0` (0–12) fährt ein Kapitel ab und meldet Lücken im Gelände; Bilder der Fundstellen liegen als `loch_*.jpg` im Speicherordner. Braucht ein Fenster, nicht `--headless`.
+
 ## Von Hand zu prüfen
 - zwei echte Controller am Windows-PC (Vibration, An- und Abstecken im Spiel)
 - Bildrate auf der Zielgrafikkarte (Einstellungen > Grafik)
