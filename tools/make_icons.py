@@ -1,4 +1,4 @@
-"""Zeichnet UI-Symbole, Rätselsymbole, Hüte und Fragebilder (4x Supersampling). Aufruf: python3 tools/make_icons.py"""
+"""Zeichnet UI-Symbole, Rätselsymbole, Fragebilder (4x Supersampling). Aufruf: python3 tools/make_icons.py"""
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np, os, math
 OUT=os.path.join(os.path.dirname(__file__),'../game/art/sprites/'); S=1024
@@ -58,13 +58,6 @@ def sym_mond(d,im): ell(d,512,512,390,fill=(165,200,255,255)); ell(d,660,420,320
 def sym_blatt(d,im): d.polygon([(512,100)]+[(512+330*math.sin(t*math.pi)**.9,100+t*700) for t in np.linspace(0,1,20)]+[(512-330*math.sin(t*math.pi)**.9,100+t*700) for t in np.linspace(1,0,20)],fill=(120,220,90,255)); d.line((512,180,512,930),fill=(60,150,60,255),width=44); [d.line((512,y+110,512+s*190,y),fill=(60,150,60,255),width=26) for y in(280,420,560) for s in(-1,1)]
 @I
 def sym_stern(d,im): star(d,512,540,430,205,(255,150,225,255)); star(d,512,540,230,110,(255,215,245,255))
-@I
-def hut_krone(d,im): d.polygon([(190,760),(150,330),(340,520),(512,230),(684,520),(874,330),(834,760)],fill=(255,205,60,255)); d.rounded_rectangle((180,720,844,840),40,fill=(240,165,40,255)); [ell(d,x,y,50,fill=c) for x,y,c in((150,320,(255,90,120,255)),(512,225,(110,220,255,255)),(874,320,(255,90,120,255)),(512,780,(110,220,255,255)))]
-@I
-def hut_blumen(d,im):
-    for i in range(11): a=math.pi+i/10*math.pi; x,y=512+math.cos(a)*400,760+math.sin(a)*200; ell(d,x-40,y+30,60,36,fill=(110,200,90,255))
-    for i in range(7):
-        a=math.pi+(i+.5)/7*math.pi; x,y=512+math.cos(a)*390,740+math.sin(a)*200; c=[(255,120,170,255),(255,215,90,255),(140,180,255,255)][i%3]; [ell(d,x+math.cos(k*1.257)*52,y+math.sin(k*1.257)*52,42,fill=c) for k in range(5)]; ell(d,x,y,30,fill=(255,250,220,255))
 # --- Bilder für Fragen
 def shape(name,f):
     im=new(); d=ImageDraw.Draw(im); f(d); finish(im,'frage_'+name)

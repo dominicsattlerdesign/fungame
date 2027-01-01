@@ -18,7 +18,7 @@ func _ready():
 	var n := 0; var x := float(arg("ab", str(L.min_x + 6.0)))
 	while x < minf(L.max_x, float(arg("bis", "9999"))):
 		var y := L.ground_y(x); if y < -900: y = 2.0
-		L.cam.center = Vector3(x, y + 1.0, 0); L.cam.dist = 17.0; L.cam._place()
+		L.cam.center = Vector3(x, y + 1.0, 0); L.cam.dist = 24.0; L.cam._place()
 		RenderingServer.render_loop_enabled = true; var b := await _bild(0.0); var b2 := await _bild(1.0); RenderingServer.render_loop_enabled = false
 		var c := 0; var fund := Vector2.ZERO
 		for j in range(0, b.get_height(), 2):

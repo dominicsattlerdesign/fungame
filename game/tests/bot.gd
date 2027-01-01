@@ -183,11 +183,11 @@ func klettern(n: int):
 	while i < wg.size() and fail == "":
 		var t: Array = wg[i]; var x: float = t[1]; var y: float = t[2]; var nm := "Klettern %d.%d %s" % [n + 1, i + 1, t[0]]; var h := func(o: float): return ["hop", x + o, y, 1.7]
 		match t[0]:
-			"sw": await beide([["sw", x, y, 1.2]], nm, 30)
+			"sw": await beide([["sw", x, y, 1.2]], nm, 60)
 			"s":
 				var an := []   # erst an die Kante laufen, dann springen
 				if i > 0 and wg[i - 1][0] in ["s", "w", "b"] and absf(x - wg[i - 1][1]) > 5.6: an = [["to", wg[i - 1][1] + signf(x - wg[i - 1][1]) * 1.7]]
-				await beide([w8(func(): return w[0].p.is_on_floor() and w[1].p.is_on_floor())] + an + [h.call(0.0)], nm, 25)
+				await beide(([w8(func(): return w[0].p.is_on_floor() and w[1].p.is_on_floor())] if i == 0 or wg[i - 1][0] != "r" else []) + an + [h.call(0.0)], nm, 25)
 			"t": var gr: int = t[3]; await beide([w8(func(): return fmod(Engine.get_physics_frames() / 180.0 + gr * 0.5, 1.0) < 0.1), h.call(0.0)], nm, 25)
 			"r": await beide([["to", x], ["rauf", y + float(t[3])]], nm, 30)
 			"m":

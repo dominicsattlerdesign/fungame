@@ -19,6 +19,9 @@ tools/               Python-Generatoren für Texturen, Modelle, Audio, Symbole, 
 - **Objekte bauen sich selbst** in `build()`; dank `@tool` sind sie im Editor sichtbar. `start()` läuft nur im Spiel.
 - **Eingabe pro Spieler:** Spiellogik fragt nur `Inp.just(spieler, aktion)`. Kein Objekt kennt Geräte.
 - **Figuren** sind 2D-Gliederpuppen in der 3D-Welt. Jede Animation ist eine Pose in `puppet.gd`; Übergänge werden weich überblendet.
+- **Kostüme** färben die Kleidung um (`COSTUMES` in `game.gd`) und tauschen den ganzen Kopf gegen einen gemalten mit Kopfbedeckung (`kopf_<id>.png`, Maße in `kopf.json`).
+- **Höhe:** `steig()` und `kletterweg()` im `level_builder.gd` setzen Kletterstrecken; alles dahinter rückt um `versatz` nach oben.
+- **Quiztüren** haben eine Lesephase: Antworten zählen erst danach (`quiz_gate.gd`).
 - **Welten:** `Welt` liefert Texturen, Pflanzen und Farben je Welt; `Level` hält Wasserlinie (`swim_y`), Deckenhöhe und Schwerkraft.
 - **Speichern** (`user://spielstand.json`) schreibt erst in eine Nebendatei und benennt dann um.
 - **Kamera** hält beide im Bild. Wer zu weit zurückbleibt, fliegt als Blase nach.

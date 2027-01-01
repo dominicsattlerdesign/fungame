@@ -94,9 +94,13 @@ static func terrain_mat() -> ShaderMaterial:
 	if Mat._m.has("terrain"): return Mat._m.terrain
 	var m := Mat.make("terrain", {"grass_t": Mat.tex("grass"), "rock_t": Mat.tex("rock"), "dirt_t": Mat.tex("dirt"), "grass_n": Mat.tex("grass_n"), "rock_n": Mat.tex("rock_n"), "dirt_n": Mat.tex("dirt_n"), "noise_t": Mat.tex("noise"), "caus_t": Mat.tex("caustics")}); Mat._m.terrain = m; Welt.paint(m); return m
 
+## Meereswelt: was über der Wasserlinie wächst, ist Strandgrün statt Korallen
+const LAND := {"seegras": "grass_tuft", "kelp_rot": "cycad", "anemone_a": "flower_yellow", "anemone_b": "flower_pink", "anemone_c": "flower_yellow"}
 func _scatter(x0: float, x1: float):
 	var r := RandomNumberGenerator.new(); r.seed = seed_ * 977 + int(x0 + global_position.x); var L := x1 - x0; var A := {}
+	var an_land: bool = Welt.cur == "meer" and not Engine.is_editor_hint() and Level.me != null and absf(Level.me.swim_y) < 1.0
 	var put := func(n: String, x: float, z: float, s: float, tilt := 0.15):
+		if an_land and _surf(x, z) + global_position.y > 0.25: n = LAND.get(n, n)
 		if not A.has(n): A[n] = []
 		A[n].append(Transform3D(Basis.from_euler(Vector3(r.randf_range(-tilt, tilt), r.randf() * TAU, r.randf_range(-tilt, tilt))).scaled(Vector3(s, s * r.randf_range(0.8, 1.25), s)), Vector3(x, _surf(x, z) - 0.02, z)))
 	if grass > 0:

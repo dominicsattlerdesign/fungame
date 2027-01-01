@@ -21,7 +21,6 @@ var face := 0
 var face_t := 9.0
 var _tex: Texture2D
 var _mat: ShaderMaterial
-var _hat: MeshInstance3D
 var step_cb := Callable()
 var _phase := 0.0
 var tilt := 0.0        ## Neigung beim Schwimmen (Grad)
@@ -53,13 +52,25 @@ func _part(n: String, p: Node3D, z := 0.0) -> MeshInstance3D:
 	if not parts.has(n): parts[n] = []
 	parts[n].append(m); return m
 
-## Kostüm anwenden: Kleidung umfärben, Hut aufsetzen
+## Kostüm anwenden: Kleidung umfärben, Kopf mit Kopfbedeckung wechseln
 func dress(id := ""):
 	var c: Dictionary = Game.COSTUMES[id] if id != "" else Game.costume_of(hero); var base: Array = info.recolor
 	for n in info.cloth: for m in parts[n]: m.set_instance_shader_parameter("recol", Vector4(base[0], c.hue, 0, base[1] if c.hue != 0.0 else 0.0)); m.set_instance_shader_parameter("satval", Vector2(c.get("sat", 1.0), c.get("val", 1.0)))
-	if _hat: _hat.queue_free(); _hat = null
-	if c.has("hut"):
-		var q := QuadMesh.new(); var ho: Array = info.hat; q.size = Vector2(ho[2], ho[2]); _hat = MeshInstance3D.new(); _hat.mesh = q; _hat.material_override = Mat.make("sprite", {"tex": load("res://art/sprites/hut_%s.png" % c.hut)}); _hat.position = Vector3(ho[0], ho[1], 0.012); joint.head.add_child(_hat)
+	_koepfe(id if id != "" else Game.data.wear[hero])
+
+## Gemalte Kostümköpfe (Kopfbedeckung gehört fest zum Kopf, alle fünf Gesichtsausdrücke), sonst die Originalköpfe
+static var _kopf := {}
+func _koepfe(id: String):
+	if _kopf.is_empty(): _kopf = JSON.parse_string(FileAccess.get_file_as_string("res://art/sprites/kopf.json"))
+	var S: float = info.scale
+	for i in 5:
+		var m := heads[i] as MeshInstance3D; var q := QuadMesh.new(); var z := m.position.z; m.mesh = q
+		if _kopf.has(id):
+			var k: Dictionary = _kopf[id]; var s: float = S / k.k; q.size = Vector2(k.w, k.h) * s; m.position = Vector3((k.w * 0.5 - k.p[0]) * s, (k.p[1] - k.h * 0.5) * s, z)
+			m.set_instance_shader_parameter("region", Vector4((i % 3) / 3.0, (i / 3) / 2.0, 1 / 3.0, 0.5)); m.material_override = Mat.make("sprite", {"tex": load("res://art/sprites/kopf_%s.png" % id), "eigen": _mat.get_shader_parameter("eigen")})
+		else:
+			var d: Dictionary = info.parts["head%d" % i]; var r: Array = d.r; q.size = Vector2(r[2], r[3]) * S; m.position = Vector3((r[2] * 0.5 - d.p[0]) * S, (d.p[1] - r[3] * 0.5) * S, z)
+			m.set_instance_shader_parameter("region", Vector4(r[0] / info.size[0], r[1] / info.size[1], r[2] / info.size[0], r[3] / info.size[1])); m.material_override = _mat
 
 func play(n: String, dur := 0.4): once = n; once_t = 0.0; once_len = dur
 func flash(c: Color, a := 0.7):

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0it23jg3ro1m"
-path="res://.godot/imported/hut_krone.png-24e51076b1a517876c009a05f44ef80c.ctex"
+uid="uid://b64yarva8sk5m"
+path="res://.godot/imported/kopf_m7.png-9a38fdf922493b0952946cb9b003c333.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_krone.png"
-dest_files=["res://.godot/imported/hut_krone.png-24e51076b1a517876c009a05f44ef80c.ctex"]
+source_file="res://art/sprites/kopf_m7.png"
+dest_files=["res://.godot/imported/kopf_m7.png-9a38fdf922493b0952946cb9b003c333.ctex"]
 
 [params]
 

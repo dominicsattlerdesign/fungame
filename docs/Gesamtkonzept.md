@@ -29,5 +29,14 @@ Beide Spieler können jede Figur wählen. Alle Rätsel brauchen beide.
 
 Bosse laufen nach einem Muster: ausweichen, Ida öffnet den Schutz, Theo ist dran. Drei Runden, danach werden alle Freunde. Zum Schluss feiern alle im Abspann.
 
+## Gestaltungsregeln
+- **Quiz:** erst lesen, dann wählen. Wer schon auf einem Feld steht, bekommt zusätzlich Zeit.
+- **Sterne und Schlüssel** brauchen Bocksprung, Idas Wolke oder beides; Ausnahme sind drei Stellen mit Schwerkraftwechsel.
+- **Höhe:** Jedes Kapitel hat Kletterstrecken, nach denen es oben weitergeht.
+- **Kamera:** weit genug weg, dass die Kinder den Weg vor sich sehen.
+
+## Abweichung vom Projektauftrag (offen)
+Der Auftrag nennt **Kristallberge** und **Maschinenstadt**. Beide fehlen noch; gebaut wurden an ihrer Stelle Dino-Tal und Süßigkeitenland.
+
 ## Leitplanken für Kinder
 Keine Gewalt gegen Lebewesen: Kreaturen werden zu Schmetterlingen, der König war nur kitzelig. Wer scheitert, schwebt in einer Blase zum Partner zurück. Falsche Quizantworten führen zu einem Witz und einem Tipp. Der leichte Modus schaltet den Herzverlust ab, „Texte vorlesen“ nutzt die Windows-Stimme.

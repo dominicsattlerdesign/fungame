@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3bqxymiu8t1p"
-path="res://.godot/imported/hut_blumen.png-b2d526eef62d2e4de05e5660427f648c.ctex"
+uid="uid://dti6ga3ya87v3"
+path="res://.godot/imported/kopf_l4.png-25f0f45f67e27b64996ca22e40f3c739.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_blumen.png"
-dest_files=["res://.godot/imported/hut_blumen.png-b2d526eef62d2e4de05e5660427f648c.ctex"]
+source_file="res://art/sprites/kopf_l4.png"
+dest_files=["res://.godot/imported/kopf_l4.png-25f0f45f67e27b64996ca22e40f3c739.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e7i54fkdxml4"
-path="res://.godot/imported/hut_cupcake.png-0569b0ac70f4e30c8dfe0866439b59e3.ctex"
+uid="uid://dpb7i7mevdci7"
+path="res://.godot/imported/kopf_l6.png-3cf45cca86cac2e81bb14ad28f3da125.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_cupcake.png"
-dest_files=["res://.godot/imported/hut_cupcake.png-0569b0ac70f4e30c8dfe0866439b59e3.ctex"]
+source_file="res://art/sprites/kopf_l6.png"
+dest_files=["res://.godot/imported/kopf_l6.png-3cf45cca86cac2e81bb14ad28f3da125.ctex"]
 
 [params]
 

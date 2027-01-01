@@ -33,7 +33,7 @@ versatz = PackedVector3Array(151.5, 18, 15.5)
 steige = [{
 "ende": 169.5,
 "oben": 15.9,
-"weg": [["s", 156.0, 3.6, null, "Absatz1"], ["s", 161.3, 6.800000000000001, null, "Absatz2"], ["r", 162.4, 6.800000000000001, 5.0, ""], ["s", 157.8, 11.8, null, "Absatz3"], ["s", 164.3, 14.3, null, "Absatz4"]],
+"weg": [["s", 156.0, 3.6, null, "Absatz1"], ["s", 161.3, 6.800000000000001, null, "Absatz2"], ["r", 160.8, 6.800000000000001, 5.2, ""], ["s", 157.8, 11.8, null, "Absatz3"], ["s", 164.3, 14.3, null, "Absatz4"]],
 "x": 151.5
 }]
 
@@ -1226,9 +1226,9 @@ script = ExtResource("8_qwqis")
 saat = 163
 
 [node name="Ranke1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.4, 6.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.8, 6.8, 0)
 script = ExtResource("9_ueqfw")
-height = 5.0
+height = 5.2
 
 [node name="Absatz3" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157.8, 11.8, 0)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vplx3l0q0rbx"
-path="res://.godot/imported/hut_taucher.png-0ae92913a8fb5739379146ca181924de.ctex"
+uid="uid://ga8ivj5t283r"
+path="res://.godot/imported/kopf_l9.png-ce04ba445c80be2012f82564abc3b21a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_taucher.png"
-dest_files=["res://.godot/imported/hut_taucher.png-0ae92913a8fb5739379146ca181924de.ctex"]
+source_file="res://art/sprites/kopf_l9.png"
+dest_files=["res://.godot/imported/kopf_l9.png-ce04ba445c80be2012f82564abc3b21a.ctex"]
 
 [params]
 

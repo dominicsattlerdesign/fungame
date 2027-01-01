@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r4hxinfb2hjb"
-path="res://.godot/imported/hut_astronaut.png-d3ccb0fcba90e4563f1aefb4567c8ed5.ctex"
+uid="uid://chvyuesemb1ah"
+path="res://.godot/imported/kopf_m4.png-ec8625d912b0c956788b3ae169683dd1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_astronaut.png"
-dest_files=["res://.godot/imported/hut_astronaut.png-d3ccb0fcba90e4563f1aefb4567c8ed5.ctex"]
+source_file="res://art/sprites/kopf_m4.png"
+dest_files=["res://.godot/imported/kopf_m4.png-ec8625d912b0c956788b3ae169683dd1.ctex"]
 
 [params]
 

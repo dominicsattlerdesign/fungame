@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b85k86jhv1kog"
-path="res://.godot/imported/hut_dino.png-74e03ca8cf553b8d06ea1acd48faaa45.ctex"
+uid="uid://chpglakhyp82e"
+path="res://.godot/imported/kopf_l7.png-9fd7272c2c8f098499d9b863d092e61b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/sprites/hut_dino.png"
-dest_files=["res://.godot/imported/hut_dino.png-74e03ca8cf553b8d06ea1acd48faaa45.ctex"]
+source_file="res://art/sprites/kopf_l7.png"
+dest_files=["res://.godot/imported/kopf_l7.png-9fd7272c2c8f098499d9b863d092e61b.ctex"]
 
 [params]
 

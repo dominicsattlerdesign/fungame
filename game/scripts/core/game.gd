@@ -22,28 +22,28 @@ const LEVELS := [
 const WORLDS := [["wald", "Zauberwald", 0, 3], ["meer", "Unterwasserreich", 3, 2], ["dino", "Dino-Tal", 5, 2], ["wolken", "Wolkenstadt", 7, 2], ["zucker", "Süßigkeitenland", 9, 2], ["weltall", "Weltraumstation", 11, 2]]
 const HEROES := ["Theo", "Ida"]
 const COLORS := [Color("ff8a2a"), Color("9a6bff")]
-## Kostüme: hue = Farbverschiebung, sat/val = Sättigung/Helligkeit, hut = Sprite-Name, spur = Partikelspur
+## Kostüme: hue = Farbverschiebung, sat/val = Sättigung/Helligkeit, Köpfe mit Kopfbedeckung: art/sprites/kopf_<id>.png, spur = Partikelspur
 const COSTUMES := {
  "m0": {"hero": 0, "name": "Abenteuerjacke", "hue": 0.0, "preis": 0},
- "m1": {"hero": 0, "name": "Waldläufer", "hue": 0.27, "sat": 0.9, "val": 0.85, "preis": 40},
+ "m1": {"hero": 0, "name": "Waldläufer", "hue": 0.25, "sat": 0.72, "val": 0.62, "preis": 40},
  "m2": {"hero": 0, "name": "Meeresblau", "hue": 0.52, "sat": 0.95, "preis": 40},
- "m3": {"hero": 0, "name": "Himbeerheld", "hue": 0.87, "preis": 70, "hut": "blumen"},
- "m4": {"hero": 0, "name": "Pilzritter", "hue": 0.72, "preis": -1, "hut": "krone", "spur": "p_star"},
- "m5": {"hero": 0, "name": "Tiefseetaucher", "hue": 0.46, "preis": -1, "hut": "taucher", "spur": "p_bubble"},
- "m6": {"hero": 0, "name": "Dinoforscher", "hue": 0.22, "sat": 0.85, "preis": -1, "hut": "dino"},
- "m7": {"hero": 0, "name": "Erfinder", "hue": 0.94, "sat": 0.75, "val": 0.9, "preis": -1, "hut": "zylinder"},
- "m8": {"hero": 0, "name": "Zuckerbäcker", "hue": 0.82, "sat": 0.8, "val": 1.1, "preis": -1, "hut": "cupcake", "spur": "p_flake"},
- "m9": {"hero": 0, "name": "Raumpilot", "hue": 0.6, "sat": 0.75, "val": 1.1, "preis": -1, "hut": "astronaut", "spur": "p_star"},
+ "m3": {"hero": 0, "name": "Himbeerheld", "hue": 0.9, "sat": 0.78, "val": 0.95, "preis": 70},
+ "m4": {"hero": 0, "name": "Pilzritter", "hue": 0.965, "sat": 0.9, "val": 0.92, "preis": -1, "spur": "p_star"},
+ "m5": {"hero": 0, "name": "Tiefseetaucher", "hue": 0.52, "sat": 0.8, "val": 0.8, "preis": -1, "spur": "p_bubble"},
+ "m6": {"hero": 0, "name": "Dinoforscher", "hue": 0.2, "sat": 0.72, "val": 0.85, "preis": -1},
+ "m7": {"hero": 0, "name": "Erfinder", "hue": 0.01, "sat": 0.6, "val": 0.7, "preis": -1},
+ "m8": {"hero": 0, "name": "Zuckerbäcker", "hue": 0.86, "sat": 0.5, "val": 1.2, "preis": -1, "spur": "p_flake"},
+ "m9": {"hero": 0, "name": "Raumpilot", "hue": 0.01, "sat": 0.12, "val": 1.35, "preis": -1, "spur": "p_star"},
  "l0": {"hero": 1, "name": "Sternenrobe", "hue": 0.0, "preis": 0},
  "l1": {"hero": 1, "name": "Smaragdzauber", "hue": 0.63, "sat": 0.9, "preis": 40},
  "l2": {"hero": 1, "name": "Feuerfunke", "hue": 0.27, "preis": 40},
  "l3": {"hero": 1, "name": "Eisblume", "hue": 0.78, "sat": 0.8, "val": 1.15, "preis": 70, "spur": "p_flake"},
- "l4": {"hero": 1, "name": "Pilzhoheit", "hue": 0.16, "preis": -1, "hut": "krone", "spur": "p_star"},
- "l5": {"hero": 1, "name": "Meerjungmagie", "hue": 0.72, "preis": -1, "hut": "taucher", "spur": "p_bubble"},
- "l6": {"hero": 1, "name": "Urzeitzauber", "hue": 0.5, "sat": 0.9, "preis": -1, "hut": "dino"},
- "l7": {"hero": 1, "name": "Uhrwerkmagierin", "hue": 0.36, "sat": 0.8, "preis": -1, "hut": "zylinder"},
- "l8": {"hero": 1, "name": "Tortenfee", "hue": 0.12, "sat": 0.8, "val": 1.1, "preis": -1, "hut": "cupcake", "spur": "p_flake"},
- "l9": {"hero": 1, "name": "Sternennebel", "hue": 0.92, "sat": 0.95, "preis": -1, "hut": "astronaut", "spur": "p_star"}}
+ "l4": {"hero": 1, "name": "Pilzhoheit", "hue": 0.25, "sat": 0.95, "preis": -1, "spur": "p_star"},
+ "l5": {"hero": 1, "name": "Meerjungmagie", "hue": 0.18, "sat": 0.75, "val": 1.1, "preis": -1, "spur": "p_bubble"},
+ "l6": {"hero": 1, "name": "Urzeitzauber", "hue": 0.73, "sat": 0.8, "preis": -1},
+ "l7": {"hero": 1, "name": "Uhrwerkmagierin", "hue": 0.06, "sat": 0.85, "preis": -1},
+ "l8": {"hero": 1, "name": "Tortenfee", "hue": 0.17, "sat": 0.7, "val": 1.15, "preis": -1, "spur": "p_flake"},
+ "l9": {"hero": 1, "name": "Sternennebel", "hue": 0.89, "sat": 1.0, "val": 0.8, "preis": -1, "spur": "p_star"}}
 const CARDS := {
  "pilz": {"name": "Frechpilz", "text": "Klaut gern Socken. Wer ihm auf den Hut hüpft, macht Puff!"}, "schleim": {"name": "Wabbelschleim", "text": "Schmeckt nach Waldmeister. Behauptet er zumindest."}, "eule": {"name": "Professor Eulalius", "text": "Weiß alles. Außer, wo seine Brille ist (auf dem Schnabel)."},
  "schnecke": {"name": "Schnarchschnecke", "text": "Hat 1987 mit Gähnen angefangen und ist noch nicht fertig."}, "eichhorn": {"name": "Händler Nussbaum", "text": "Tauscht Münzen gegen Mode. Nüsse gibt er nie her!"}, "flatter": {"name": "Flatterdrache", "text": "Zu klein zum Feuerspucken. Übt aber jeden Tag."},

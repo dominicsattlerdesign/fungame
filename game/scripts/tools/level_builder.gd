@@ -95,7 +95,7 @@ func portal(x: float, y: float, ex := true, p := {}): p.merge({"exit": ex}); add
 # ------------------------------------------------------------------ Kapitel 1
 func wald1():
 	begin("wald1", "Die Lichtung am Portal", "forest", "morgen", 200, -5.0)
-	steig(151.5, 0.4, 18, 15.5, [["s", 4.5, 3.2], ["s", 9.8, 6.4], ["r", 10.9, 6.4, 5.0], ["s", 6.3, 11.4], ["s", 12.8, 13.9]]); cp(2.5, 149.5, 0.4)
+	steig(151.5, 0.4, 18, 15.5, [["s", 4.5, 3.2], ["s", 9.8, 6.4], ["r", 9.3, 6.4, 5.2], ["s", 6.3, 11.4], ["s", 12.8, 13.9]]); cp(2.5, 149.5, 0.4)
 	zone(147.5, 2, 8, "Da geht es steil nach oben! Hüpft von Vorsprung zu Vorsprung. An der Ranke klettert ihr mit dem Stick nach oben.", {"hint_time": 8.0})
 	g([-14, 3, -4, 2.2, 6, 0.4, 10, 0, 30, 0]); portal(3.6, 0.7, false); cliff([-20, 9, -2, 8, 6, 7], -8.5); fall(9.5, 7.6, -9.5, 4.5, 12.6); cliff([12, 7, 26, 8.5], -9.0)
 	npc("eule", "Professor Eulalius", 14.5, 0, 2.1, "Hu-huu! Das Portal hat euch ausgespuckt! Willkommen im Zauberwald!\nTheo|Boah, ist das schön hier! Und wer bist du?\nIch bin Professor Eulalius. Ich weiß alles. Na ja, außer, wo meine Brille ist.\nIda|Auf deinem Schnabel!\nPotzblitz! Hört zu: Das Portal ist kaputt. Euch fehlt ein Sternsplitter, um weiterzuspringen.\nTheo ist stark, Ida kann zaubern. Nur zusammen kommt ihr ans Ziel. Hu-huu!", {"flag": "intro", "card": "eule", "auto_": true, "faces_left": true, "lines_after": "Immer nach rechts, ihr Helden! Und haltet zusammen!"})
