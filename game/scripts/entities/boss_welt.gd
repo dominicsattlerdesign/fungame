@@ -68,6 +68,7 @@ var zug := 0.0
 var time := 0.0
 var dd := {}
 var bonbons := 4
+var gnade := 0                    ## nach jedem gemeinsamen Scheitern hält der Schutz etwas weniger aus
 var hart := 0                   ## so viele Angriffe lang ist der Schutz noch golden und unverwundbar: erst ausweichen!
 var gold: MeshInstance3D
 
@@ -153,7 +154,7 @@ func _feiern(d):   # alle hüpfen vor Freude
 func _phase() -> int: return 1 if hp > hpmax - 2 and hpmax > 3 or hp == hpmax else (2 if hp > 1 or hpmax == 3 else 3)
 ## Nach einem Neustart geht es am Anfang der aktuellen Phase weiter, nicht ganz von vorn
 func on_respawn():
-	if state not in ["wait", "done"]: _clear(); state = "wait"; global_position = home; hp = hpmax if _phase() == 1 else (hpmax - 2 if _phase() == 2 and hpmax > 3 else hp); s.lean = 0; vy = 0; _frei(); lvl.cam.zone = {}; Snd.music(lvl.music)
+	if state not in ["wait", "done"]: gnade = mini(gnade + 1, 3); _clear(); state = "wait"; global_position = home; hp = hpmax if _phase() == 1 else (hpmax - 2 if _phase() == 2 and hpmax > 3 else hp); s.lean = 0; vy = 0; _frei(); lvl.cam.zone = {}; Snd.music(lvl.music)
 	if state != "done": lvl.hud.boss(-1)
 func _frei():
 	for b in walls: b.queue_free()
@@ -192,7 +193,7 @@ func _move(d):
 		"uhrmacher": global_position.x = home.x + sin(time * 0.6) * (arena - 3.0); global_position.y = home.y + sin(time * 1.7) * 0.4
 		"putzbot": global_position.x = move_toward(global_position.x, home.x + sin(time * 0.35) * (arena - 3.5), d * 2.0); s.lean = sin(time * 6) * 0.03
 		"kaiserin": global_position.x = home.x + sin(time * 0.4) * 3.0
-	for i in kids.size(): var k: Teil = kids[i]; if k.art == "bonbon": var a := time * 1.5 + TAU * k.i / float(bonbons); k.global_position = global_position + Vector3(cos(a) * 3.0, mid + sin(a) * 2.0 * 0.9, 0.3)
+	for i in kids.size(): var k: Teil = kids[i]; if k.art == "bonbon": var a := time * 1.5 + TAU * k.i / float(bonbons); k.global_position = global_position + Vector3(cos(a) * 3.0, mid - 0.3 + sin(a) * 1.25, 0.3)
 func _intro():
 	state = "intro"; Snd.music("boss"); lvl.cam.film_to(global_position + Vector3(-1.5, mid + 0.5, 0), 16, 0.1, 2.5)
 	if not lvl.flag(flag + "_intro"): await lvl.say(_zeilen(dd.intro)); lvl.set_flag(flag + "_intro", true)
@@ -206,7 +207,8 @@ func _zeilen(a: Array) -> Array:
 		else: o.append([kind + "_froh" if l[0] == "froh" else l[0], dd.name, l[1], dd.voice])
 	return o
 func _schutz(on: bool):
-	var ph := _phase() if not Game.settings.easy else 0; bonbons = 4 + ph; hart = [0, 1, 2, 2][ph] if on else 0; gold.visible = hart > 0; guard = {"koenig": 2 + ph, "krake": [1, 2, 2, 3][ph], "trex": 4 + ph, "uhrmacher": 99, "kaiserin": 3 + ph, "putzbot": 4 + ph}[kind]; schutz.visible = on
+	var ph := _phase() if not Game.settings.easy else 0; bonbons = maxi(2, mini(3 + ph, 5) - 1 - gnade) if ph > 0 else 3; hart = ([0, 1, 2, 2][ph] if kind != "kaiserin" else mini(ph, 1)) if on else 0; gold.visible = hart > 0; guard = {"koenig": 2 + ph, "krake": [1, 2, 2, 3][ph], "trex": 3 + ph, "uhrmacher": 99, "kaiserin": bonbons, "putzbot": 4 + ph}[kind]; if kind not in ["uhrmacher", "kaiserin"]: guard = maxi(1, guard - gnade)
+	schutz.visible = on
 	if on and kind == "kaiserin":
 		for k in kids: if is_instance_valid(k): k.queue_free()
 		kids = []
@@ -240,7 +242,7 @@ func _attack():
 			t = -1.0 if not leicht else -1.4
 		"kaiserin":
 			if a == 1:
-				Snd.sfx("roll"); for x in ([signf(_near().global_position.x - global_position.x)] if ph == 1 else [-1.0, 1.0]): _welle("kugel", x, 6.5); if ph == 3: _welle("kugel", x, 6.5, false, 1.1)
+				Snd.sfx("roll"); for x in ([signf(_near().global_position.x - global_position.x)] if ph == 1 else [-1.0, 1.0]): _welle("kugel", x, 6.5); if ph == 3 and x == signf(_near().global_position.x - global_position.x): _welle("kugel", x, 6.5, false, 1.1)
 			elif a == 0: Snd.sfx("spit"); for i in 1 + ph: _col("donut", _grenze(_wer(i).global_position.x + (i / 2) * 2.6 * (1 if i % 2 else -1)), 0.3 * i)
 			else: _reihe("donut")
 		"putzbot":
