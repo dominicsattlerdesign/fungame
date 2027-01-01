@@ -12,6 +12,7 @@ var zone := {}
 var film := {}
 var trauma := 0.0
 var look := 0.0
+var hub := 2.6            ## so weit liegt die Bildmitte über den Füßen: mehr Himmel und Weg nach oben, weniger Erdreich
 var _n := 0.0
 func _ready():
 	cam.fov = FOV; cam.near = 0.3; cam.far = 420; cam.rotation_degrees.x = -7.5; add_child(cam); physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; cam.make_current(); process_priority = 50
@@ -27,13 +28,19 @@ func want() -> Array:
 	if lvl_dialog(): c.y -= 1.7
 	if not zone.is_empty(): c = c.lerp(zone.pos, zone.get("w", 0.6)); d = maxf(d, zone.dist * WEIT)
 	return [c, d]
-func snap(): var w := want(); center = w[0]; dist = w[1]; _place()
+## Die Figuren stehen im unteren Bilddrittel; bei großem Höhenabstand, in Gesprächen und Zonen rückt die Mitte zurück
+func want_hub() -> float:
+	if not film.is_empty() or lvl_dialog(): return 0.9
+	var H := dist * tan(deg_to_rad(FOV / 2)); var dy := absf(lvl.players[0].global_position.y - lvl.players[1].global_position.y) if lvl.players.all(func(p): return p.alive()) else 0.0
+	var l := clampf(minf(H * 0.45, H - dy * 0.5 - 2.4), 0.9, 4.5); if lvl.players[0].swim or lvl.players[0].gdir < 0: l = 0.9
+	return l if zone.is_empty() else lerpf(l, 1.1, clampf(zone.get("w", 0.6) * 1.2, 0.0, 1.0))
+func snap(): var w := want(); center = w[0]; dist = w[1]; hub = want_hub(); _place()
 func _process(d):
 	if not lvl or lvl.players.size() < 2: return
 	var w := want(); var kx := 1.0 - exp(-d * (2.6 if film.is_empty() else film.get("speed", 1.8))); center.x = lerpf(center.x, w[0].x, 1 - exp(-d * 4.5) if film.is_empty() else kx); center.y = lerpf(center.y, w[0].y, kx); dist = lerpf(dist, w[1], 1 - exp(-d * (3.0 if w[1] > dist else 1.4)))
-	trauma = maxf(0, trauma - d * 1.4); _n += d * 38; _place()
+	trauma = maxf(0, trauma - d * 1.4); _n += d * 38; hub = lerpf(hub, want_hub(), 1.0 - exp(-d * 1.8)); _place()
 func _place():
-	var hw := half_w(); var x := clampf(center.x, lvl.min_x + hw * 0.55, lvl.max_x - hw * 0.55); var s := trauma * trauma * 0.9; cam.position = Vector3(x + sin(_n) * s, maxf(center.y, lvl.water_y + 2.2) + 0.9 + dist * 0.135 + cos(_n * 1.3) * s, dist)
+	var hw := half_w(); var x := clampf(center.x, lvl.min_x + hw * 0.55, lvl.max_x - hw * 0.55); var s := trauma * trauma * 0.9; cam.position = Vector3(x + sin(_n) * s, maxf(center.y, lvl.water_y + 2.2) + hub + dist * 0.135 + cos(_n * 1.3) * s, dist)
 	if lvl.mood: lvl.mood.linse.dof_blur_far_distance = dist + 19.0
 func shake(a: float): trauma = minf(1.0, trauma + a)
 ## Verhindert, dass jemand weiter weglaeuft, als die Kamera zeigen kann

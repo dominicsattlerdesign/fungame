@@ -28,10 +28,13 @@ var stats := {"coins": 0, "stars": 0, "gems": 0, "time": 0.0, "quiz": 0}
 var mood: Mood
 var grounds: Array = []
 
-func _enter_tree(): if not Engine.is_editor_hint(): me = self; Welt.use(world)
+func _enter_tree():
+	if Engine.is_editor_hint(): return
+	# Gelöste Rätsel müssen bekannt sein, bevor die Objekte starten (sonst fehlt nach dem Laden z. B. die Lichtbrücke)
+	me = self; Welt.use(world); grounds = find_children("*", "Ground", true, false).filter(func(g): return g.solid); for n in Game.data.flags: if n.begins_with(level_id + "/"): flags[n.get_slice("/", 1)] = Game.data.flags[n]
 func _ready():
-	Game.state = "level"; for n in Game.data.flags: if n.begins_with(level_id + "/"): flags[n.get_slice("/", 1)] = Game.data.flags[n]
-	grounds = find_children("*", "Ground", true, false).filter(func(g): return g.solid); mood = find_children("*", "Mood", true, false)[0]
+	Game.state = "level"
+	mood = find_children("*", "Mood", true, false)[0]
 	Laubdach.bauen(self); hud = Hud.new(); add_child(hud); dialog = Dialog.new(); add_child(dialog); cam.lvl = self; add_child(cam)
 	for i in 2: var p := Player.new(); add_child(p); players.append(p); p.setup(i, self)
 	cp = Game.data.checkpoint if Game.data.checkpoint == 0 or Game.data.checkpoint >= 10 else Game.data.checkpoint * 10; respawn(); cam.snap(); Snd.music(music); _umgebung(); hud.title_card(title); hud.refresh()

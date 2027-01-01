@@ -1811,7 +1811,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201.7, -8.6, 0)
 script = ExtResource("23_f8suf")
 
 [node name="Stern2" type="Node3D" parent="Sammeln"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.5, 8.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.5, 7.2, 0)
 script = ExtResource("23_f8suf")
 kind = "star"
 
