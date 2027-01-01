@@ -72,22 +72,15 @@ func _wahl():
 	_an(true); Snd.sfx("success", -8); lvl.hud.quiz_los()
 func _an(v: bool): for i in 3: doors[i].set_instance_shader_parameter("energy", 1.0 if v else 0.25); plates[i].set_instance_shader_parameter("icol", COL[i] if v and not dead[i] else Color(0.35, 0.33, 0.4))
 func ask():
-	tries = 0; dead = [false, false, false]; q = Quiz.next(difficulty, filters[n % filters.size()] if filters.size() > 0 else ""); lvl.cam.zone = {"pos": global_position + Vector3(0, 1.6, 0), "dist": 15.5, "w": 0.75}; lvl.hud.quiz_show(q, asker, n + 1, count); Game.speak(q.frage); Snd.sfx("talk_owl", -4)
+	tries = 0; dead = [false, false, false]; q = Quiz.next(difficulty, filters[n % filters.size()] if filters.size() > 0 else ""); lvl.cam.zone = {"pos": global_position + Vector3(0, 2.7, 0), "dist": 15.5, "w": 0.9, "alle": true}; lvl.hud.quiz_show(q, asker, n + 1, count); Game.speak(q.frage); Snd.sfx("talk_owl", -4)
 	if q.has("ton"): Snd.sfx(q.ton)
 	_lesen(zeit(q))
-	for i in 3: labels[i].text = _wrap(q.antworten[i]); labels[i].modulate = COL[i].lightened(0.6); doors[i].visible = true; doors[i].scale = Vector3.ONE * (1.15 if style == "tueren" else 1.0); if style == "tueren": doors[i].set_instance_shader_parameter("amt", 1.0)
+	for i in 3: labels[i].text = str(q.antworten[i]); labels[i].modulate = COL[i].lightened(0.6); doors[i].visible = true; doors[i].scale = Vector3.ONE * (1.15 if style == "tueren" else 1.0); if style == "tueren": doors[i].set_instance_shader_parameter("amt", 1.0)
 ## Lesezeit nach Textlänge, großzügig für Leseanfänger
 static func zeit(f: Dictionary) -> float:
 	var c: int = f.frage.length()
 	for a in f.antworten: c += str(a).length()
 	return clampf(4.0 + c * 0.075, 8.0, 16.0)
-func _wrap(t: String) -> String:
-	if t.length() < 15 or not t.contains(" "): return t
-	var a := ""; var b := ""
-	for x in t.split(" "):
-		if a.length() + x.length() <= t.length() / 2 + 2 and b == "": a += x + " "
-		else: b += x + " "
-	return a.strip_edges() + "\n" + b.strip_edges()
 func answer(i: int):
 	busy = true; sel = -1; sel_t = 0; tries += 1
 	if i == int(q.richtig):

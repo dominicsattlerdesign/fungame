@@ -17,7 +17,7 @@ var sink := 0.0
 var home := Vector3.ZERO
 var shown := true
 func build():
-	b = AnimatableBody3D.new(); b.sync_to_physics = false; b.collision_layer = 4; b.collision_mask = 0; var c := CollisionShape3D.new(); var s := BoxShape3D.new(); s.size = Vector3(width, 0.3, 2.4); c.shape = s; c.position.y = -0.15; b.add_child(c); add_child(b); b.add_to_group("oneway"); b.set_meta("top", func(): return b.global_position.y)
+	b = AnimatableBody3D.new(); b.sync_to_physics = false; b.collision_layer = 4; b.collision_mask = 0; var c := CollisionShape3D.new(); var s := BoxShape3D.new(); s.size = Vector3(width, 0.3, 2.4); c.shape = s; c.position.y = -0.15; b.add_child(c); add_child(b); b.add_to_group("oneway"); b.set_meta("fest", [width, 0.3]); b.set_meta("top", func(): return b.global_position.y)
 	m = Mat.inst(model, b)
 	match model:
 		"lift": m.scale = Vector3(width / 3.0, 1, 1)

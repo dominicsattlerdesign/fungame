@@ -27,6 +27,8 @@ func want() -> Array:
 	var d := clampf(maxf(w / (2.0 * tan(deg_to_rad(FOV / 2)) * 16.0 / 9.0), h / (2.0 * tan(deg_to_rad(FOV / 2)))), MIN_D, MAX_D); c.x += look
 	if lvl_dialog(): c.y -= 1.7
 	if not zone.is_empty(): c = c.lerp(zone.pos, zone.get("w", 0.6)); d = maxf(d, zone.dist * WEIT)
+	# Rätsel: alle Antworten und beide Kinder bleiben im Bild
+	if zone.get("alle", false): for p in P: if p.alive(): d = clampf(maxf(d, (absf(p.global_position.x - c.x) + 1.5) / (tan(deg_to_rad(FOV / 2)) * 16.0 / 9.0)), MIN_D, MAX_D)
 	return [c, d]
 ## Die Figuren stehen im unteren Bilddrittel; bei großem Höhenabstand, in Gesprächen und Zonen rückt die Mitte zurück
 func want_hub() -> float:

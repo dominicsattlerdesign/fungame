@@ -22,7 +22,7 @@
 [ext_resource type="Script" path="res://scripts/entities/npc.gd" id="20_fjlvb"]
 [ext_resource type="Script" path="res://scripts/entities/plate.gd" id="21_e73g6"]
 [ext_resource type="Script" path="res://scripts/entities/quiz_gate.gd" id="22_d1xjn"]
-[ext_resource type="Script" path="res://scripts/entities/chase.gd" id="23_smxpg"]
+[ext_resource type="Script" path="res://scripts/entities/sturm.gd" id="23_smxpg"]
 [ext_resource type="Script" path="res://scripts/entities/boss_welt.gd" id="24_jw3m8"]
 [ext_resource type="Script" path="res://scripts/world/ground.gd" id="25_7rg7c"]
 [ext_resource type="Script" path="res://scripts/entities/prop.gd" id="26_y5gs7"]
@@ -92,7 +92,7 @@ strecken = [{
 steige = [{
 "ende": 147.0,
 "oben": 19.0,
-"weg": [["t", 132.6, 6.0, 0, "Klettertakt1"], ["t", 137.6, 9.0, 1, "Klettertakt2"], ["s", 142.2, 12.0, null, "Absatz2"], ["t", 137.4, 15.0, 0, "Klettertakt3"], ["s", 141.9, 17.6, null, "Absatz3"]],
+"weg": [["t", 132.6, 6.0, 0, "Klettertakt1"], ["t", 137.6, 9.0, 1, "Klettertakt2"], ["s", 142.2, 12.0, null, "Absatz2"], ["t", 137.4, 15.0, 0, "Klettertakt3"], ["s", 142.8, 17.6, null, "Absatz3"]],
 "x": 128.0
 }]
 
@@ -248,9 +248,9 @@ script = ExtResource("13_asnp6")
 width = 3.0
 
 [node name="Absatz3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.9, 17.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.8, 17.6, 0)
 script = ExtResource("6_132y2")
-saat = 146
+saat = 147
 
 [node name="Zone3" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 5, 0)
@@ -610,19 +610,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276, 19, 0)
 script = ExtResource("7_n7bgw")
 open_flags = PackedStringArray("quiz1")
 
-[node name="Jagd1" type="Node3D" parent="Objekte"]
+[node name="Sturm1" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 282, 19, 0)
 script = ExtResource("23_smxpg")
-length = 58.0
-flag = "jagd"
+laenge = 58.0
 model = "brocken"
-ruf = "LAUFT! Der Vulkan spuckt einen Riesenbrocken!"
+ruf = "Der Vulkan spuckt Brocken! Achtet auf die roten Kreise!"
 
 [node name="Zone10" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278, 21, 0)
 script = ExtResource("12_5y3w6")
 width = 5.0
-hint = "Es rumpelt … Macht euch bereit zum Rennen!"
+hint = "Es rumpelt … Gleich wird es heiß!"
 
 [node name="Kontrollpunkt13" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345, 16, 0)

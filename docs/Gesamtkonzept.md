@@ -15,7 +15,7 @@ Beide Spieler können jede Figur wählen. Alle Rätsel brauchen beide.
 
 ## Welt 1: Zauberwald (spielbar)
 1. **Die Lichtung am Portal:** Einführung, Schiebestein, Platte + Kristall, Rissfels, See, Quiztüren, Lichtbrücke mit Spiegel.
-2. **Die Schlucht der Wasserfälle:** Felsenweg, Kurbelaufzug, Quizteich, Zauberpflanze + Hebel, Riesennuss-Verfolgung, stiller See.
+2. **Die Schlucht der Wasserfälle:** Felsenweg, Kurbelaufzug, Quizteich, Zauberpflanze + Hebel, Nussregen der Eichhörnchen, die Riesennuss stoppen, stiller See.
 3. **Das Reich des Pilzkönigs:** Dorf mit Laden und Pflanzenauftrag, Klangsteine, Riesenschleim, Teamkanone, König Grummelpilz, Sternsplitter.
 
 ## Welten 2 bis 6 (spielbar, je zwei Kapitel mit je drei Sternen)

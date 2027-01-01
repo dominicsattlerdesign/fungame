@@ -59,8 +59,8 @@ strecken = [{
 }, {
 "art": "leiter",
 "flag": "scherbe2_1",
-"weg": [["l", 121.60000000000001, 9.2, null, "Absatz2"]],
-"x": 121.60000000000001,
+"weg": [["l", 122.2, 9.2, 3.2, "Absatz2"]],
+"x": 122.2,
 "y": 9.2
 }, {
 "art": "takt",
@@ -174,17 +174,17 @@ travel = Vector3(3.4, 0, 0)
 width = 3.2
 
 [node name="Scherbe2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.6, 10.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.2, 10.65, 0)
 script = ExtResource("9_wajfk")
 flag = "scherbe2_1"
 satz = PackedStringArray("scherbe2_0", "scherbe2_1", "scherbe2_2")
 farbe = Color(0.47843137, 0.9411765, 1, 1)
 
 [node name="Absatz2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.6, 9.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.2, 9.2, 0)
 script = ExtResource("10_otkeb")
 model = "deck"
-width = 4.6
+width = 3.2
 
 [node name="Scherbe3" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.1, 9.85, 0)
@@ -270,7 +270,7 @@ width = 4.6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245, 9, 0)
 script = ExtResource("10_otkeb")
 model = "deck"
-travel = Vector3(3, 0, 0)
+travel = Vector3(1.6, 0, 0)
 width = 3.2
 
 [node name="Absatz5" type="Node3D" parent="Objekte"]

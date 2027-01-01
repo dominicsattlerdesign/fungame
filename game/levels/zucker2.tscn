@@ -51,8 +51,8 @@ strecken = [{
 "zweige": [{
 "art": "leiter",
 "flag": "scherbe2_0",
-"weg": [["l", 127.70000305175782, 8.7, null, "Absatz3"]],
-"x": 127.70000305175782,
+"weg": [["l", 128.3, 8.7, 3.2, "Absatz3"]],
+"x": 128.3,
 "y": 8.7
 }, {
 "art": "fahrt",
@@ -160,15 +160,16 @@ script = ExtResource("5_67msa")
 index = 23
 
 [node name="Scherbe1" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.700005, 10.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.3, 10.15, 0)
 script = ExtResource("9_xtflx")
 flag = "scherbe2_0"
 satz = PackedStringArray("scherbe2_0", "scherbe2_1", "scherbe2_2")
 
 [node name="Absatz3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127.700005, 8.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.3, 8.7, 0)
 script = ExtResource("8_i2ath")
-saat = 128
+width = 3.2
+saat = 129
 
 [node name="Scherbe2" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.5, 11.05, 0)

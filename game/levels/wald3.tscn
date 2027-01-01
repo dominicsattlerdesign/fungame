@@ -48,8 +48,8 @@ strecken = [{
 }, {
 "art": "leiter",
 "flag": "scherbe1_1",
-"weg": [["l", 95.10000000000001, 6.7, null, "Absatz2"]],
-"x": 95.10000000000001,
+"weg": [["l", 95.7, 6.7, 3.2, "Absatz2"]],
+"x": 95.7,
 "y": 6.7
 }, {
 "art": "treppe",
@@ -133,15 +133,16 @@ script = ExtResource("8_bshbh")
 saat = 87
 
 [node name="Scherbe2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.1, 8.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.7, 8.15, 0)
 script = ExtResource("6_4jnld")
 flag = "scherbe1_1"
 satz = PackedStringArray("scherbe1_0", "scherbe1_1", "scherbe1_2")
 farbe = Color(0.47843137, 0.9411765, 1, 1)
 
 [node name="Absatz2" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.1, 6.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.7, 6.7, 0)
 script = ExtResource("8_bshbh")
+width = 3.2
 saat = 96
 
 [node name="Scherbe3" type="Node3D" parent="Objekte"]

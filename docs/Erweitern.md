@@ -28,3 +28,9 @@ Welt 1 wurde mit `scenes/level_builder.tscn` erzeugt, Welt 2–6 mit `scenes/wel
 1. `python3 tools/texturen_komprimieren.py an`, dann `godot --headless --path game --import`: große Texturen werden für die Grafikkarte komprimiert (weniger Grafikspeicher).
 2. Exportieren.
 3. Mit `aus` und erneutem Import zurück. Im Repository liegt der Stand `aus`. Nicht auf BC7 („high quality") umstellen: Ohne Grafikkarte lässt sich der Export dann nicht prüfen.
+
+## Gefahrenstrecken und feste Plattformen
+- `sturm(x, y, länge, "regen"|"roll", modell, ruf)`: Dinge fallen auf rote Kreise oder rollen den Kindern entgegen. Weglaufen vor etwas gibt es im Spiel nicht mehr.
+- `stoppen(x, y, checkpoint, modell, "nuss"|"kugel", titel, bild)`: Ein Riesending wird gemeinsam aufgehalten. Ida vereist es, Theo schlägt Risse hinein (4 Runden, leicht 3). Wie jeder Abschnitt **vor** dem Gelände aufrufen, das es teilt.
+- Plattformen sind von allen Seiten fest (Metadatum `fest` = Breite, Dicke). Nur Idas Wolken und die Seerosen im Quizteich lassen sich von unten durchspringen. Zwischen zwei übereinanderliegenden Vorsprüngen braucht es seitlich mindestens 1,4 m Platz zum Hochspringen.
+- Fotos und Prüfung aller Quizkarten: `tests/shots.tscn -- --fenster level=7 menu=fragen`.

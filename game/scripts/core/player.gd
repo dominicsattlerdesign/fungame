@@ -93,8 +93,22 @@ func _grube():
 func _oneway():
 	for q in get_tree().get_nodes_in_group("oneway"):
 		if absf(q.global_position.x - global_position.x) > 9: continue
+		if q.has_meta("fest"):
+			if q.collision_layer != 0: _fest(q)
+			continue
 		if gdir < 0 or feet() < q.get_meta("top").call() - 0.16 or (mode == "normal" and ax().y < -0.7 and held("jump")): add_collision_exception_with(q)
 		else: remove_collision_exception_with(q)
+
+## Feste Plattformen: von keiner Seite durchspringbar. Nur Blasen, Kletternde und Getragene gehen hindurch, und wer gerade drinsteckt, kommt frei.
+func _fest(q: Node3D):
+	var b: Array = q.get_meta("fest"); var o: float = q.get_meta("top").call(); var u := global_position.y - (1.5 if gdir < 0 else 0.0); var drin: bool = absf(q.global_position.x - global_position.x) < b[0] / 2 + 0.34 and u < o - 0.12 and u + 1.5 > o - b[1] + 0.06
+	# Kleine Stufe: kniehohe Kanten und gerade anfahrende Aufzüge nehmen die Figur mit nach oben
+	if drin and gdir > 0 and mode == "normal" and not swim and velocity.y <= 0.1 and o - u < 0.5 and not q in fest_aus: global_position.y = o + 0.01; velocity.y = 0; drin = false
+	if mode != "normal" or (drin and (q in fest_aus or is_on_floor())):
+		add_collision_exception_with(q)
+		if not q in fest_aus: fest_aus.append(q)
+	elif q in fest_aus and not drin: fest_aus.erase(q); remove_collision_exception_with(q)
+var fest_aus: Array = []
 
 func _normal(d):
 	var a := ax(); var fl := is_on_floor(); var run := 7.4 if hero == 0 else 6.9; velocity.y *= gdir; slow -= d

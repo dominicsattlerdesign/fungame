@@ -199,7 +199,7 @@ saat = 103
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.1, 12.2, 0)
 script = ExtResource("8_hws6g")
 model = "cloudplat"
-travel = Vector3(2.4, 0, 0)
+travel = Vector3(1.6, 0, 0)
 width = 3.2
 
 [node name="Absatz6" type="Node3D" parent="Objekte"]

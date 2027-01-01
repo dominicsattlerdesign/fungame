@@ -157,7 +157,7 @@ func _zweig(art: String, X: float, Y: float, f_: String, satz: PackedStringArray
 	match art:
 		"treppe": t = [["s", 2.6, 3.2 * h], ["s", 8.0, 6.4 * h]]; zx = 8.0; zy = 6.4 * h
 		"wolke": t = [["s", 2.6, 3.2 * h], ["w", 7.9, 8.4 * h]]; zx = 7.9; zy = 8.4 * h
-		"leiter": t = [["l", 3.4, 6.7 if not leicht else 9.2]]; zx = 3.4; zy = t[0][2]
+		"leiter": t = [["l", 4.0, 6.7 if not leicht else 9.2, 3.2]]; zx = 4.0; zy = t[0][2]
 		"pilz": t = [["p", 2.2, 1.6, 18.0], ["s", 7.4, 6.6]]; zx = 7.4; zy = 6.6
 		"fahrt": t = [["s", 2.6, 3.2 * h], ["m", 6.8, 6.2 * h, Vector3(3.4, 0, 0), 5.0]]; zx = 8.5; zy = 7.6 * h
 		"takt": t = [["t", 2.2, 3.0 * h, 0], ["t", 7.2, 6.0 * h, 1]]; zx = 7.2; zy = 6.0 * h
@@ -202,6 +202,12 @@ func arena(x: float, y: float, c: float, wellen: Array, riese := ""):
 	elif Welt.cur == "weltall": _sims(X + 17, Y + 4.4, 1, 5.0)
 	for q in [7.0, 27.0]: prop("totem_drum" if Welt.cur in ["dino", "wald"] else "crystal_gold", X + q, Y, -2.4, 1.1)
 	_fertig({"art": "arena", "x": X, "ende": X + w, "y": Y, "flag": n, "nr_name": "Arena%d" % cnt["Arena"]})
+
+## Gefahrenstrecke über vorhandenes Gelände (kein eigener Abschnitt)
+func sturm(x: float, y: float, len_: float, art: String, m: String, ruf: String): add(Sturm.new(), "Sturm", Vector3(x, y, 0), {"laenge": len_, "art": art, "model": m, "ruf": ruf, "flag": "sturm"})
+## I Riesending stoppen: nicht weglaufen, sondern gemeinsam aufhalten
+func stoppen(x: float, y: float, c: float, m: String, art: String, titel: String, bild: String):
+	var w := 36.0; var P := _anfang(x, y, w, c); var X := P.x; var Y := P.y; var n := "riese%d" % _sn; _boden(X, X + w, Y); _kulisse(X, Y, w); add(Riesending.new(), "Riesending", Vector3(X + 17.5, Y, 0), {"model": m, "art": art, "flag": n, "titel": titel, "bild": bild}); gate(X + 31.5, Y, [n]); _fertig({"art": "stoppen", "x": X, "ende": X + w, "y": Y, "flag": n, "nr_name": "Riesending%d" % cnt["Riesending"]})
 
 ## E Seilwaage: Theos Gewicht hebt Ida hinauf
 func waage(x: float, y: float, c: float, k1: String):
@@ -283,7 +289,7 @@ func wald2():
 	waage(54.5, 2, 1.3, "pilz"); sortieren(74.0, 11, 1.6, "fliegen")
 	steig(103.5, 11, 18, 15, [["s", 5.0, 3.2], ["w", 10.4, 8.5], ["s", 6.0, 11.5], ["s", 12.9, 13.8]]); cp(2.5, 105.5, 11); zweiwege(136.0, 18, 3.3, "pilz", "flatter"); steig(212, 0.6, 24, -15, [], {"boden": false, "wand": false})
 	ro = Vector3(_o(211.9).x - 18.0, 0, 0); roh = true; g([230, 15.6, 236, 14.2, 246, 5.6, 254, 0.6], {}, 0.7); coins(234, 16.0, 3); coins(239, 12.6, 3); coins(244, 8.4, 3); roh = false; ro = Vector3.ZERO
-	sammeltor(220.0, 0, 4.3, ["ranke", "fels", "wolke"], {"foes": [["schleim", 26.0, 0]]})
+	sammeltor(220.0, 0, 4.3, ["ranke", "fels", "wolke"], {"foes": [["schleim", 26.0, 0]]}); stoppen(220.2, 0, 4.5, "nut", "nuss", "Die Riesennuss", "eichhorn")
 	zone(101.5, 13, 4, "Der nächste Vorsprung ist zu hoch für einen Doppelsprung! Ida zaubert mit {1:ability} eine Wolke als Zwischenstufe.", {"hint_time": 9.0})
 	g([-14, 2, 0, 0.5, 18, 0]); portal(3, 0.45, false); for x in [14, 33, 50]: cliff([x, 8 + r.randf() * 2, x + 9, 9], -9.0)
 	for x in [27.0, 45.5]: fall(x, 8.5, -9.6, 7.0, 14.5)
@@ -294,7 +300,7 @@ func wald2():
 	g([84.6, 8.4, 96.4, 8.4], {"grass": 0.2, "flowers": 0.0, "path": false}, 0.0); add(Pool.new(), "Becken", Vector3(90.5, 9.7, 0), {"width": 11.8}); add(QuizGate.new(), "Quizteich", Vector3(90.5, 11, 0), {"style": "teich", "flag": "quiz2", "difficulty": 2, "filters": PackedStringArray(["ton", "", "bild"])})
 	g([96.4, 11, 103.5, 11]); g([103.5, 11, 112, 11]); gate(99, 11, ["quiz2"]); cp(2, 101.5, 11); add(Sprout.new(), "Zauberpflanze", Vector3(110.7, 11, 0), {"height": 7.3, "flag": "hebel2"}); zone(107, 13, 9, "Ida hält {1:ability}: Die Pflanze wächst. Theo klettert hoch (nach oben drücken)!", {"until_flag": "hebel2", "cam_dist": 19.0, "cam_pos": Vector3(1, 2.4, 0), "hint_time": 8.0}); foe("schleim", 105, 11, 2.0)
 	g([112, 18, 122, 18]); add(Lever.new(), "Hebel", Vector3(115.5, 18, 0), {"flag": "hebel2"}); zone(115, 20, 6, "Theo, zieh den Hebel mit {0:interact}! Dann bleibt die Pflanze stehen und die Brücke klappt herunter.", {"until_flag": "hebel2"}); add(Drawbridge.new(), "Zugbruecke", Vector3(122, 18, 0), {"length": 10.0, "flag": "hebel2"}); coins(123, 19, 7); item("key", 119, 27.3); zone(119, 20, 3, "Ganz hoch oben glitzert ein Schlüssel! Räuberleiter mit {0:bumper}, dann in der Luft noch mal springen. Oder eine Wolke mitten im Sprung?")
-	g([132, 18, 141, 18, 150, 15.5, 160, 14, 168, 11]); cp(3, 134.5, 18); prop("nest", 137, 18.2, -3.2, 1.2); add(Chase.new(), "Nussjagd", Vector3(144, 17.1, 0), {"length": 62.0}); prop("sign", 140, 18, -1.6, 1.0, {"turn": 0.0}); zone(139, 20, 5, "Pssst … Hört ihr das Rumpeln? Macht euch bereit zum Rennen!")
+	g([132, 18, 141, 18, 150, 15.5, 160, 14, 168, 11]); cp(3, 134.5, 18); prop("nest", 137, 18.2, -3.2, 1.2); sturm(144, 17.1, 62.0, "regen", "nut", "Freche Eichhörnchen werfen mit Nüssen! Weg von den roten Kreisen!"); prop("sign", 140, 18, -1.6, 1.0, {"turn": 0.0}); zone(139, 20, 5, "Pssst … Hört ihr das Kichern in den Bäumen?")
 	coins(150, 16.6, 4); coins(158, 15.4, 3); g([171.4, 11, 180, 9, 188, 6]); coins(167.8, 13, 4, 1.0); coins(176, 11.2, 4); g([191.4, 6, 202, 3, 212, 0.6]); coins(188, 8, 4, 1.0); coins(197, 5.6, 4)
 	g([212, 0.6, 218, 0, 246, 0, 258, 2]); cp(4, 217.5, 0.1); npc("schnecke", "Schnarchschnecke", 222, 0, 1.4, "Gäääähn … Oh. Besuch. Habt ihr die Nuss gesehen? Die hat mich geweckt.\nSetzt euch doch. Schaut mal aufs Wasser. Ist das nicht schön ruhig hier?\nIda|Ja. Hier könnte man stundenlang Fische zählen.\nDas mach ich seit Dienstag. Ich bin bei drei.", {"card": "schnecke", "voice": "talk_snail", "flag": "schnecke"})
 	zone(228, 2, 16, "Eine kleine Pause am Wasserfall. Hier gibt es viel zu entdecken!", {"cam_dist": 21.0, "cam_pos": Vector3(0, 2.6, 0), "music": "village"}); fall(230, 9.5, -9.6, 8, 15.5); cliff([216, 9, 225.5, 10], -9.0); cliff([234.5, 10, 246, 9], -9.0)

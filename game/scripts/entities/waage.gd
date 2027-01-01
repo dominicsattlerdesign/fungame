@@ -13,7 +13,7 @@ var b: AnimatableBody3D
 var seile: Array = []
 var rad_: Array = []
 func _platte(x: float) -> AnimatableBody3D:
-	var p: AnimatableBody3D = body(Vector3(3.0, 0.3, 2.4), Vector3(x, 0, 0), 4, "anim"); p.sync_to_physics = false; p.get_child(0).position.y = -0.15; p.add_to_group("oneway"); p.set_meta("top", func(): return p.global_position.y); Mat.inst("lift", p)
+	var p: AnimatableBody3D = body(Vector3(3.0, 0.3, 2.4), Vector3(x, 0, 0), 4, "anim"); p.sync_to_physics = false; p.get_child(0).position.y = -0.15; p.add_to_group("oneway"); p.set_meta("fest", [3.0, 0.3]); p.set_meta("top", func(): return p.global_position.y); Mat.inst("lift", p)
 	var s := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = 0.06; c.bottom_radius = 0.06; c.height = 1.0; s.mesh = c; s.material_override = Mat.get_mat("wood"); s.position = Vector3(x, 0, -1.25); add_child(s); seile.append(s); return p
 func build():
 	a = _platte(-abstand / 2); b = _platte(abstand / 2); var h := rechts + 4.2

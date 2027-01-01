@@ -22,7 +22,7 @@
 [ext_resource type="Script" path="res://scripts/entities/kurbel.gd" id="20_x3h2v"]
 [ext_resource type="Script" path="res://scripts/entities/current.gd" id="21_56yr8"]
 [ext_resource type="Script" path="res://scripts/entities/quiz_gate.gd" id="22_fmkxw"]
-[ext_resource type="Script" path="res://scripts/entities/chase.gd" id="23_5own4"]
+[ext_resource type="Script" path="res://scripts/entities/sturm.gd" id="23_5own4"]
 [ext_resource type="Script" path="res://scripts/entities/chest.gd" id="24_1ls6u"]
 [ext_resource type="Script" path="res://scripts/entities/boss_welt.gd" id="25_2m3xi"]
 [ext_resource type="Script" path="res://scripts/world/ground.gd" id="26_65mnh"]
@@ -80,15 +80,15 @@ strecken = [{
 }, {
 "art": "leiter",
 "flag": "scherbe4_2",
-"weg": [["l", 369.19999389648433, 35.7, null, "Absatz10"]],
-"x": 369.19999389648433,
+"weg": [["l", 369.79999389648435, 35.7, 3.2, "Absatz10"]],
+"x": 369.79999389648435,
 "y": 35.7
 }]
 }]
 steige = [{
 "ende": 134.0,
 "oben": 32.0,
-"weg": [["s", 118.6, 16.2, null, "Absatz3"], ["m", 123.4, 16.6, 6.0, "Kletterplattform1"], ["s", 128.4, 23.0, null, "Absatz4"], ["w", 122.6, 28.3, null, "Absatz5"], ["s", 128.4, 30.4, null, "Absatz6"]],
+"weg": [["s", 118.6, 16.2, null, "Absatz3"], ["m", 123.4, 16.6, 6.0, "Kletterplattform1"], ["s", 128.4, 23.0, null, "Absatz4"], ["w", 122.6, 28.3, null, "Absatz5"], ["s", 129.0, 30.4, null, "Absatz6"]],
 "x": 114.0
 }]
 
@@ -182,9 +182,9 @@ script = ExtResource("8_827en")
 saat = 126
 
 [node name="Absatz6" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.4, 30.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129, 30.4, 0)
 script = ExtResource("8_827en")
-saat = 133
+saat = 134
 
 [node name="Zone1" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 34, 0)
@@ -319,15 +319,16 @@ gruppe = 1
 width = 3.0
 
 [node name="Scherbe3" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.19998, 37.15, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.8, 37.15, 0)
 script = ExtResource("15_cqdv6")
 flag = "scherbe4_2"
 satz = PackedStringArray("scherbe4_0", "scherbe4_1", "scherbe4_2")
 farbe = Color(1, 0.5411765, 0.8784314, 1)
 
 [node name="Absatz10" type="Node3D" parent="Objekte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.19998, 35.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.8, 35.7, 0)
 script = ExtResource("8_827en")
+width = 3.2
 saat = 370
 
 [node name="Lichttor1" type="Node3D" parent="Objekte"]
@@ -486,13 +487,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.5, 41, 0)
 script = ExtResource("6_pbsgv")
 open_flags = PackedStringArray("quiz1")
 
-[node name="Jagd1" type="Node3D" parent="Objekte"]
+[node name="Sturm1" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262, 41, 0)
 script = ExtResource("23_5own4")
-length = 60.0
-flag = "jagd"
+art = "roll"
 model = "zahnrad_gross"
-ruf = "LAUFT! Ein Zahnrad hat sich gelöst!"
+ruf = "Zahnräder rollen euch entgegen! Springt, haut drauf oder friert sie ein!"
 
 [node name="Zone7" type="Node3D" parent="Objekte"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259, 43, 0)

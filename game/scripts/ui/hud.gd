@@ -33,9 +33,9 @@ func _ready():
 	_quiz_ui(); boss_b = Ui.panel(Color("e6d4ff"), 30, 12); boss_b.position = Vector2(690, 112); boss_b.visible = false; root.add_child(boss_b); var bh := Ui.hbox(14); boss_b.add_child(bh); boss_i = Ui.tex("koenig", 70); bh.add_child(boss_i); boss_n = Ui.label("König Grummelpilz", 34); bh.add_child(boss_n); bh.add_child(boss_h)
 	Game.changed.connect(refresh)
 func _quiz_ui():
-	qz = Ui.panel(Color("fff6e2"), 40, 22); qz.visible = false; qz.position = Vector2(360, 128); qz.custom_minimum_size = Vector2(1200, 0); root.add_child(qz); var h := Ui.hbox(26); qz.add_child(h); qz_pic.custom_minimum_size = Vector2(170, 170); h.add_child(qz_pic); var v := Ui.vbox(8); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(v); var t := Ui.hbox(20); v.add_child(t); qz_who = Ui.label("", 30, Color("c4502a")); t.add_child(qz_who); qz_n = Ui.label("", 30, Color("7a6aa0")); t.add_child(qz_n)
+	qz = Ui.panel(Color("fff6e2"), 40, 22); qz.visible = false; qz.position = Vector2(360, 112); qz.custom_minimum_size = Vector2(1200, 0); root.add_child(qz); var h := Ui.hbox(26); qz.add_child(h); qz_pic.custom_minimum_size = Vector2(170, 170); h.add_child(qz_pic); var v := Ui.vbox(8); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(v); var t := Ui.hbox(20); v.add_child(t); qz_who = Ui.label("", 30, Color("c4502a")); t.add_child(qz_who); qz_n = Ui.label("", 30, Color("7a6aa0")); t.add_child(qz_n)
 	qz_q = Ui.label("", 42); qz_q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; qz_q.custom_minimum_size = Vector2(920, 0); v.add_child(qz_q); qz_bar = ProgressBar.new(); qz_bar.show_percentage = false; qz_bar.custom_minimum_size = Vector2(0, 26); qz_bar.max_value = 1; qz_bar.add_theme_stylebox_override("background", Ui.box(Color("d8cdee"), 13, 4, Ui.INK, 0, 0)); qz_bar.add_theme_stylebox_override("fill", Ui.box(Color("7ae85a"), 13, 4, Ui.INK, 0, 0)); v.add_child(qz_bar); qz_info = Ui.label("", 28, Color("5a4a9a")); qz_info.custom_minimum_size = Vector2(920, 0); v.add_child(qz_info)
-	for i in 3: var sp := Ui.panel(QuizGate.COL[i].lightened(0.62), 26, 10); sp.visible = false; root.add_child(sp); var sl := Ui.label("", 36); sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; sp.add_child(sl); signs.append(sp)
+	for i in 3: var sp := Ui.panel(QuizGate.COL[i].lightened(0.62), 26, 10); sp.visible = false; root.add_child(sp); var sl := Ui.label("", 36); sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; sl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; sl.custom_minimum_size = Vector2(SCHILD - 60.0, 0); sp.add_child(sl); signs.append(sp); var pf := Polygon2D.new(); pf.visible = false; root.add_child(pf); root.move_child(pf, 0); pfeile.append(pf)
 var signs: Array = []
 var sign_of: QuizGate = null
 var marks: Array = []
@@ -53,15 +53,22 @@ func _marks():
 		if l.text != p.prompt.text: l.text = p.prompt.text; t.reset_size()
 		if t.visible: t.position = c - Vector2(t.size.x / 2, 104 + (70 if i == 1 and marks[0][1].visible and absf(marks[0][1].position.x + marks[0][1].size.x / 2 - c.x) < (t.size.x + marks[0][1].size.x) / 2 else 0)); t.position.x = clampf(t.position.x, 10, 1910 - t.size.x)
 
-## Antwortschilder: gestochen scharf im HUD, folgen aber den Türen in der Spielwelt
+## Antwortschilder: gleich breit, nebeneinander, immer ganz im Bild und unter der Frage. Eine Spitze zeigt auf die passende Tür.
+const SCHILD := 400.0
 func quiz_signs(g: QuizGate):
+	var an: bool = qz.visible and g.active and g.labels[0].text != ""; var h := 0.0; var tuer: Array = []
+	if an: qz.reset_size()   # Zeilenumbrüche ändern die Höhe erst nach dem Anzeigen
 	for i in 3:
-		var l: Label3D = g.labels[i]; var s: PanelContainer = signs[i]; s.visible = qz.visible and l.text != "" and g.active; l.visible = false
-		if not s.visible: continue
-		var t: Label = s.get_child(0)
-		if t.text != l.text: t.text = l.text; s.reset_size()
-		s.modulate = Color(0.55, 0.55, 0.6, 0.75) if g.dead[i] else Color.WHITE; s.pivot_offset = s.size / 2; s.scale = Vector2.ONE * l.scale.x
-		var c := _spot(l.global_position); s.position = c - Vector2(s.size.x / 2, s.size.y - 14)
+		var l: Label3D = g.labels[i]; var s: PanelContainer = signs[i]; s.visible = an; l.visible = false; pfeile[i].visible = an
+		if not an: continue
+		var t: Label = s.get_child(0); if t.text != l.text: t.text = l.text; t.add_theme_font_size_override("font_size", 36 if l.text.length() < 30 else 32)
+		s.custom_minimum_size = Vector2(SCHILD, 0); s.size = Vector2(SCHILD, 0); h = maxf(h, s.get_combined_minimum_size().y); tuer.append(_spot(l.global_position))
+	if not an: return
+	var oben := maxf(qz.position.y + qz.size.y + 14.0, tuer[1].y - h - 26.0); var mitte := clampf(tuer[1].x, SCHILD * 1.5 + 40.0, 1920.0 - SCHILD * 1.5 - 40.0); oben = minf(oben, 1060.0 - h)
+	for i in 3:
+		var s: PanelContainer = signs[i]; s.size = Vector2(SCHILD, h); s.position = Vector2(mitte + (i - 1) * (SCHILD + 16.0) - SCHILD / 2, oben); s.pivot_offset = s.size / 2; s.scale = Vector2.ONE * (1.0 + (g.labels[i].scale.x - 1.0) * 0.25); s.z_index = 1 if g.labels[i].scale.x > 1.01 else 0; s.modulate = Color(0.55, 0.55, 0.6, 0.85) if g.dead[i] else Color.WHITE
+		var c: float = s.position.x + SCHILD / 2; var u := oben + h - 3.0; var z := Vector2(clampf(tuer[i].x, 20.0, 1900.0), maxf(tuer[i].y + 24.0, u + 30.0)); pfeile[i].polygon = PackedVector2Array([Vector2(c - 24, u), Vector2(c + 24, u), z]); pfeile[i].color = QuizGate.COL[i].lightened(0.35) if not g.dead[i] else Color(0.5, 0.5, 0.55)
+var pfeile: Array = []
 func refresh():
 	if Level.me == null or Level.me.players.size() < 2: return
 	for p in 2:
@@ -101,6 +108,7 @@ func boss(hp: int, name_ := "", bild := "", voll := 3):
 	if name_ != "": boss_n.text = name_; boss_i.texture = load("res://art/sprites/%s.png" % bild); boss_b.reset_size(); boss_b.position.x = 960 - boss_b.size.x / 2
 	boss_b.visible = hp >= 0; for c in boss_h.get_children(): c.queue_free()
 	for i in voll: boss_h.add_child(Ui.tex("ui_herz" if i < hp else "ui_herz_leer", 56 if voll < 4 else 46))
+	await get_tree().process_frame; boss_b.reset_size(); boss_b.position.x = 960 - boss_b.size.x / 2
 # --- Fenster
 func open(c: Control) -> Control: busy = true; get_tree().paused = true; c.process_mode = Node.PROCESS_MODE_ALWAYS; c.add_to_group("modal"); add_child(c); return c
 func close(c: Control): c.queue_free(); await get_tree().physics_frame; await get_tree().physics_frame; get_tree().paused = false; busy = false

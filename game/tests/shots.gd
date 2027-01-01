@@ -26,6 +26,8 @@ func _ready():
 	var L := Level.me; for f in ["intro", "maus", "boss_intro"]: L.set_flag(f, true)
 	await idle(20)
 	if m == "boss": await _boss(L, li); get_tree().quit(); return
+	if m == "gefahr": await _gefahr(L); get_tree().quit(); return
+	if m == "fragen": await _fragen(L); get_tree().quit(); return
 	var xs := arg("xs", "8")
 	if m == "strecken": xs = ",".join(L.strecken.filter(func(S): return arg("art") == "" or S.art == arg("art")).map(_stellen))
 	for q in xs.split(","):
@@ -50,7 +52,8 @@ func _boss(L: Level, li: int):
 	RenderingServer.render_loop_enabled = false   # nur für die Bilder zeichnen; braucht --fixed-fps
 	while b.state in ["wait", "intro"]: await idle(1)
 	for p in L.players: p.inv = 999.0
-	await idle(40); L.cam.snap(); await snap("b%d_gold" % li, 3); RenderingServer.render_loop_enabled = false; b.hp = 2; b.n_att = 2; b._reihe({"koenig": "mush_red", "krake": "tentakel", "trex": "brocken", "uhrmacher": "wecker", "kaiserin": "donut", "putzbot": "orb"}[b.kind]); b._helfer(2); await idle(66); await snap("b%d_reihe" % li, 3)
+	await idle(20); for c in L.hud.get_children(): for l in c.get_children(): if l is Label and l.text == L.title: l.queue_free()
+	L.cam.snap(); await snap("b%d_gold" % li, 3); RenderingServer.render_loop_enabled = false; b.hp = 2; b.n_att = 2; b._reihe({"koenig": "mush_red", "krake": "tentakel", "trex": "brocken", "uhrmacher": "wecker", "kaiserin": "donut", "putzbot": "orb"}[b.kind]); b._helfer(2); await idle(66); await snap("b%d_reihe" % li, 3)
 	while b.state == "jump": await idle(1)
 	RenderingServer.render_loop_enabled = false   # beim Warten nicht zeichnen (spart Zeit, braucht --fixed-fps)
 	b.hp = 1; b.hit_boss()
@@ -63,3 +66,36 @@ func _boss(L: Level, li: int):
 func _stellen(S: Dictionary) -> String:
 	if S.art == "lauf": var f: Array = S.weg.filter(func(t): return t[0] == "s"); return "%.1f:%.1f,%.1f:%.1f" % [f[0][1], f[0][2] + 0.1, f[-1][1], f[-1][2] + 0.1]
 	return "%.1f:%.1f,%.1f:%.1f" % [lerpf(S.x, S.ende, 0.28), S.y, lerpf(S.x, S.ende, 0.68), S.y]
+
+## Fragen mit den längsten Texten fotografieren und für alle Fragen prüfen, ob Karte und Schilder ganz im Bild liegen: menu=fragen level=4
+func _fragen(L: Level):
+	print("Bild Fragen bereit ", Time.get_ticks_msec())
+	var g: QuizGate = get_tree().get_nodes_in_group("entity").filter(func(n): return n is QuizGate)[0]; var F: Array = Quiz.all.duplicate(); var bad := 0
+	F.sort_custom(func(a, b): return a.frage.length() + "".join(a.antworten).length() * 2 > b.frage.length() + "".join(b.antworten).length() * 2)
+	for k in 2: L.players[k].warp(g.global_position + Vector3(-8.5 + k * 1.5, 0.2, 0))
+	await idle(20); for c in L.hud.get_children(): for l in c.get_children(): if l is Label and l.text == L.title: l.queue_free()
+	L.cam.snap()
+	if arg("bild") != "": F = [F[int(arg("bild"))], F[int(arg("bild")) + 1]]
+	for n in F.size():
+		g.q = F[n]; g.lesen = 99.0; for i in 3: g.labels[i].text = str(F[n].antworten[i])
+		L.hud.quiz_show(F[n], g.asker, 1, 3); await idle(4); var R: Array = L.hud.signs.map(func(s): return s.get_global_rect()); R.append(L.hud.qz.get_global_rect()); var ok := true
+		for i in 4:
+			ok = ok and Rect2(0, 0, 1920, 1080).encloses(R[i])
+			for j in i: ok = ok and not R[i].intersects(R[j])
+		if not ok: bad += 1; print("ERROR Schild nicht ganz sichtbar: ", F[n].frage, R)
+		if n in [0, 1]: L.cam.snap(); await snap("frage%d" % n, 4)
+		L.hud.quiz_result(false, "Hoppla! Das war die Kitzeltür! " + str(F[n].get("tipp", ""))); await idle(2); if not Rect2(0, 0, 1920, 1080).encloses(L.hud.qz.get_global_rect()): bad += 1; print("ERROR Erklärung zu lang: ", F[n].frage)
+	print("Bild ERGEBNIS Fragen: %d geprüft, %d Fehler" % [F.size(), bad])
+
+## Gefahrenstrecke und Riesending in Bewegung fotografieren: menu=gefahr level=1
+func _gefahr(L: Level):
+	var E := get_tree().get_nodes_in_group("entity")
+	for e in E:
+		if e is Sturm and e.name.begins_with("Sturm"):
+			for i in 2: L.players[i].warp(Vector3(e.global_position.x + e.laenge * 0.5 - i * 2.5, L.ground_y(e.global_position.x + e.laenge * 0.5 - i * 2.5) + 0.2, 0)); L.players[i].inv = 99.0
+			L.cam.snap(); await idle(260 if e.art == "roll" else 185); for p in L.players: p.inv = 0
+			L.hud.hint_t = 0; await snap("g%s_sturm" % arg("level"), 4)
+		if e is Riesending and arg("nur") != "sturm":
+			for i in 2: L.players[i].warp(e.home + Vector3(-5.0 - i * 2.5, 0.2, 0)); L.players[i].inv = 99.0
+			L.cam.snap(); await idle(30); e.spark(null); for p in L.players: p.inv = 0
+			await idle(8); L.cam.snap(); await snap("g%s_riese" % arg("level"), 4)

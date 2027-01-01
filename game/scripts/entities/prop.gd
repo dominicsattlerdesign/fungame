@@ -19,6 +19,6 @@ func build():
 	if glow_color != Color(0, 0, 0): light(glow_color, 1.6, glow_range, Vector3(0, 1.2 * size, 0.8))
 	if solid != Vector3.ZERO and not ed():
 		var b := body(solid, Vector3(0, solid.y / 2, 0), 4 if oneway else 1)
-		if oneway: b.add_to_group("oneway"); b.set_meta("top", func(): return b.global_position.y + solid.y / 2)
+		if oneway: b.add_to_group("oneway"); b.set_meta("fest", [solid.x, solid.y]); b.set_meta("top", func(): return b.global_position.y + solid.y / 2)
 	set_process(float_amp > 0)
 func _process(d): _t += d; m.position.y = sin(_t * 1.2) * float_amp; m.rotation.y += d * 0.15
